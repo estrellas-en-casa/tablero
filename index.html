@@ -211,6 +211,35 @@ footer button.on{background:var(--gold);color:#23235b}
   #people{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:860px){ footer button{font-size:13px;padding:0} #week{grid-template-columns:60px repeat(7,minmax(0,1fr))} #week .who span+span{display:none} }
+
+/* ---------- tareas en inicio y protector ---------- */
+#home{grid-template-columns:.95fr 1.8fr .8fr}
+#c2{grid-template-rows:minmax(0,1fr)}
+#c3{grid-template-rows:minmax(0,1.4fr) minmax(0,1fr)}
+#people{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:start}
+.person{cursor:default;text-align:left;padding:8px}
+.phead{display:flex;align-items:center;cursor:pointer}
+.phead .ringbox{flex:none;margin:0 8px 0 0}
+.person .phead .ringbox{width:66px;height:66px;padding:5px}
+.person .phead .ringbox .face{width:56px;height:56px;font-size:32px}
+.phead>div:last-child{min-width:0}
+.goalbox{cursor:pointer;margin:4px 0 8px}
+.todo{display:flex;margin-bottom:6px}
+.todo button{border-radius:16px;margin-left:6px}
+.todo button:first-child{flex:1;min-width:0;margin-left:0;text-align:left;min-height:56px;padding:6px 10px;font-size:17px;line-height:1.2}
+.todo button.done{background:#c9f5d3;border-color:#4cc36a;color:#14532d}
+.todo small{display:block;font-size:13px;font-weight:400}
+#saver{position:fixed;top:0;left:0;right:0;bottom:0;z-index:25;display:none;background:#000;color:#fff}
+#saver.show{display:block}
+#saver .slide{position:absolute;top:0;left:0;right:0;bottom:0;background:center/contain no-repeat;opacity:0;transition:opacity 1.5s}
+#saver .slide.on{opacity:1}
+#saverClock{position:absolute;left:28px;bottom:24px;font-size:64px;font-weight:700;text-shadow:0 2px 8px #000}
+#saverClock small{display:block;font-size:20px}
+@media (orientation:portrait){
+  #home{grid-template-columns:1fr 1.5fr;grid-template-rows:minmax(0,2.2fr) minmax(0,1fr)}
+  #c3{grid-column:1 / span 2;grid-template-rows:minmax(0,1fr);grid-template-columns:1fr 1fr}
+  #people{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -229,12 +258,11 @@ footer button.on{background:var(--gold);color:#23235b}
       <section class="card scroll"><h2>⚽ Extraescolares de hoy</h2><div id="extrasToday"></div></section>
     </div>
     <div class="col" id="c2">
-      <section class="card scroll"><h2>⭐ Mis tareas y premios</h2><div id="people"></div></section>
-      <section class="card"><h2>Cuenta atrás</h2><div id="count"></div></section>
+      <section class="card scroll"><h2>⭐ Mis tareas de hoy</h2><div id="people"></div></section>
     </div>
     <div class="col" id="c3">
       <section class="card note" id="note"><h2>La nota</h2><div id="noteText"></div><img id="noteImg" alt="Dibujo de la nota"></section>
-      <section class="card photo" id="photo"><div class="pic" id="pic"></div><p id="caption"></p></section>
+      <section class="card scroll"><h2>Cuenta atrás</h2><div id="count"></div></section>
     </div>
   </div>
 
@@ -267,6 +295,8 @@ footer button.on{background:var(--gold);color:#23235b}
 </div>
 
 <div id="party"></div>
+
+<div id="saver"><div class="slide"></div><div class="slide"></div><div id="saverClock"></div></div>
 
 <div id="paper">
   <div id="mast"></div>
@@ -325,10 +355,10 @@ footer button.on{background:var(--gold);color:#23235b}
   <h2>Premios (cara, premio, estrellas)</h2><div id="rewardRows"></div><button id="addReward">＋ Premio</button>
   <h2>PIN de padres</h2><button id="changePin">Cambiar PIN</button>
   <h2>Menú de cenas</h2><div id="menuRows"></div>
-  <h2>Fotos</h2><input type="file" id="files" accept="image/*" multiple><button class="danger" id="clearPhotos">Quitar todas las fotos</button>
+  <h2>Fotos</h2><input type="file" id="files" accept="image/*" multiple><button class="danger" id="clearPhotos">Quitar todas las fotos</button> <button id="trySaver">▶ Ver protector</button>
   <h2>Pantalla</h2>
   <div class="check"><input type="checkbox" id="sNight"><label for="sNight">Tema oscuro</label></div>
-  <div class="check"><input type="checkbox" id="sPaper"><label for="sPaper">Mostrar el periódico tras 3 minutos sin tocar</label></div>
+  <div class="check"><input type="checkbox" id="sPaper"><label for="sPaper">Protector de pantalla tras 3 minutos (fotos; si no hay, periódico)</label></div>
   <div class="check"><input type="checkbox" id="sAwake"><label for="sAwake">Mantener la pantalla encendida</label></div>
   <h2>Copia de seguridad (sin fotos)</h2>
   <div class="btns"><button id="bCopy">Copiar</button><button id="bDown">Descargar</button><button id="bImport">Importar</button></div>
@@ -592,6 +622,19 @@ function extraForm(extra){
   add(box,pair('Quién',who,'Dibujo',icon),el('label','','Actividad'),name,el('label','','Qué días'),dayPicker(days),pair('Empieza',from,'Termina',to));
 }
 
+function toggleTask(mid,t){
+  var done=doneToday(), today=wd(new Date()), m=member(mid);
+  if(done[t.id]){
+    if(!(S.stars[mid]>0)){alert('Esa estrella ya está canjeada: no se puede desmarcar.');return;}
+    delete done[t.id];S.stars[mid]--;
+  }else{
+    done[t.id]=1;S.stars[mid]=(S.stars[mid]||0)+1;beep(1);
+    S.timers=S.timers.filter(function(x){return x.name!==t.title+' · '+m.name;});
+    if(tasksFor(mid,today).every(function(x){return done[x.id];}))party();
+  }
+  save();render();drawStrip();
+}
+
 /* ---------- inicio ---------- */
 function eventRow(e,ds,cls,left,tag){
   var m=member(e.member), row=el('div','ev '+cls), text=el('div');
@@ -635,16 +678,26 @@ function renderHome(){
       return;
     }
     var list=tasksFor(m.id,today), n=list.filter(function(x){return done[x.id];}).length, stars=S.stars[m.id]||0;
-    var card=el('div','person'), ring=el('div','ringbox'), pct=list.length?n/list.length*100:0, goal=goalOf(m.id);
+    var card=el('div','person'), head=el('div','phead'), ring=el('div','ringbox'), pct=list.length?n/list.length*100:0, goal=goalOf(m.id), info=el('div');
     ring.style.background='conic-gradient('+m.color+' '+pct+'%,rgba(99,101,143,.22) 0)';
     ring.appendChild(face(m));
-    add(card,ring,el('strong','',m.name),el('div','sub',list.length?(n===list.length?'¡Todo hecho! 🎉':n+' de '+list.length+' tareas'):'sin tareas'),el('span','star','★ '+stars));
+    add(info,el('strong','',m.name),el('div','sub',list.length?(n===list.length?'¡Todo hecho! 🎉':n+' de '+list.length):'sin tareas'),el('span','star','★ '+stars));
     var gifts=S.claims.filter(function(x){return x.member===m.id;}).length;
-    if(gifts)card.appendChild(el('span','star gift','🎁 '+gifts));
+    if(gifts)info.appendChild(el('span','star gift','🎁 '+gifts));
+    add(head,ring,info);head.onclick=function(){openTasks(m.id);};card.appendChild(head);
     if(goal){
-      add(card,bar(stars/goal.cost*100),el('div','goal',(goal.face||'🎁')+' '+(stars>=goal.cost?'¡Ya puedes pedirlo!':'faltan '+(goal.cost-stars))));
+      var g=el('div','goalbox');
+      add(g,bar(stars/goal.cost*100),el('div','goal',(goal.face||'🎁')+' '+(stars>=goal.cost?'¡Ya puedes pedirlo!':'faltan '+(goal.cost-stars))));
+      g.onclick=function(){openTasks(m.id);};card.appendChild(g);
     }
-    card.onclick=function(){openTasks(m.id);};
+    list.slice().sort(function(a,b){return (done[a.id]?1:0)-(done[b.id]?1:0);}).forEach(function(t){
+      var row=el('div','todo'), b=button((done[t.id]?'✅ ':'⬜️ ')+t.title,done[t.id]?'done':'',function(){toggleTask(m.id,t);});
+      var when=done[t.id]?'':windowText(t);
+      if(when)b.appendChild(el('small','',when));
+      row.appendChild(b);
+      if(t.mins&&!done[t.id])row.appendChild(button('▶','primary',function(){startTimer(t.title+' · '+m.name,t.mins);}));
+      card.appendChild(row);
+    });
     people.appendChild(card);
   });
   if(others.firstChild)people.appendChild(others);
@@ -661,18 +714,23 @@ function renderHome(){
   $('noteText').textContent=S.notes||(S.draw?'':'Toca para escribir o dibujar');
   $('noteImg').style.display=S.draw?'':'none';
   if(S.draw)$('noteImg').src=S.draw;
-  renderPhoto();
 }
-function renderPhoto(){
-  var p=$('pic');
-  if(photos.length){
-    p.style.backgroundImage='url("'+photos[photoIndex%photos.length]+'")';p.textContent='';
-    $('caption').textContent='Nuestros momentos';
-  }else{
-    p.style.backgroundImage='';p.textContent='📷';
-    $('caption').textContent='Toca para añadir fotos';
-  }
+function slide(){
+  var layers=$('saver').querySelectorAll('.slide'), next=layers[photoIndex%2];
+  next.style.backgroundImage='url("'+photos[photoIndex%photos.length]+'")';
+  next.className='slide on';layers[(photoIndex+1)%2].className='slide';
+  photoIndex++;
 }
+function saverClock(){
+  var d=new Date(), c=$('saverClock');c.textContent=hhmm(d);
+  c.appendChild(el('small','',fmt(d,{weekday:'long',day:'numeric',month:'long'})));
+}
+function showSaver(){
+  if(!photos.length){showPaper();return;}
+  saverClock();slide();$('saver').className='show';
+}
+function resting(){return $('paper').className==='show'||$('saver').className==='show';}
+function wakeUp(){$('paper').className='';$('saver').className='';}
 
 /* ---------- calendario ---------- */
 function renderCalendar(){
@@ -808,15 +866,7 @@ function openTasks(mid){
     .forEach(function(t){
     var row=el('div','task'), isToday=t.days.indexOf(today)>=0;
     var b=button((done[t.id]?'✅ ':'⬜️ ')+t.title,done[t.id]?'done':'',function(){
-      if(done[t.id]){
-        if(!(S.stars[mid]>0)){alert('Esa estrella ya está canjeada: no se puede desmarcar.');return;}
-        delete done[t.id];S.stars[mid]--;
-      }else{
-        done[t.id]=1;S.stars[mid]=(S.stars[mid]||0)+1;beep(1);
-        S.timers=S.timers.filter(function(x){return x.name!==t.title+' · '+m.name;});
-        if(tasksFor(mid,today).every(function(x){return done[x.id];}))party();
-      }
-      save();openTasks(mid);render();drawStrip();
+      toggleTask(mid,t);openTasks(mid);
     });
     b.disabled=!isToday;
     var info=isToday?(done[t.id]?'':windowText(t)):'Hoy no toca';
@@ -1147,9 +1197,10 @@ $('vmonth').onclick=function(){show('month');};
 $('vweek').onclick=function(){show('week');};
 $('add').onclick=function(){openEvent(null,iso(new Date()));};
 $('gear').onclick=function(){parent(openSettings);};
-$('photo').onclick=function(){
-  if(!photos.length){parent(function(){openSettings();$('files').scrollIntoView();});return;}
-  photoIndex++;renderPhoto();
+$('saver').onclick=function(){wakeUp();show('home');};
+$('trySaver').onclick=function(){
+  if(!photos.length){alert('Primero añade fotos.');return;}
+  lock();closeAll();lastTouch=Date.now();showSaver();
 };
 $('dinner').onclick=function(){parent(openSettings);};
 $('paper').onclick=function(){$('paper').className='';show('home');};
@@ -1171,14 +1222,14 @@ function tick(){
   if(S.timers.length){
     if(S.timers.some(function(t){return t.end<=now;})){
       if(seconds%3===0)beep(3);
-      $('paper').className='';lastTouch=now;
+      wakeUp();lastTouch=now;
     }
   }
-  if(++seconds%20===0&&photos.length>1){photoIndex++;if(view==='home')renderPhoto();}
+  if(++seconds%8===0&&$('saver').className==='show'&&photos.length){saverClock();slide();}
   // Tras 3 minutos sin tocar: vuelve al inicio y muestra el periódico
-  if(now-lastTouch>180000&&$('paper').className!=='show'&&!S.timers.length&&!activeWindows().length){
+  if(now-lastTouch>180000&&!resting()&&!S.timers.length&&!activeWindows().length){
     lastTouch=now;lock();closeAll();hidden={};show('home');
-    if(S.paper)showPaper();
+    if(S.paper)showSaver();
   }
 }
 ['touchstart','mousedown','keydown'].forEach(function(t){document.addEventListener(t,function(){lastTouch=Date.now();},true);});
