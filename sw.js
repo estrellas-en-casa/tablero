@@ -1,5 +1,5 @@
 // Red primero, caché de respaldo. Sube la versión al cambiar archivos.
-const CACHE = 'calendario-v4';
+const CACHE = 'calendario-v5';
 const FILES = ['./', 'index.html', 'movil.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

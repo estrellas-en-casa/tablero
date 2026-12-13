@@ -453,7 +453,7 @@ footer button i{font-style:normal;font-size:32px}
   <h2>Premios (cara, premio, estrellas)</h2><div id="rewardRows"></div><button id="addReward">＋ Premio</button>
   <h2>PIN de padres</h2><button id="changePin">Cambiar PIN</button>
   <h2>Menú (comida y cena)</h2><div id="menuRows"></div>
-  <h2>Fotos para el carrusel</h2><input type="file" id="files" accept="image/*" multiple><div id="thumbs" class="thumbs"></div><button class="danger" id="clearPhotos">Quitar todas</button> <button id="trySaver">▶ Ver carrusel</button>
+  <h2>Fotos para el carrusel</h2><input type="file" id="files" accept="image/*" multiple><p class="sub" id="photoMsg">Hasta 200 fotos.</p><div id="thumbs" class="thumbs"></div><button class="danger" id="clearPhotos">Quitar todas</button> <button id="trySaver">▶ Ver carrusel</button>
   <h2>Pantalla</h2>
   <div class="check"><input type="checkbox" id="sNight"><label for="sNight">Tema oscuro</label></div>
   <div class="check"><input type="checkbox" id="sPaper"><label for="sPaper">Carrusel de fotos tras 3 minutos sin tocar</label></div>
@@ -1325,7 +1325,7 @@ $('sNight').onchange=function(){S.night=this.checked;save();render();};
 $('sPaper').onchange=function(){S.paper=this.checked;save();};
 
 // Las fotos se reducen y se guardan en IndexedDB, que admite más que localStorage
-var MAXPHOTOS=40;
+var MAXPHOTOS=200;
 function photoDB(fn){
   var req=indexedDB.open('fcal',1);
   req.onupgradeneeded=function(){req.result.createObjectStore('kv');};
@@ -1359,21 +1359,31 @@ function renderThumbs(){
     box.appendChild(t);
   });
 }
+// De una en una, para no llenar la memoria del iPad al elegir muchas a la vez
 $('files').onchange=function(){
-  Array.prototype.forEach.call(this.files,function(file){
-    var url=URL.createObjectURL(file), img=new Image();
+  var files=Array.prototype.slice.call(this.files), i=0, added=0, msg=$('photoMsg');
+  this.value='';
+  function finish(){
+    savePhotos();renderThumbs();
+    msg.textContent=photos.length+' fotos guardadas'+(i<files.length?'. Máximo '+MAXPHOTOS+': las demás no han entrado.':'.');
+  }
+  function next(){
+    if(i>=files.length||photos.length>=MAXPHOTOS){finish();return;}
+    msg.textContent='Preparando foto '+(i+1)+' de '+files.length+'...';
+    var url=URL.createObjectURL(files[i++]), img=new Image();
     img.onload=function(){
       var k=Math.min(1,1400/Math.max(img.width,img.height)), c=el('canvas');
       c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
       c.getContext('2d').drawImage(img,0,0,c.width,c.height);
       URL.revokeObjectURL(url);
-      if(photos.length>=MAXPHOTOS){alert('Máximo '+MAXPHOTOS+' fotos.');return;}
-      photos.push(c.toDataURL('image/jpeg',.8));
-      savePhotos();renderThumbs();
+      photos.push(c.toDataURL('image/jpeg',.8));c.width=c.height=0;
+      if(++added%20===0)savePhotos();
+      setTimeout(next,0);
     };
+    img.onerror=function(){URL.revokeObjectURL(url);next();};
     img.src=url;
-  });
-  this.value='';
+  }
+  next();
 };
 $('clearPhotos').onclick=function(){
   if(!photos.length||!confirm('¿Quitar las '+photos.length+' fotos de la app?'))return;
