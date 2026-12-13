@@ -75,7 +75,7 @@ h2{font-size:13px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold
 .photo{cursor:pointer;padding:10px;display:grid;grid-template-rows:minmax(0,1fr) auto;transform:rotate(1deg)}
 .photo .pic{background:var(--cream2) center/cover no-repeat;border-radius:4px;display:grid;place-items:center;align-content:center;justify-content:center;text-align:center;font-size:52px;min-height:0}
 .photo p{text-align:center;padding-top:6px;font-size:18px}
-#calendar{grid-template-columns:minmax(0,1fr)}
+#calendar,#extras{grid-template-columns:minmax(0,1fr)}
 #cal{display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;padding:12px}
 #calbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;grid-gap:8px;margin-bottom:6px}
 #title{font-size:24px;text-align:center}
@@ -142,6 +142,75 @@ label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
   #family{font-size:18px}
   footer button{font-size:14px;letter-spacing:0;padding:0}
 }
+
+/* ---------- tema infantil ---------- */
+:root{--bg:#8fd3ff;--bg2:#5b4bdb;--gold:#ffd23f;--goldink:#5b4bdb;--cream:#ffffff;--cream2:#eef6ff;--ink:#23235b;--muted:#63658f;--red:#e8466a;--plum:#7a3fd1;--line:#c9dcff}
+body.night{--bg:#1c1b4a;--bg2:#4b3fc0;--cream:#27266a;--cream2:#34338a;--ink:#f4f3ff;--muted:#c3c2ee;--goldink:#ffd23f;--red:#ff8aa4;--plum:#d9b8ff;--line:#4a49a8}
+body{font:17px ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",-apple-system,system-ui,sans-serif;background:var(--bg);background-image:radial-gradient(rgba(255,255,255,.35) 3px,transparent 4px),linear-gradient(160deg,#7cc8ff,#c4a9ff 55%,#ffc3d8);background-size:44px 44px,cover}
+body.night{background-image:radial-gradient(rgba(255,255,255,.18) 2px,transparent 3px),linear-gradient(160deg,#12113a,#35246e)}
+#app{display:flex;flex-direction:column}
+#app>*{flex:none;margin-bottom:10px}
+#app>.screen{flex:1;min-height:0;display:none}
+#app>.screen.show{display:grid}
+#app>footer{margin-bottom:0}
+header,body.night header{color:var(--ink);border:0;background:var(--cream);border-radius:22px;padding:8px 18px;box-shadow:0 4px 0 rgba(35,35,91,.15)}
+#family{color:var(--plum);letter-spacing:.04em}
+#today{color:var(--muted)}
+.card{border:3px solid var(--line);border-radius:22px;box-shadow:0 6px 0 rgba(35,35,91,.15)}
+h2{font-size:15px;letter-spacing:.06em}
+button{border:2px solid var(--line);font-weight:700}
+button.on,button.primary{background:var(--gold);border-color:#f0b400;color:#23235b}
+footer{grid-template-columns:repeat(6,minmax(0,1fr))}
+footer button{background:var(--cream);color:var(--ink);border-radius:18px;text-transform:none;letter-spacing:0;font-size:17px;box-shadow:0 4px 0 rgba(35,35,91,.15)}
+footer button.on{background:var(--gold);color:#23235b}
+.face{width:44px;height:44px;font-size:25px}
+#home{grid-template-columns:1fr 1.45fr .85fr}
+#c1{grid-template-rows:minmax(0,3fr) minmax(0,2fr)}
+#people{grid-template-columns:repeat(2,minmax(0,1fr))}
+.person{background:var(--cream2);border:3px solid var(--line);border-radius:20px;padding:10px 8px;min-width:0}
+.person .ringbox{width:96px;height:96px}
+.person .ringbox .face{width:84px;height:84px;font-size:48px}
+.person strong{font-size:22px}
+.others{grid-column:1 / -1;display:flex;flex-wrap:wrap;justify-content:center}
+.others button{margin:4px}
+.bar{height:16px;border-radius:99px;background:rgba(99,101,143,.22);overflow:hidden;margin:4px 0}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff8a3d,#ffd23f)}
+.goal{font-weight:700;font-size:15px}
+#strip{display:none;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));grid-gap:10px;max-height:34%;overflow-y:auto}
+#strip.show{display:grid}
+.doing{background:var(--cream);border:3px solid #ff8a3d;border-radius:18px;padding:8px 14px;cursor:pointer}
+.doing b{font-size:30px;font-variant-numeric:tabular-nums;color:var(--plum);margin-right:8px}
+.doing .bar{height:20px}
+.doing.ring{border-color:var(--red);animation:blink 1s infinite}
+.modal{max-width:640px}
+.task{display:flex;margin-bottom:8px}
+.task button{margin-left:6px;border-radius:16px}
+.task button:first-child{flex:1;margin-left:0;text-align:left;font-size:20px;min-height:60px}
+.task button.done{background:#c9f5d3;border-color:#4cc36a;color:#14532d;opacity:1}
+.task small{display:block;font-size:14px;font-weight:400}
+.reward{border:2px solid var(--line);border-radius:18px;padding:8px 12px;margin-bottom:8px}
+.reward .head{display:flex;align-items:center}
+.reward .head span{flex:1;font-weight:700}
+.reward .head button{margin-left:6px}
+.pick{display:grid;grid-template-columns:repeat(7,1fr);grid-gap:4px}
+.row{grid-template-columns:84px minmax(0,1fr) 56px 48px}
+.row select{font-size:24px;text-align:center}
+#week{display:grid;grid-template-columns:110px repeat(7,minmax(0,1fr));grid-gap:5px;align-content:start}
+#week .hd{text-align:center;font-weight:700;color:var(--goldink)}
+#week .hd.hoy{background:var(--gold);color:#23235b;border-radius:99px}
+#week .who{display:flex;align-items:center;font-weight:700;overflow:hidden}
+#week .who .face{margin-right:6px;flex:none}
+#week .slot{background:var(--cream2);border-radius:12px;padding:3px;min-height:56px}
+#week button{display:block;width:100%;color:#fff;border:0;border-radius:10px;padding:4px;margin-bottom:3px;font-size:13px;line-height:1.25}
+#party{position:fixed;top:0;left:0;right:0;bottom:0;z-index:40;pointer-events:none;overflow:hidden}
+#party span{position:absolute;bottom:-60px;font-size:46px;animation:up 2.4s ease-out forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(360deg)}}
+@media (orientation:portrait){
+  #home{grid-template-columns:1fr 1.3fr;grid-template-rows:minmax(0,1.6fr) minmax(0,1fr)}
+  #c3{grid-column:1 / span 2;grid-template-rows:minmax(0,1fr);grid-template-columns:1fr 1fr}
+  #people{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){ footer button{font-size:13px;padding:0} #week{grid-template-columns:60px repeat(7,minmax(0,1fr))} #week .who span+span{display:none} }
 </style>
 </head>
 <body>
@@ -152,13 +221,15 @@ label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
     <div id="clock"></div>
   </header>
 
+  <div id="strip"></div>
+
   <div class="screen show" id="home">
     <div class="col" id="c1">
-      <section class="card scroll"><h2>Hoy</h2><div id="todayList"></div><div id="dinner"></div></section>
-      <section class="card scroll"><h2>Próximos días</h2><div id="upcoming"></div></section>
+      <section class="card scroll"><h2>📅 Hoy</h2><div id="todayList"></div><div id="dinner"></div><h2 style="margin-top:12px">Próximos días</h2><div id="upcoming"></div></section>
+      <section class="card scroll"><h2>⚽ Extraescolares de hoy</h2><div id="extrasToday"></div></section>
     </div>
     <div class="col" id="c2">
-      <section class="card scroll"><h2>Tareas de hoy</h2><div id="people"></div></section>
+      <section class="card scroll"><h2>⭐ Mis tareas y premios</h2><div id="people"></div></section>
       <section class="card"><h2>Cuenta atrás</h2><div id="count"></div></section>
     </div>
     <div class="col" id="c3">
@@ -178,14 +249,24 @@ label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
     </section>
   </div>
 
+  <div class="screen" id="extras">
+    <section class="card scroll">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0">Extraescolares de la semana</h2><button id="addExtra" class="primary">＋ Actividad (padres)</button></div>
+      <div id="week"></div>
+    </section>
+  </div>
+
   <footer>
-    <button id="vhome">⌂ Inicio</button>
-    <button id="vmonth">Mes</button>
-    <button id="vweek">Semana</button>
+    <button id="vhome">🏠 Inicio</button>
+    <button id="vextras">⚽ Extraescolares</button>
+    <button id="vmonth">🗓 Mes</button>
+    <button id="vweek">📆 Semana</button>
     <button id="add">＋ Evento</button>
     <button id="gear">⚙ Ajustes</button>
   </footer>
 </div>
+
+<div id="party"></div>
 
 <div id="paper">
   <div id="mast"></div>
@@ -264,10 +345,12 @@ var KEY='fcal.v1', PKEY='fcal.photos';
 var S={family:'Nuestra casa',members:[
   {id:'m0',name:'Familia',color:'#3b6fc4',face:'🏠'},{id:'m1',name:'Persona 1',color:'#c2446a',face:'🦊'},
   {id:'m2',name:'Persona 2',color:'#1f8a5b',face:'🐼'},{id:'m3',name:'Persona 3',color:'#c2701c',face:'🦁'}
-],notes:'',draw:'',night:false,paper:true,awake:false,menu:['','','','','','',''],tasks:[],done:{},stars:{},timers:[],rewards:[],claims:[],pin:''};
+],notes:'',draw:'',night:false,paper:true,awake:false,menu:['','','','','','',''],tasks:[],done:{},stars:{},timers:[],rewards:[],claims:[],pin:'',extras:[],goals:{}};
 var EV={}, photos=[];
 var view='home', cursor=new Date(), hidden={}, editing=null, lastTouch=Date.now(), shownDay='', wake=null, audio=null, photoIndex=0, openMember=null;
 var WEEK=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+var AVATARS=['🦊','🐼','🦁','🐸','🐯','🐨','🐵','🐰','🐶','🐱','🦄','🦖','🐙','🦋','🐝','🐧','🦉','🐳','👧','👦','👩','👨','👵','👴','🦸','🧚','🧑‍🚀','🤖','👑','⭐','🌈','🚀','⚽','🏠'];
+var ACTIVITIES=['⚽','🏀','🏊','🥋','💃','🎹','🎸','🎨','🇬🇧','🤸','🚴','🎾','♟️','🤖','📚','🎭','⛸️','🏐'];
 
 function $(id){return document.getElementById(id);}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
@@ -342,6 +425,173 @@ function tasksFor(mid,day){
 }
 function doneToday(){var d=iso(new Date());return S.done[d]||(S.done[d]={});}
 
+/* ---------- horarios y metas ---------- */
+function mins(h){var p=h.split(':');return +p[0]*60+(+p[1]);}
+function nowMins(){var d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60;}
+function hasWindow(t){return !!(t.from&&t.to&&mins(t.to)>mins(t.from));}
+function windowText(t){
+  if(!hasWindow(t))return t.mins?'Dura '+t.mins+' min':'';
+  var n=nowMins();
+  if(n<mins(t.from))return '🕒 De '+t.from+' a '+t.to;
+  if(n<mins(t.to))return '⏳ Quedan '+Math.ceil(mins(t.to)-n)+' min (hasta las '+t.to+')';
+  return '⌛ Se acabó el tiempo ('+t.to+')';
+}
+function bar(pct){var b=el('div','bar'),i=el('i');i.style.width=Math.max(0,Math.min(100,pct))+'%';b.appendChild(i);return b;}
+function goalOf(mid){
+  var list=S.rewards.slice().sort(function(a,b){return a.cost-b.cost;}), stars=S.stars[mid]||0;
+  if(!list.length)return null;
+  for(var i=0;i<list.length;i++)if(list[i].id===S.goals[mid])return list[i];
+  for(var j=0;j<list.length;j++)if(list[j].cost>stars)return list[j];
+  return list[list.length-1];
+}
+function party(){
+  var box=$('party'), icons=['⭐','🎉','🎈','✨','🏆'];
+  for(var i=0;i<24;i++){
+    var x=el('span','',icons[i%icons.length]);
+    x.style.left=(Math.random()*95)+'%';x.style.animationDelay=(Math.random()*.6)+'s';box.appendChild(x);
+  }
+  setTimeout(function(){box.textContent='';},3200);
+}
+function activeWindows(){
+  var n=nowMins(), today=wd(new Date()), done=doneToday();
+  return S.tasks.filter(function(t){return hasWindow(t)&&t.days.indexOf(today)>=0&&!done[t.id]&&n>=mins(t.from)&&n<mins(t.to);});
+}
+function drawStrip(){
+  var box=$('strip'), now=Date.now(), n=nowMins();box.textContent='';
+  function card(cls,face,text,left,pct,fn){
+    var c=el('div','doing '+cls), line=el('div');
+    add(line,el('b','',left),el('span','',face+' '+text));
+    add(c,line,bar(pct));c.onclick=fn;box.appendChild(c);
+  }
+  S.timers.forEach(function(t){
+    var left=Math.max(0,Math.ceil((t.end-now)/1000)), total=(t.end-(t.start||t.end-60000))/1000;
+    card(left?'':'ring','⏱',t.name,left?pad2(Math.floor(left/60))+':'+pad2(left%60):'¡Ya!',left/total*100,function(){
+      if(left&&!confirm('¿Quitar «'+t.name+'»?'))return;
+      S.timers=S.timers.filter(function(x){return x.id!==t.id;});save();drawStrip();
+    });
+  });
+  activeWindows().forEach(function(t){
+    var m=member(t.member);
+    card('',m.face||'',m.name+': '+t.title,Math.ceil(mins(t.to)-n)+' min',(mins(t.to)-n)/(mins(t.to)-mins(t.from))*100,function(){openTasks(t.member);});
+  });
+  var had=box.className==='show';
+  box.className=box.firstChild?'show':'';
+  if(had!==!!box.firstChild&&view!=='home'&&view!=='extras')renderCalendar();
+}
+function startTimer(name,minutes){
+  unlockAudio();
+  var now=Date.now();
+  S.timers=S.timers.filter(function(x){return x.name!==name;});
+  S.timers.push({id:uid(),name:name,start:now,end:now+minutes*60000});
+  save();closeAll();render();drawStrip();
+}
+
+/* ---------- extraescolares ---------- */
+function extrasOn(day){
+  return S.extras.filter(function(x){return x.days.indexOf(day)>=0;})
+    .sort(function(a,b){return (a.from||'').localeCompare(b.from||'');});
+}
+function hours(x){return x.from?x.from+(x.to?'–'+x.to:''):'';}
+function renderExtrasToday(){
+  var box=$('extrasToday'), n=nowMins();box.textContent='';
+  extrasOn(wd(new Date())).forEach(function(x){
+    var m=member(x.member), state='';
+    if(x.from){
+      var a=mins(x.from), b=x.to?mins(x.to):a+60;
+      if(n>=b)state='past';else if(n>=a)state='next';
+    }
+    var row=el('div','ev '+state), text=el('div');
+    if(state==='next')text.appendChild(el('em','','Ahora'));
+    add(text,el('div','',(x.face||'')+' '+x.title),el('div','sub',m.name));
+    add(row,el('b','',hours(x)||'Hoy'),face(m),text);
+    box.appendChild(row);
+  });
+  if(!box.firstChild)box.appendChild(el('p','sub','Hoy no hay extraescolares.'));
+}
+function renderExtras(){
+  var box=$('week'), today=wd(new Date());box.textContent='';
+  box.appendChild(el('div'));
+  WEEK.forEach(function(d,i){box.appendChild(el('div','hd'+(i===today?' hoy':''),d));});
+  var withAny=S.members.filter(function(m){return S.extras.some(function(x){return x.member===m.id;});});
+  (withAny.length?withAny:S.members).forEach(function(m){
+    var who=el('div','who');add(who,face(m),el('span','',m.name));box.appendChild(who);
+    WEEK.forEach(function(d,i){
+      var slot=el('div','slot');
+      extrasOn(i).filter(function(x){return member(x.member).id===m.id;}).forEach(function(x){
+        var b=button((x.face||'')+' '+x.title+(x.from?' '+x.from:''),'',function(){parent(function(){extraForm(x);});});
+        b.style.background=m.color;slot.appendChild(b);
+      });
+      box.appendChild(slot);
+    });
+  });
+}
+
+/* ---------- formularios de tarea y actividad ---------- */
+function selectFrom(list,value,aria){
+  var sel=el('select');sel.setAttribute('aria-label',aria);
+  if(value&&list.indexOf(value)<0)list=[value].concat(list);
+  list.forEach(function(v){var o=el('option','',v);o.value=v;sel.appendChild(o);});
+  sel.value=value||list[0];
+  return sel;
+}
+function dayPicker(days){
+  var grid=el('div','pick');
+  WEEK.forEach(function(name,i){
+    var b=button(name,days.indexOf(i)>=0?'on':'',function(){
+      var at=days.indexOf(i);
+      if(at<0){days.push(i);b.className='on';}else{days.splice(at,1);b.className='';}
+    });
+    b.style.padding='0';grid.appendChild(b);
+  });
+  return grid;
+}
+function timeInput(value,aria){var i=el('input');i.type='time';i.value=value||'';i.setAttribute('aria-label',aria);return i;}
+function pair(la,a,lb,b){
+  var box=el('div','two'), x=el('div'), y=el('div');
+  add(x,el('label','',la),a);add(y,el('label','',lb),b);
+  return add(box,x,y);
+}
+function taskForm(mid,task){
+  var days=task?task.days.slice():[0,1,2,3,4,5,6], name=el('input');
+  var from=timeInput(task&&task.from,'Desde'), to=timeInput(task&&task.to,'Hasta'), dur=el('input');
+  dur.type='number';dur.min=1;dur.value=task&&task.mins||'';dur.placeholder='10';dur.setAttribute('aria-label','Minutos');
+  var box=openList((task?'Editar tarea de ':'Nueva tarea de ')+member(mid).name,[button('Guardar','primary',function(){
+    var title=name.value.trim();
+    if(!title||!days.length){alert('Falta el nombre o los días.');return;}
+    if((from.value||to.value)&&!(from.value&&to.value&&to.value>from.value)){alert('Pon las dos horas, y la final posterior a la inicial.');return;}
+    var t=task||{id:'t'+uid(),member:mid};
+    t.title=title;t.days=days;t.from=from.value;t.to=to.value;t.mins=Math.max(0,parseInt(dur.value,10)||0);
+    if(!task)S.tasks.push(t);
+    save();openTasks(mid);render();drawStrip();
+  })]);
+  name.placeholder='Hacer la cama';name.value=task?task.title:'';name.setAttribute('aria-label','Tarea');
+  add(box,name,el('label','','Qué días'),dayPicker(days),
+    pair('Hacerla desde (opcional)',from,'hasta',to),
+    el('label','','Cronómetro en minutos (opcional): aparece el botón ▶'),dur);
+}
+function extraForm(extra){
+  var days=extra?extra.days.slice():[], name=el('input'), who=el('select');
+  S.members.forEach(function(m){var o=el('option','',(m.face?m.face+' ':'')+m.name);o.value=m.id;who.appendChild(o);});
+  who.value=extra?member(extra.member).id:S.members[S.members.length-1].id;who.setAttribute('aria-label','Quién');
+  var icon=selectFrom(ACTIVITIES,extra&&extra.face,'Dibujo');
+  var from=timeInput(extra&&extra.from,'Empieza'), to=timeInput(extra&&extra.to,'Termina');
+  var actions=[button('Guardar','primary',function(){
+    var title=name.value.trim();
+    if(!title||!days.length){alert('Falta el nombre o los días.');return;}
+    var x=extra||{id:'x'+uid()};
+    x.member=who.value;x.title=title;x.face=icon.value;x.days=days;x.from=from.value;x.to=to.value;
+    if(!extra)S.extras.push(x);
+    save();closeAll();render();
+  })];
+  if(extra)actions.unshift(button('Borrar','danger',function(){
+    if(!confirm('¿Borrar «'+extra.title+'»?'))return;
+    S.extras.splice(S.extras.indexOf(extra),1);save();closeAll();render();
+  }));
+  var box=openList(extra?'Editar actividad':'Nueva actividad',actions);
+  name.placeholder='Fútbol, piano, inglés...';name.value=extra?extra.title:'';name.setAttribute('aria-label','Actividad');
+  add(box,pair('Quién',who,'Dibujo',icon),el('label','','Actividad'),name,el('label','','Qué días'),dayPicker(days),pair('Empieza',from,'Termina',to));
+}
+
 /* ---------- inicio ---------- */
 function eventRow(e,ds,cls,left,tag){
   var m=member(e.member), row=el('div','ev '+cls), text=el('div');
@@ -375,18 +625,30 @@ function renderHome(){
   }
   if(!count)up.appendChild(el('p','sub','Nada a la vista'));
 
-  var people=$('people'), done=doneToday(), today=wd(now);people.textContent='';
+  var people=$('people'), done=doneToday(), today=wd(now), others=el('div','others');people.textContent='';
+  var active=S.members.filter(function(m){
+    return S.stars[m.id]||S.tasks.some(function(t){return t.member===m.id;})||S.claims.some(function(x){return x.member===m.id;});
+  });
   S.members.forEach(function(m){
-    var list=tasksFor(m.id,today), n=list.filter(function(x){return done[x.id];}).length;
-    var card=el('div','person'), ring=el('div','ringbox'), pct=list.length?n/list.length*100:0;
-    ring.style.background='conic-gradient('+m.color+' '+pct+'%,rgba(201,168,76,.3) 0)';
-    var f=face(m);ring.appendChild(f);
-    add(card,ring,el('strong','',m.name),el('div','sub',list.length?n+' de '+list.length:'sin tareas'),el('span','star','★ '+(S.stars[m.id]||0)));
+    if(active.length&&active.indexOf(m)<0){
+      others.appendChild(button((m.face||'')+' '+m.name,'',function(){openTasks(m.id);}));
+      return;
+    }
+    var list=tasksFor(m.id,today), n=list.filter(function(x){return done[x.id];}).length, stars=S.stars[m.id]||0;
+    var card=el('div','person'), ring=el('div','ringbox'), pct=list.length?n/list.length*100:0, goal=goalOf(m.id);
+    ring.style.background='conic-gradient('+m.color+' '+pct+'%,rgba(99,101,143,.22) 0)';
+    ring.appendChild(face(m));
+    add(card,ring,el('strong','',m.name),el('div','sub',list.length?(n===list.length?'¡Todo hecho! 🎉':n+' de '+list.length+' tareas'):'sin tareas'),el('span','star','★ '+stars));
     var gifts=S.claims.filter(function(x){return x.member===m.id;}).length;
     if(gifts)card.appendChild(el('span','star gift','🎁 '+gifts));
+    if(goal){
+      add(card,bar(stars/goal.cost*100),el('div','goal',(goal.face||'🎁')+' '+(stars>=goal.cost?'¡Ya puedes pedirlo!':'faltan '+(goal.cost-stars))));
+    }
     card.onclick=function(){openTasks(m.id);};
     people.appendChild(card);
   });
+  if(others.firstChild)people.appendChild(others);
+  renderExtrasToday();
 
   var c=$('count'), cd=countdowns();c.textContent='';
   if(cd.length){
@@ -471,11 +733,13 @@ function render(){
   document.body.className=S.night?'night':'';
   $('family').textContent=S.family;
   $('home').className='screen'+(view==='home'?' show':'');
-  $('calendar').className='screen'+(view==='home'?'':' show');
+  $('extras').className='screen'+(view==='extras'?' show':'');
+  $('calendar').className='screen'+(view==='month'||view==='week'?' show':'');
+  $('vextras').className=view==='extras'?'on':'';
   $('vhome').className=view==='home'?'on':'';
   $('vmonth').className=view==='month'?'on':'';
   $('vweek').className=view==='week'?'on':'';
-  if(view==='home')renderHome();else renderCalendar();
+  if(view==='home')renderHome();else if(view==='extras')renderExtras();else renderCalendar();
 }
 
 /* ---------- PIN de padres ---------- */
@@ -537,20 +801,30 @@ function openDay(ds){
 }
 function openTasks(mid){
   var m=member(mid), today=wd(new Date()), done=doneToday();
-  var box=openList('Tareas de '+m.name,[button('Nueva tarea (padres)','',function(){parent(function(){newTask(mid);});})]);
+  var box=openList((m.face||'')+' Tareas de '+m.name,[button('Nueva tarea (padres)','',function(){parent(function(){taskForm(mid);});})]);
   openMember=mid;
-  S.tasks.filter(function(t){return t.member===mid;}).forEach(function(t){
-    var row=el('div','item'), isToday=t.days.indexOf(today)>=0;
-    var b=button((done[t.id]?'✅ ':'⬜️ ')+t.title+(isToday?'':' (hoy no toca)'),done[t.id]?'done':'',function(){
+  S.tasks.filter(function(t){return t.member===mid;})
+    .sort(function(a,b){return (b.days.indexOf(today)>=0)-(a.days.indexOf(today)>=0);})
+    .forEach(function(t){
+    var row=el('div','task'), isToday=t.days.indexOf(today)>=0;
+    var b=button((done[t.id]?'✅ ':'⬜️ ')+t.title,done[t.id]?'done':'',function(){
       if(done[t.id]){
         if(!(S.stars[mid]>0)){alert('Esa estrella ya está canjeada: no se puede desmarcar.');return;}
         delete done[t.id];S.stars[mid]--;
+      }else{
+        done[t.id]=1;S.stars[mid]=(S.stars[mid]||0)+1;beep(1);
+        S.timers=S.timers.filter(function(x){return x.name!==t.title+' · '+m.name;});
+        if(tasksFor(mid,today).every(function(x){return done[x.id];}))party();
       }
-      else{done[t.id]=1;S.stars[mid]=(S.stars[mid]||0)+1;beep(1);}
-      save();openTasks(mid);render();
+      save();openTasks(mid);render();drawStrip();
     });
     b.disabled=!isToday;
-    add(row,b,button('✕','danger',function(){
+    var info=isToday?(done[t.id]?'':windowText(t)):'Hoy no toca';
+    if(info)b.appendChild(el('small','',info));
+    row.appendChild(b);
+    if(t.mins&&isToday&&!done[t.id])row.appendChild(button('▶','primary',function(){startTimer(t.title+' · '+m.name,t.mins);}));
+    row.appendChild(button('✏️','',function(){parent(function(){taskForm(mid,t);});}));
+    row.appendChild(button('✕','danger',function(){
       parent(function(){
         if(!confirm('¿Borrar la tarea «'+t.title+'»?'))return;
         S.tasks.splice(S.tasks.indexOf(t),1);save();openTasks(mid);render();
@@ -565,16 +839,25 @@ function rewardList(box,mid){
   var stars=S.stars[mid]||0;
   box.appendChild(el('h2','','Premios · tienes ★ '+stars));
   if(!S.rewards.length)box.appendChild(el('p','sub','Un adulto puede añadir premios en Ajustes.'));
-  S.rewards.forEach(function(r){
-    var missing=r.cost-stars, row=el('div','item');
-    var b=button((r.face||'🎁')+' '+r.title+' · ★ '+r.cost+(missing>0?' (faltan '+missing+')':''),missing>0?'':'primary',function(){
-      if(!confirm('¿Canjear «'+r.title+'» por '+r.cost+' estrellas?'))return;
-      S.stars[mid]=stars-r.cost;
-      S.claims.push({id:'c'+uid(),member:mid,title:r.title,cost:r.cost,face:r.face,date:iso(new Date())});
-      beep(2);save();openTasks(mid);render();
-    });
-    b.disabled=missing>0;
-    add(row,b);box.appendChild(row);
+  var goal=goalOf(mid);
+  S.rewards.slice().sort(function(a,b){return a.cost-b.cost;}).forEach(function(r){
+    var missing=r.cost-stars, card=el('div','reward'), head=el('div','head');
+    head.appendChild(el('span','',(r.face||'🎁')+' '+r.title));
+    if(missing>0){
+      head.appendChild(button(goal&&goal.id===r.id?'🎯 Mi meta':'Elegir meta',goal&&goal.id===r.id?'on':'',function(){
+        S.goals[mid]=r.id;save();openTasks(mid);render();
+      }));
+    }else{
+      head.appendChild(button('¡Canjear!','primary',function(){
+        if(!confirm('¿Canjear «'+r.title+'» por '+r.cost+' estrellas?'))return;
+        S.stars[mid]=stars-r.cost;
+        if(S.goals[mid]===r.id)delete S.goals[mid];
+        S.claims.push({id:'c'+uid(),member:mid,title:r.title,cost:r.cost,face:r.face,date:iso(new Date())});
+        beep(2);party();save();openTasks(mid);render();
+      }));
+    }
+    add(card,head,bar(stars/r.cost*100),el('div','sub','★ '+Math.min(stars,r.cost)+' de '+r.cost+(missing>0?' · faltan '+missing:' · ¡conseguido!')));
+    box.appendChild(card);
   });
   var mine=S.claims.filter(function(c){return c.member===mid;});
   if(!mine.length)return;
@@ -592,33 +875,12 @@ function rewardList(box,mid){
     box.appendChild(row);
   });
 }
-function newTask(mid){
-  var days=[0,1,2,3,4,5,6], input=el('input'), grid=el('div','days');
-  var box=openList('Nueva tarea de '+member(mid).name,[button('Guardar','primary',function(){
-    var name=input.value.trim();
-    if(!name||!days.length)return;
-    S.tasks.push({id:'t'+uid(),member:mid,title:name,days:days});
-    save();openTasks(mid);render();
-  })]);
-  input.placeholder='Hacer la cama';input.setAttribute('aria-label','Tarea');
-  WEEK.forEach(function(name,i){
-    var b=button(name,'on',function(){
-      var at=days.indexOf(i);
-      if(at<0){days.push(i);b.className='on';}else{days.splice(at,1);b.className='';}
-    });
-    grid.appendChild(b);
-  });
-  add(box,input,el('label','','Qué días'),grid);
-  input.focus();
-}
 function openTimers(){
   var name=el('input');name.placeholder='Nombre (pasta, deberes...)';name.setAttribute('aria-label','Nombre del temporizador');
   var box=openList('Temporizador',[]), grid=el('div','btns');
   [1,3,5,10,15,30].forEach(function(min){
     grid.appendChild(button(min+' min','primary',function(){
-      unlockAudio();
-      S.timers.push({id:uid(),name:name.value.trim()||min+' min',end:Date.now()+min*60000});
-      save();closeAll();drawPills();
+      startTimer(name.value.trim()||min+' min',min);
     }));
   });
   add(box,name,el('label','','Duración'),grid);
@@ -677,15 +939,8 @@ function beep(n){
   }
 }
 function drawPills(){
-  var box=$('pills'), now=Date.now();box.textContent='';
+  var box=$('pills');box.textContent='';
   box.appendChild(button('⏱ Temporizador','',openTimers));
-  S.timers.forEach(function(t){
-    var left=Math.max(0,Math.ceil((t.end-now)/1000));
-    box.appendChild(button(t.name+' '+(left?pad2(Math.floor(left/60))+':'+pad2(left%60):'¡Ya! ✕'),left?'':'ring',function(){
-      if(left&&!confirm('¿Quitar «'+t.name+'»?'))return;
-      S.timers=S.timers.filter(function(x){return x.id!==t.id;});save();drawPills();
-    }));
-  });
 }
 
 /* ---------- periódico (reposo) ---------- */
@@ -744,6 +999,11 @@ function field(value,aria,fn){
   i.oninput=function(){fn(i.value);save();render();};
   return i;
 }
+function avatarSelect(m){
+  var sel=selectFrom(AVATARS,m.face,'Avatar');
+  sel.onchange=function(){m.face=sel.value;save();render();};
+  return sel;
+}
 function memberRows(){
   var rows=$('memberRows');rows.textContent='';
   S.members.forEach(function(m,i){
@@ -752,10 +1012,11 @@ function memberRows(){
       if(!confirm('¿Quitar a '+m.name+'? Sus eventos pasarán a '+S.members[0].name+'.'))return;
       S.tasks=S.tasks.filter(function(t){return t.member!==m.id;});
       S.claims=S.claims.filter(function(c){return c.member!==m.id;});
+      S.extras=S.extras.filter(function(x){return x.member!==m.id;});
       S.members.splice(i,1);save();memberRows();render();
     });
     if(i===0)del.style.visibility='hidden';
-    rows.appendChild(add(el('div','row'),field(m.face||'','Cara (emoji)',function(v){m.face=v;}),field(m.name,'Nombre',function(v){m.name=v;}),color,del));
+    rows.appendChild(add(el('div','row'),avatarSelect(m),field(m.name,'Nombre',function(v){m.name=v;}),color,del));
   });
   $('addMember').style.display=S.members.length<6?'':'none';
 }
@@ -857,6 +1118,10 @@ $('bImport').onclick=function(){
       if(t&&t.id&&Array.isArray(t.days)&&!S.tasks.some(function(x){return x.id===t.id;}))S.tasks.push(t);
     });
     if(s.stars)S.stars=s.stars;
+    if(s.goals)S.goals=s.goals;
+    if(Array.isArray(s.extras))s.extras.forEach(function(x){
+      if(x&&x.id&&typeof x.title==='string'&&Array.isArray(x.days)&&!S.extras.some(function(y){return y.id===x.id;}))S.extras.push(x);
+    });
     if(Array.isArray(s.rewards))S.rewards=s.rewards.filter(function(r){return r&&r.id&&typeof r.title==='string'&&r.cost>0;});
     if(Array.isArray(s.claims))S.claims=s.claims.filter(function(c){return c&&c.id&&typeof c.title==='string'&&c.cost>0;});
     if(typeof s.family==='string')S.family=s.family;
@@ -876,6 +1141,8 @@ $('prev').onclick=function(){move(-1);};
 $('next').onclick=function(){move(1);};
 $('now').onclick=function(){show(view);};
 $('vhome').onclick=function(){show('home');};
+$('vextras').onclick=function(){show('extras');};
+$('addExtra').onclick=function(){parent(function(){extraForm();});};
 $('vmonth').onclick=function(){show('month');};
 $('vweek').onclick=function(){show('week');};
 $('add').onclick=function(){openEvent(null,iso(new Date()));};
@@ -898,9 +1165,10 @@ function tick(){
     var keep={};keep[iso(d)]=S.done[iso(d)]||{};S.done=keep;
     save();render();
   }else if(hhmm(d)!==lastMinute&&view==='home')renderHome();
+  else if(hhmm(d)!==lastMinute&&view==='extras')renderExtras();
   lastMinute=hhmm(d);
+  drawStrip();
   if(S.timers.length){
-    drawPills();
     if(S.timers.some(function(t){return t.end<=now;})){
       if(seconds%3===0)beep(3);
       $('paper').className='';lastTouch=now;
@@ -908,7 +1176,7 @@ function tick(){
   }
   if(++seconds%20===0&&photos.length>1){photoIndex++;if(view==='home')renderPhoto();}
   // Tras 3 minutos sin tocar: vuelve al inicio y muestra el periódico
-  if(now-lastTouch>180000&&$('paper').className!=='show'){
+  if(now-lastTouch>180000&&$('paper').className!=='show'&&!S.timers.length&&!activeWindows().length){
     lastTouch=now;lock();closeAll();hidden={};show('home');
     if(S.paper)showPaper();
   }
