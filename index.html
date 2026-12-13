@@ -323,6 +323,18 @@ footer button i{font-style:normal;font-size:32px}
   #guide{grid-column:1 / span 3;grid-row:2}
   #clock{justify-self:end}
 }
+
+/* ---------- v6: menú de Chispa ---------- */
+#chispaModal .modal{max-width:620px;text-align:center}
+#chispaFace svg{width:150px;height:150px;animation:hop 1.4s ease-in-out infinite}
+#chispaFace.dance svg{animation:dance .6s linear 6}
+#chispaFace.talk svg{animation:wiggle .35s linear 5}
+@keyframes dance{25%{transform:translateX(-60px) rotate(-30deg)}50%{transform:translateY(-30px) rotate(180deg) scale(1.2)}75%{transform:translateX(60px) rotate(330deg)}100%{transform:rotate(360deg)}}
+#chispaSay{background:#fff3b0;color:#23235b;border-radius:20px;padding:14px;margin:8px 0 12px;font-size:22px;font-weight:700;min-height:92px;display:flex;align-items:center;justify-content:center}
+#chispaMenu{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:8px}
+#chispaMenu button{display:flex;flex-direction:column;align-items:center;min-height:88px;justify-content:center;border-radius:18px;font-size:15px;font-weight:700}
+#chispaMenu i{font-style:normal;font-size:40px;line-height:1.1}
+#chispaMore{margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -438,6 +450,14 @@ footer button i{font-style:normal;font-size:32px}
   <div class="actions"><button data-close>Cerrar</button><button class="primary" id="mobAdd">Añadir</button></div>
 </div></div>
 
+<div class="overlay" id="chispaModal"><div class="modal card">
+  <div id="chispaFace"></div>
+  <div id="chispaSay"></div>
+  <div id="chispaMore"></div>
+  <div id="chispaMenu"></div>
+  <div class="actions"><button class="primary" id="chispaBye">¡Adiós, Chispa!</button></div>
+</div></div>
+
 <div class="overlay" id="noteModal"><div class="modal card">
   <h3>La nota</h3>
   <textarea id="notes" rows="4" placeholder="Lista de la compra, recados..."></textarea>
@@ -458,6 +478,7 @@ footer button i{font-style:normal;font-size:32px}
   <div class="check"><input type="checkbox" id="sNight"><label for="sNight">Tema oscuro</label></div>
   <div class="check"><input type="checkbox" id="sPaper"><label for="sPaper">Carrusel de fotos tras 3 minutos sin tocar</label></div>
   <p class="sub" id="awakeMsg"></p>
+  <p class="sub">Voz de Chispa: Piper con la voz «sharvard» (corpus Sharvard, Universidad de Edimburgo), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, con el tono modificado.</p>
   <h2>Copia de seguridad (sin fotos)</h2>
   <div class="btns"><button id="bCopy">Copiar</button><button id="bDown">Descargar</button><button id="bImport">Importar</button></div>
   <label for="io">Para importar, pega aquí la copia y pulsa Importar</label>
@@ -1496,16 +1517,127 @@ function guideSay(text){
   $('bubble').textContent=guideText;guideAt=Date.now();
   var g=$('guide');g.className='';void g.offsetWidth;g.className='talk';
 }
-// Lee en voz alta solo con voces instaladas en el iPad, para no enviar texto fuera
-function speak(text){
-  if(!window.speechSynthesis)return;
-  var voice=speechSynthesis.getVoices().filter(function(v){return v.localService&&/^es/i.test(v.lang);})[0];
-  if(!voice)return;
-  var u=new SpeechSynthesisUtterance(text.replace(/[^\wáéíóúüñÁÉÍÓÚÜÑ¿?¡!.,: ]/g,' '));
-  u.voice=voice;u.lang=voice.lang;u.pitch=1.5;u.rate=.95;
-  speechSynthesis.cancel();speechSynthesis.speak(u);
+// Voz de Chispa: frases ya grabadas en voz.json, sin enviar nada a ningún sitio.
+// Lo que lleva nombres, tareas u horas no está grabado: suena la frase comodín.
+var clips=null, playing=null, sayId=0, sayTimer=null;
+fetch('voz.json').then(function(r){return r.json();}).then(function(d){clips=d;}).catch(function(){});
+function stopVoice(){
+  sayId++;clearTimeout(sayTimer);
+  if(playing){try{playing.stop();}catch(e){}playing=null;}
 }
-$('guide').onclick=function(){guideTurn++;guideSay();speak(guideText);};
+function speak(text){
+  stopVoice();
+  unlockAudio();
+  if(!clips||!audio)return;
+  var bin=atob(clips[text]||clips['*']), bytes=new Uint8Array(bin.length), id=sayId;
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  audio.decodeAudioData(bytes.buffer,function(buf){
+    if(id!==sayId)return;
+    playing=audio.createBufferSource();playing.buffer=buf;playing.connect(audio.destination);playing.start();
+  },function(){});
+}
+
+// Ruiditos hechos en el iPad: cada uno es una lista de [nota inicial, nota final, cuándo, cuánto dura]
+var SOUNDS={boing:[[150,600,0,.35],[600,250,.35,.25]],tada:[[523,523,0,.15],[659,659,.15,.15],[784,1046,.3,.5]],
+  fart:[[140,60,0,.45]],magic:[[880,1760,0,.2],[1175,2350,.15,.2],[1568,3136,.3,.3]],tic:[[1000,1000,0,.05]]};
+function sound(name){
+  unlockAudio();
+  if(!audio)return;
+  SOUNDS[name].forEach(function(n){
+    var o=audio.createOscillator(), g=audio.createGain(), t=audio.currentTime+n[2];
+    o.type=name==='fart'?'sawtooth':'triangle';
+    o.frequency.setValueAtTime(n[0],t);o.frequency.exponentialRampToValueAtTime(n[1],t+n[3]);
+    g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+n[3]);
+    o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+n[3]);
+  });
+}
+
+var CHISTES=['¿Qué le dice un calcetín a otro? ¡Qué peste, compañero!',
+  '¿Qué hace una abeja en el gimnasio? ¡Zum-ba!',
+  '¿Cuál es el colmo de un jardinero? Que su novia se llame Rosa y le dé plantón.',
+  '¿Qué le dice el cero al ocho? ¡Bonito cinturón!',
+  '¿Por qué los pájaros vuelan al sur? Porque andando tardarían muchísimo.',
+  '¿Qué le dice una pared a otra? Nos vemos en la esquina.',
+  '¿Cómo se despiden los químicos? Ácido un placer.',
+  'Mamá, mamá, en el cole me llaman despistado. Niño, que tú vives en la casa de enfrente.',
+  '¿Qué animal es el más antiguo? La cebra, porque está en blanco y negro.',
+  'Ayer me comí un reloj. Se me hizo muy pesado, sobre todo repetir.',
+  '¿Qué hace un pez mago? ¡Nada por aquí, nada por allá!',
+  'Me he puesto los calzoncillos en la cabeza. Dicen que así se piensa mejor. No funciona, pero abriga.'];
+var ADIVINANZAS=[['Oro parece, plata no es. ¿Qué es?','El plátano 🍌'],
+  ['Blanca por dentro, verde por fuera. Si quieres que te lo diga, espera.','La pera 🍐'],
+  ['Tengo agujas y no sé coser, tengo números y no sé leer.','El reloj ⏰'],
+  ['Vuelo sin alas, silbo sin boca, y no me ves ni me tocas.','El viento 🌬️'],
+  ['Cuanto más le quitas, más grande es.','El agujero 🕳️'],
+  ['Tiene dientes y no come, tiene cabeza y no es hombre.','El ajo 🧄'],
+  ['Soy redonda como el mundo, al morir me despedazan, me reducen a pellejo y todo el jugo me sacan.','La naranja 🍊'],
+  ['Con su casa a cuestas va caminando y deja un camino de baba brillando.','El caracol 🐌']];
+var RETOS=[['Anda como un pingüino',15],['Quédate quieto como una estatua',10],['Salta como una rana',10],
+  ['Pon la cara más fea del mundo',8],['A la pata coja sin reírte',10],['Abraza a alguien de la casa',10],
+  ['Guarda 5 cosas antes de que llegue a cero',30],['Ruge como un león con dolor de muelas',8],['Tócate la nariz con la lengua. ¡Suerte!',10]];
+var bag={}, chispaTimer=null;
+// Va sacando sin repetir hasta agotar la lista
+function draw1(name,list){
+  if(!bag[name]||!bag[name].length)bag[name]=list.map(function(x,i){return i;}).sort(function(){return Math.random()-.5;});
+  return list[bag[name].pop()];
+}
+function tell(text,noise){
+  $('chispaSay').textContent=text;
+  var f=$('chispaFace');f.className='';void f.offsetWidth;f.className='talk';
+  stopVoice();
+  if(noise)sound(noise);
+  sayTimer=setTimeout(function(){speak(text);},noise?600:0);
+}
+function stopReto(){clearInterval(chispaTimer);chispaTimer=null;}
+function moreButton(text,fn){$('chispaMore').appendChild(button(text,'primary',fn));}
+var MENU=[['😂','Un chiste',function(){tell(draw1('c',CHISTES)+' ¡Ja, ja, ja!','boing');}],
+  ['🕵️','Adivinanza',function(){
+    var a=draw1('a',ADIVINANZAS);tell(a[0],'magic');
+    moreButton('Ver la respuesta',function(){$('chispaMore').textContent='';tell('¡Era '+a[1].toLowerCase()+'! ¿Lo habías adivinado?','tada');});
+  }],
+  ['🤸','Un reto',function(){
+    var r=draw1('r',RETOS), left=r[1];tell('Reto: '+r[0]+'. ¡Ya!','magic');
+    var count=el('div','big',left);$('chispaMore').appendChild(count);
+    chispaTimer=setInterval(function(){
+      count.textContent=--left;sound('tic');
+      if(left<=0){stopReto();$('chispaMore').textContent='';tell('¡Tiempo! Lo has hecho tan bien que se me han rizado las antenas.','tada');party();}
+    },1000);
+  }],
+  ['🏁','¿Qué me toca?',function(){
+    var lines=guideLines().filter(function(l){return /salto|meta|Hoy |pedir/.test(l);});
+    tell(lines.join(' ')||'Hoy no tienes tareas. ¡A vivir como un gato!','tada');
+  }],
+  ['🎁','Mi premio',function(){
+    var out=S.members.filter(function(m){return goalOf(m.id);}).map(function(m){
+      var g=goalOf(m.id), left=g.cost-(S.stars[m.id]||0);
+      return left>0?m.name+', te faltan '+left+' estrellas para '+g.title+'.':'¡'+m.name+', ya puedes pedir '+g.title+'!';
+    });
+    tell(out.join(' ')||'Aún no hay premios apuntados. ¡Pídeselos a los mayores!','magic');
+  }],
+  ['🕒','¿Qué hora es?',function(){
+    var d=new Date(), h=d.getHours()%12||12, m=d.getMinutes();
+    tell((h===1?'Es la una':'Son las '+h)+(m?' y '+m:' en punto')+'. Hora de... ¡mirarme a mí, que soy guapísimo!','tic');
+  }],
+  ['💃','¡Baila!',function(){
+    tell('¡Chin pon, chin pon! Mírame, que solo me sé este paso.','tada');
+    var f=$('chispaFace');f.className='';void f.offsetWidth;f.className='dance';
+  }],
+  ['💨','Un ruidito',function(){tell(draw1('p',['¡Uy! Ha sido la silla. Lo juro.','Perdón, se me ha escapado una idea por detrás.','Eso no he sido yo. Ha sido mi antena.']),'fart');}],
+  ['💪','Ánimos',function(){tell(draw1('m',['Eres más listo que un zorro con gafas.','Si recoger fuera deporte, ganarías la medalla de oro.','Hoy brillas tanto que me he puesto gafas de sol.','Un paso pequeño también cuenta. Yo tengo los pies diminutos y aquí estoy.']),'tada');}]];
+function openChispa(){
+  closeAll();stopReto();$('chispaMore').textContent='';
+  if(!$('chispaFace').firstChild)$('chispaFace').appendChild($('guide').querySelector('svg').cloneNode(true));
+  var menu=$('chispaMenu');menu.textContent='';
+  MENU.forEach(function(item){
+    var btn=button('','',function(){stopReto();$('chispaMore').textContent='';item[2]();});
+    add(btn,el('i','',item[0]),el('span','',item[1]));menu.appendChild(btn);
+  });
+  open('chispaModal');
+  tell('¡Holaaa! Soy Chispa. ¿A qué jugamos?','boing');
+}
+function byeChispa(){stopReto();stopVoice();closeAll();}
+$('guide').onclick=openChispa;
+$('chispaBye').onclick=byeChispa;
 setInterval(function(){if(!resting()&&Date.now()-guideAt>20000){guideTurn++;guideSay();}},5000);
 $('prev').onclick=function(){move(-1);};
 $('next').onclick=function(){move(1);};
