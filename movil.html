@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Apuntar">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Apuntar en casa</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:17px ui-rounded,-apple-system,system-ui,sans-serif;color:#23235b;background:linear-gradient(160deg,#7cc8ff,#c4a9ff 55%,#ffc3d8) fixed;padding:16px;padding-top:calc(16px + env(safe-area-inset-top))}
+main{max-width:480px;margin:0 auto}
+h1{font-size:24px;margin-bottom:10px}
+.card{background:#fff;border-radius:20px;padding:14px;margin-bottom:12px}
+button,input,select{font:inherit;color:inherit;min-height:46px;border-radius:12px;border:2px solid #c9dcff;background:#fff;padding:8px}
+input,select{width:100%;-webkit-appearance:none;background:#eef6ff}
+button{font-weight:700;cursor:pointer}
+button.on,button.primary{background:#ffd23f;border-color:#f0b400}
+label{display:block;font-size:14px;color:#63658f;margin:10px 0 4px}
+.tabs,.days{display:grid;grid-gap:6px}
+.tabs{grid-template-columns:repeat(3,1fr);margin-bottom:12px}
+.days{grid-template-columns:repeat(7,1fr)}
+.days button{padding:0}
+.two{display:grid;grid-template-columns:1fr 1fr;grid-gap:8px}
+.big{width:100%;font-size:19px;margin-top:10px}
+li{list-style:none;display:flex;align-items:center;margin-top:6px}
+li span{flex:1}
+</style>
+</head>
+<body>
+<main>
+  <h1>📲 Apuntar para el iPad</h1>
+  <div class="tabs" id="tabs"></div>
+  <div class="card"><div id="form"></div><button class="primary big" id="addItem">Añadir a la lista</button></div>
+  <div class="card"><b id="count">Lista vacía</b><ul id="list"></ul>
+    <button class="primary big" id="copy">Copiar para el iPad</button>
+    <button class="big" id="share">Compartir (AirDrop, mensaje...)</button>
+    <p id="msg" style="margin-top:8px"></p>
+  </div>
+</main>
+<script>
+(function(){
+'use strict';
+var TYPES=[['event','📅 Evento'],['task','⭐ Tarea'],['extra','⚽ Actividad'],['note','📝 Nota'],['menu','🍲 Menú']];
+var WEEK=['Lu','Ma','Mi','Ju','Vi','Sá','Do'];
+var names=JSON.parse(localStorage.getItem('movil.names')||'null')||[['m0','Familia'],['m3','Persona 3'],['m4','Persona 4'],['m1','Persona 1'],['m2','Persona 2']];
+var items=JSON.parse(localStorage.getItem('movil.items')||'[]');
+var type='event', f={};
+function $(id){return document.getElementById(id);}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function input(key,label,kind){
+  var i=el('input');i.type=kind||'text';i.id=key;
+  var l=el('label','',label);l.htmlFor=key;
+  var w=el('div');w.appendChild(l);w.appendChild(i);f[key]=i;return w;
+}
+function two(a,b){var w=el('div','two');w.appendChild(a);w.appendChild(b);return w;}
+function who(){
+  var w=el('div'), sel=el('select'), rename=el('button','','✏️ Cambiar este nombre');
+  names.forEach(function(n){var o=el('option','',n[1]);o.value=n[0];sel.appendChild(o);});
+  sel.value=localStorage.getItem('movil.who')||'m3';
+  rename.type='button';
+  rename.onclick=function(){
+    var n=names.filter(function(x){return x[0]===sel.value;})[0];
+    var v=prompt('Nombre tal como está en el iPad',n[1]);
+    if(!v)return;
+    n[1]=v.trim();localStorage.setItem('movil.names',JSON.stringify(names));draw();
+  };
+  w.appendChild(el('label','','Quién'));w.appendChild(sel);w.appendChild(rename);f.who=sel;return w;
+}
+function days(){
+  var w=el('div'), grid=el('div','days');f.days=[];
+  WEEK.forEach(function(d,i){
+    var b=el('button','',d);b.type='button';
+    b.onclick=function(){var at=f.days.indexOf(i);if(at<0){f.days.push(i);b.className='on';}else{f.days.splice(at,1);b.className='';}};
+    grid.appendChild(b);
+  });
+  w.appendChild(el('label','','Qué días'));w.appendChild(grid);return w;
+}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function draw(){
+  var tabs=$('tabs');tabs.textContent='';
+  TYPES.forEach(function(t){
+    var b=el('button',t[0]===type?'on':'',t[1]);
+    b.onclick=function(){type=t[0];draw();};tabs.appendChild(b);
+  });
+  var box=$('form');box.textContent='';f={};
+  function put(){for(var i=0;i<arguments.length;i++)box.appendChild(arguments[i]);}
+  if(type==='event'){put(input('title','Qué'),two(input('date','Fecha','date'),input('time','Hora (opcional)','time')),who());f.date.value=today();}
+  if(type==='task')put(input('title','Tarea'),who(),days());
+  if(type==='extra')put(input('title','Actividad'),who(),days(),two(input('from','Empieza','time'),input('to','Termina','time')));
+  if(type==='note')put(input('title','Nota o lista de la compra'));
+  if(type==='menu'){
+    var sel=el('select');['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'].forEach(function(d,i){var o=el('option','',d);o.value=i;sel.appendChild(o);});
+    sel.value=(new Date().getDay()+6)%7;f.day=sel;
+    put(el('label','','Día'),sel,input('lunch','Comida'),input('dinner','Cena'));
+  }
+}
+function label(it){
+  var icon=TYPES.filter(function(t){return t[0]===it.type;})[0][1].split(' ')[0];
+  var text=it.type==='menu'?[it.lunch,it.dinner].filter(Boolean).join(' / '):it.title;
+  return icon+' '+text+(it.whoName?' · '+it.whoName:'');
+}
+function list(){
+  localStorage.setItem('movil.items',JSON.stringify(items));
+  var ul=$('list');ul.textContent='';
+  items.forEach(function(it,i){
+    var li=el('li'), x=el('button','','✕');x.onclick=function(){items.splice(i,1);list();};
+    li.appendChild(el('span','',label(it)));li.appendChild(x);ul.appendChild(li);
+  });
+  $('count').textContent=items.length?'Para enviar: '+items.length:'Lista vacía';
+}
+$('addItem').onclick=function(){
+  var it={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:type};
+  ['title','date','time','from','to','lunch','dinner'].forEach(function(k){if(f[k])it[k]=f[k].value.trim();});
+  if(f.day)it.day=+f.day.value;
+  if(f.days)it.days=f.days.slice();
+  if(f.who){it.who=f.who.value;it.whoName=f.who.options[f.who.selectedIndex].textContent;localStorage.setItem('movil.who',it.who);}
+  var bad=type==='menu'?!(it.lunch||it.dinner):!it.title||(it.days&&!it.days.length)||(type==='event'&&!it.date);
+  if(bad){$('msg').textContent='Falta algún dato.';return;}
+  items.push(it);list();draw();$('msg').textContent='Añadido a la lista.';
+};
+function payload(){return JSON.stringify({movil:1,items:items});}
+function sent(){
+  $('msg').textContent='Listo. En el iPad: 📲 Del móvil → Pegar. Cuando esté dentro, vacía la lista con ✕.';
+}
+$('copy').onclick=function(){
+  if(!items.length){$('msg').textContent='La lista está vacía.';return;}
+  function manual(){prompt('Copia este texto',payload());}
+  if(navigator.clipboard)navigator.clipboard.writeText(payload()).then(sent,manual);else manual();
+};
+$('share').onclick=function(){
+  if(!items.length){$('msg').textContent='La lista está vacía.';return;}
+  if(navigator.share)navigator.share({text:payload()}).then(sent,function(){});
+  else $('msg').textContent='Usa Copiar.';
+};
+draw();list();
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');
+})();
+</script>
+</body>
+</html>
