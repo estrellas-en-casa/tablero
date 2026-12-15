@@ -1,14 +1,59 @@
 {
-  "name": "Calendario familiar",
-  "short_name": "Calendario",
+  "name": "Nuestra casa",
+  "short_name": "Nuestra casa",
+  "description": "Tablero familiar con tareas, calendario, extraescolares y Chispa. Los datos se guardan solo en este dispositivo.",
   "lang": "es",
+  "dir": "ltr",
+  "id": "./",
   "start_url": "./",
-  "display": "standalone",
-  "background_color": "#14171c",
-  "theme_color": "#14171c",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#e3f2f1",
+  "theme_color": "#0e8a94",
+  "categories": [
+    "lifestyle",
+    "productivity",
+    "kids"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "display_override": [
+    "fullscreen",
+    "standalone",
+    "minimal-ui"
+  ],
+  "screenshots": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Nuestra casa con Chispa"
+    }
   ]
 }

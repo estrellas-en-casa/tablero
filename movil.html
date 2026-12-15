@@ -4,40 +4,47 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#e3f2f1">
 <meta name="apple-mobile-web-app-title" content="Apuntar">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <title>Apuntar en casa</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:17px ui-rounded,-apple-system,system-ui,sans-serif;color:#23235b;background:linear-gradient(160deg,#7cc8ff,#c4a9ff 55%,#ffc3d8) fixed;padding:16px;padding-top:calc(16px + env(safe-area-inset-top))}
+body{font:17px ui-rounded,-apple-system,system-ui,sans-serif;color:#2b3350;background:linear-gradient(135deg,#e3f2f1,#fdf1e0) fixed;padding:16px;padding-top:calc(16px + env(safe-area-inset-top))}
 main{max-width:480px;margin:0 auto}
-h1{font-size:24px;margin-bottom:10px}
-.card{background:#fff;border-radius:20px;padding:14px;margin-bottom:12px}
-button,input,select{font:inherit;color:inherit;min-height:46px;border-radius:12px;border:2px solid #c9dcff;background:#fff;padding:8px}
-input,select{width:100%;-webkit-appearance:none;background:#eef6ff}
-button{font-weight:700;cursor:pointer}
-button.on,button.primary{background:#ffd23f;border-color:#f0b400}
-label{display:block;font-size:14px;color:#63658f;margin:10px 0 4px}
-.tabs,.days{display:grid;grid-gap:6px}
+h1{font-size:25px;font-weight:900;color:#2b3350;margin:4px 2px 14px}
+.card{background:#fff;border:1px solid #e6e9f2;border-radius:22px;box-shadow:0 2px 10px rgba(43,51,80,.07),0 10px 28px rgba(43,51,80,.06);padding:16px;margin-bottom:12px}
+button,input,select{font:inherit;color:inherit;min-height:46px;border-radius:14px;border:1px solid #e6e9f2;background:#f4f6fb;padding:8px 12px}
+input,select{width:100%;-webkit-appearance:none;background:#f4f6fb}
+button{font-weight:800;cursor:pointer;background:#fff}
+button.on,button.primary{background:#0e8a94;border-color:#0e8a94;color:#fff}
+button:active{transform:scale(.98)}
+label{display:block;font-size:13.5px;font-weight:800;color:#7a81a0;margin:12px 0 5px}
+.tabs,.days{display:grid;gap:6px}
 .tabs{grid-template-columns:repeat(3,1fr);margin-bottom:12px}
 .days{grid-template-columns:repeat(7,1fr)}
 .days button{padding:0}
-.two{display:grid;grid-template-columns:1fr 1fr;grid-gap:8px}
-.big{width:100%;font-size:19px;margin-top:10px}
-li{list-style:none;display:flex;align-items:center;margin-top:6px}
-li span{flex:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big{width:100%;font-size:18px;margin-top:10px}
+li{list-style:none;display:flex;align-items:center;gap:8px;margin-top:6px}
+li span{flex:1;min-width:0}
+.sub{color:#7a81a0;font-weight:700}
+#msg{color:#7a81a0;font-weight:700}
 </style>
 </head>
 <body>
 <main>
-  <h1>📲 Apuntar para el iPad</h1>
+  <h1>🦊 Apuntar para la tableta</h1>
   <div class="tabs" id="tabs"></div>
   <div class="card"><div id="form"></div><button class="primary big" id="addItem">Añadir a la lista</button></div>
   <div class="card"><b id="count">Lista vacía</b><ul id="list"></ul>
-    <button class="primary big" id="copy">Copiar para el iPad</button>
+    <button class="primary big" id="copy">Copiar para la tableta</button>
     <button class="big" id="share">Compartir (AirDrop, mensaje...)</button>
-    <p id="msg" style="margin-top:8px"></p>
+    <p id="msg" style="margin-top:10px"></p>
   </div>
 </main>
 <script>
@@ -45,8 +52,9 @@ li span{flex:1}
 'use strict';
 var TYPES=[['event','📅 Evento'],['task','⭐ Tarea'],['extra','⚽ Actividad'],['note','📝 Nota'],['menu','🍲 Menú']];
 var WEEK=['Lu','Ma','Mi','Ju','Vi','Sá','Do'];
-var names=JSON.parse(localStorage.getItem('movil.names')||'null')||[['m0','Familia'],['m3','Persona 3'],['m4','Persona 4'],['m1','Persona 1'],['m2','Persona 2']];
-var items=JSON.parse(localStorage.getItem('movil.items')||'[]');
+var DEMO=/[?&]demo=1(&|$)/.test(location.search), MK=DEMO?'movil.demo.':'movil.';
+var names=JSON.parse(localStorage.getItem(MK+'names')||'null')||[['m0','Familia'],['m3','Persona 3'],['m4','Persona 4'],['m1','Persona 1'],['m2','Persona 2']];
+var items=JSON.parse(localStorage.getItem(MK+'items')||'[]');
 var type='event', f={};
 function $(id){return document.getElementById(id);}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
@@ -59,13 +67,13 @@ function two(a,b){var w=el('div','two');w.appendChild(a);w.appendChild(b);return
 function who(){
   var w=el('div'), sel=el('select'), rename=el('button','','✏️ Cambiar este nombre');
   names.forEach(function(n){var o=el('option','',n[1]);o.value=n[0];sel.appendChild(o);});
-  sel.value=localStorage.getItem('movil.who')||'m3';
+  sel.value=localStorage.getItem(MK+'who')||'m3';
   rename.type='button';
   rename.onclick=function(){
     var n=names.filter(function(x){return x[0]===sel.value;})[0];
-    var v=prompt('Nombre tal como está en el iPad',n[1]);
+    var v=prompt('Nombre tal como está en la tableta',n[1]);
     if(!v)return;
-    n[1]=v.trim();localStorage.setItem('movil.names',JSON.stringify(names));draw();
+    n[1]=v.trim();localStorage.setItem(MK+'names',JSON.stringify(names));draw();
   };
   w.appendChild(el('label','','Quién'));w.appendChild(sel);w.appendChild(rename);f.who=sel;return w;
 }
@@ -103,7 +111,7 @@ function label(it){
   return icon+' '+text+(it.whoName?' · '+it.whoName:'');
 }
 function list(){
-  localStorage.setItem('movil.items',JSON.stringify(items));
+  localStorage.setItem(MK+'items',JSON.stringify(items));
   var ul=$('list');ul.textContent='';
   items.forEach(function(it,i){
     var li=el('li'), x=el('button','','✕');x.onclick=function(){items.splice(i,1);list();};
@@ -116,14 +124,14 @@ $('addItem').onclick=function(){
   ['title','date','time','from','to','lunch','dinner'].forEach(function(k){if(f[k])it[k]=f[k].value.trim();});
   if(f.day)it.day=+f.day.value;
   if(f.days)it.days=f.days.slice();
-  if(f.who){it.who=f.who.value;it.whoName=f.who.options[f.who.selectedIndex].textContent;localStorage.setItem('movil.who',it.who);}
+  if(f.who){it.who=f.who.value;it.whoName=f.who.options[f.who.selectedIndex].textContent;localStorage.setItem(MK+'who',it.who);}
   var bad=type==='menu'?!(it.lunch||it.dinner):!it.title||(it.days&&!it.days.length)||(type==='event'&&!it.date);
   if(bad){$('msg').textContent='Falta algún dato.';return;}
   items.push(it);list();draw();$('msg').textContent='Añadido a la lista.';
 };
 function payload(){return JSON.stringify({movil:1,items:items});}
 function sent(){
-  $('msg').textContent='Listo. En el iPad: 📲 Del móvil → Pegar. Cuando esté dentro, vacía la lista con ✕.';
+  $('msg').textContent='Listo. En la tableta: 📲 Del móvil → Pegar. Cuando esté dentro, vacía la lista con ✕.';
 }
 $('copy').onclick=function(){
   if(!items.length){$('msg').textContent='La lista está vacía.';return;}
@@ -136,7 +144,7 @@ $('share').onclick=function(){
   else $('msg').textContent='Usa Copiar.';
 };
 draw();list();
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').then(function(r){r.update();}).catch(function(){});
 })();
 </script>
 </body>
