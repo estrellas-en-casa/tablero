@@ -2518,7 +2518,7 @@ body.night #raceDrawer .todo>button.done{background:#1e4034;border-color:#2c5c4a
   <div class="check"><input type="checkbox" id="sPaper"><label for="sPaper">Carrusel de fotos tras 3 minutos sin tocar</label></div>
   <div class="check"><input type="checkbox" id="sAwake"><label for="sAwake">Pantalla siempre encendida (Wake Lock)</label></div>
   <p class="sub" id="awakeMsg"></p>
-  <h2>Voz de Chispa</h2><div class="voiceBtns"><button id="voiceNueva" type="button">🔊 Nueva de niños</button><button id="voiceClasica" type="button">⭐ Clásica</button><button id="voiceTest" type="button" class="primary">▶ Escuchar a Chispa</button></div><p class="sub">La nueva es una voz infantil creada para el zorrito. La clásica es la de siempre (Piper «sharvard», CC BY 3.0, tono modificado).</p>
+  <h2>Voz de Chispa</h2><p class="sub">Versión de la app: <b id="appVersion">v23</b></p><div class="voiceBtns"><button id="voiceNueva" type="button">🔊 Nueva de niños</button><button id="voiceClasica" type="button">⭐ Clásica</button><button id="voiceTest" type="button" class="primary">▶ Escuchar a Chispa</button></div><p class="sub">La nueva es una voz infantil creada para el zorrito. La clásica es la de siempre (Piper «sharvard», CC BY 3.0, tono modificado).</p>
   <h2>Instalar en la tableta Android</h2>
   <div class="btns"><button id="bInstall" class="primary">📲 Instalar app</button><button id="bFull">⛶ Pantalla completa</button></div>
   <p class="sub" id="installMsg"></p>
@@ -2536,6 +2536,7 @@ body.night #raceDrawer .todo>button.done{background:#1e4034;border-color:#2c5c4a
 (function(){
 'use strict';
 // Modo demo (?demo=1): datos de ejemplo en claves separadas, sin tocar los reales.
+var APP_VERSION='v23';window.__appVersion=APP_VERSION;
 var DEMO=/[?&]demo=1(&|$)/.test(location.search);
 var KEY=DEMO?'fcal.demo.v1':'fcal.v1', PKEY=DEMO?'fcal.demo.photos':'fcal.photos';
 var PHOTODB=DEMO?'fcal-demo':'fcal';
@@ -4527,9 +4528,11 @@ function guideSay(text,withVoice,ctx){
 // Voz de Chispa: clips por frase exacta o por contexto (FRASES), sin enviar nada.
 // Sin clip correcto para ese apartado NO suena nada: nunca un comodín ajeno.
 var clips=null, clipsClasica=null, clipsNueva=null, playing=null, sayId=0, sayTimer=null;
-function pickClips(){clips=(S.voice==='clasica'?clipsClasica:clipsNueva)||clipsNueva||clipsClasica;}
-fetch('voz-nueva.json').then(function(r){return r.json();}).then(function(d){clipsNueva=d;pickClips();}).catch(function(){});
-fetch('voz.json').then(function(r){return r.json();}).then(function(d){clipsClasica=d;pickClips();}).catch(function(){});
+function pickClips(){clips=(S.voice==='clasica'?clipsClasica:clipsNueva)||null;}
+var voiceReady=Promise.all([
+  fetch('voz-nueva.json?v=23',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){clipsNueva=d;}).catch(function(){}),
+  fetch('voz.json?v=23',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){clipsClasica=d;}).catch(function(){})
+]).then(function(){pickClips();});
 function renderVoiceBtns(){
   var n=$('voiceNueva'),c=$('voiceClasica');if(!n||!c)return;
   n.className=S.voice==='clasica'?'':'sel';c.className=S.voice==='clasica'?'sel':'';
@@ -4548,7 +4551,8 @@ function stopVoice(){
 }
 function clipKeyFor(text,ctx){
   if(!clips)return null;
-  if(clips[text])return text;
+  if(ctx==='hora')return null; // la hora solo suena por speakSeq con sus claves
+  if(text!=='*'&&clips[text])return text;
   if(ctx&&FRASES[ctx]){
     var ok=FRASES[ctx].filter(function(f){return clips[f];});
     if(ok.length)return draw1('voz-'+ctx,ok);
@@ -4556,6 +4560,7 @@ function clipKeyFor(text,ctx){
   return null;
 }
 function playKey(key,text,id,done){
+  if(!key||key==='*'||!clips){if(done)done();return;}
   var b64=clips[key];if(!b64){if(done)done();return;}
   var bin=atob(b64),bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
@@ -4567,18 +4572,29 @@ function playKey(key,text,id,done){
 }
 function speak(text,ctx){
   stopVoice();unlockAudio();
-  var key=clipKeyFor(text,ctx);
-  window.__lastSpeak={text:text,ctx:ctx||null,key:key};
-  if(!key||!audio)return;
-  playKey(key,text,sayId,null);
+  var id=sayId;
+  var go=function(){
+    if(id!==sayId)return;
+    var key=clipKeyFor(text,ctx);
+    window.__lastSpeak={text:text,ctx:ctx||null,key:key};
+    if(!key||!audio)return;
+    playKey(key,text,id,null);
+  };
+  if(clips)go();else voiceReady.then(go);
 }
 function speakSeq(keys,text,ctx){
   stopVoice();unlockAudio();
-  keys=keys.filter(function(k){return clips&&clips[k];});
-  window.__lastSpeak={text:text,ctx:ctx||null,key:keys.join(' + ')||null};
-  if(!keys.length||!audio)return;
-  var id=sayId,i=0;
-  (function next(){if(i>=keys.length){setTalking(false);return;}playKey(keys[i++],text,id,next);})();
+  var id=sayId;
+  var go=function(){
+    if(id!==sayId)return;
+    var ks=keys.filter(function(k){return k&&k!=='*'&&clips&&clips[k];});
+    if(ctx==='hora')ks=ks.filter(function(k){return /^(Tic, tac|Mira el reloj|Hora de mirar|Mi reloj de cola|Es la una|Son las |en punto|y )/.test(k);});
+    window.__lastSpeak={text:text,ctx:ctx||null,key:ks.join(' + ')||null};
+    if(!ks.length||!audio)return;
+    var i=0;
+    (function next(){if(i>=ks.length){setTalking(false);return;}playKey(ks[i++],text,id,next);})();
+  };
+  if(clips)go();else voiceReady.then(go);
 }
 
 // Ruiditos hechos en la tableta: cada uno es una lista de [nota inicial, nota final, cuándo, cuánto dura]
@@ -4911,7 +4927,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(hadController&&!reloading){reloading=true;location.reload();}
   });
-  navigator.serviceWorker.register('sw.js').then(function(reg){
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){
     function offer(worker){
       if(!worker||!hadController||document.getElementById('updateBar'))return;
       var bar=document.createElement('button');
