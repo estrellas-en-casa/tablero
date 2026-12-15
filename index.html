@@ -3110,6 +3110,7 @@ function startTimer(name,minutes){
   S.timers=S.timers.filter(function(x){return x.name!==name;});
   S.timers.push({id:uid(),name:name,start:now,end:now+minutes*60000});
   save();closeAll();render();drawStrip();
+  if(typeof guideSay==='function')guideSay('¡Temporizador en marcha: '+name+'! Te aviso cuando acabe.',true,'temporizador');
 }
 
 /* ---------- extraescolares ---------- */
@@ -3283,7 +3284,7 @@ function toggleTask(mid,t,srcEl){
     if(!(S.stars[mid]>0)){alert('Esa estrella ya está canjeada: no se puede desmarcar.');return;}
     delete done[t.id];S.stars[mid]--;
     save();render();drawStrip();
-    guideSay('Vale, lo desmarco. ¡Yo no he visto nada!',true);
+    guideSay(draw1('desmarcarTxt',FRASES.desmarcar),true,'desmarcar');
     return;
   }
   done[t.id]=1;S.stars[mid]=starsBefore+1;beep(1);lastPop=mid;
@@ -3291,11 +3292,11 @@ function toggleTask(mid,t,srcEl){
   var allDone=tasksFor(mid,today).every(function(x){return done[x.id];});
   var goalReached=goalBefore&&starsBefore<goalBefore.cost&&S.stars[mid]>=goalBefore.cost;
   save();render();drawStrip();
-  var cheers=['¡Toma ya, '+m.name+'! Una estrella para el bolsillo.','¡Bravo, '+m.name+'! He aplaudido tan fuerte que se me ha rizado la cola.','¡Eso es, '+m.name+'! Vas más rápido que un caracol con patines.'];
+  var cheers=['¡Toma ya, '+m.name+'! Una estrella para el bolsillo.','¡Bravo, '+m.name+'! He aplaudido tan fuerte que se me ha rizado la cola.','¡Eso es, '+m.name+'! Vas más rápido que un caracol con patines.','¡Bien hecho, '+m.name+'! Esa estrella ya es tuya.','¡Olé, '+m.name+'! Un salto más hacia tu premio.','¡Genial, '+m.name+'! Mi cola está haciendo la ola.'];
   var phrase=goalReached?'¡'+m.name+', has conseguido tu premio: '+goalBefore.title+'!'
     :allDone?'¡'+m.name+' ha llegado a la meta de hoy! ¡A bailar!'
-    :cheers[S.stars[mid]%cheers.length];
-  guideSay(phrase,true);
+    :draw1('cheerTxt',cheers);
+  guideSay(phrase,true,goalReached?'premio':allDone?'todo':'celebracion');
   celebrate(phrase,!!(allDone||goalReached));
   flyCelebration(fromRect,mid);
   if(goalReached||allDone)sound('tada');
@@ -3845,7 +3846,7 @@ function rewardList(box,mid){
         S.stars[mid]=stars-r.cost;
         if(S.goals[mid]===r.id)delete S.goals[mid];
         S.claims.push({id:'c'+uid(),member:mid,title:r.title,cost:r.cost,face:r.face,date:iso(new Date())});
-        beep(2);party();save();openTasks(mid);render();
+        beep(2);party();save();openTasks(mid);render();guideSay('¡Premio canjeado: '+r.title+'! A disfrutarlo, '+member(mid).name+'.',true,'premio');
       }));
     }
     add(card,head,bar(stars/r.cost*100),el('div','sub','★ '+Math.min(stars,r.cost)+' de '+r.cost+(missing>0?' · faltan '+missing:' · ¡conseguido!')));
@@ -4032,7 +4033,7 @@ $('noteDone').onclick=function(){
     for(var i=3;i<px.length;i+=40){if(px[i]){blank=false;break;}}
   }catch(e){blank=false;}
   S.draw=blank?'':padc.toDataURL('image/png');
-  save();closeAll();render();
+  save();closeAll();render();guideSay(draw1('notaTxt',FRASES.nota),true,'nota');
 };
 
 /* ---------- traer del móvil ---------- */
@@ -4453,46 +4454,78 @@ function move(dir){
 function show(v){if(v!=='race'&&typeof closeRaceTasks==='function')closeRaceTasks();view=v;cursor=new Date();render();guideSay();}
 
 /* ---------- Chispa, la guía ---------- */
+/* Frases de Chispa por contexto: el texto del bocadillo puede llevar datos
+   (nombre, tarea, hora, premio) y entonces suena una variante genérica DE ESE
+   contexto. Nunca un comodín de otro apartado: sin clip correcto, silencio. */
+var FRASES={
+saludo:['¡Holaaa! Soy Chispa. ¿A qué jugamos?','¡Hola, hola! Chispa al rescate. ¿Qué hacemos?','¡Buenas! Mi cola ya está contenta de verte.','¡Hola! Tócame un botón y te cuento cosas.','¡Saludos, familia! ¿Empezamos la aventura?','¡Aquí estoy! Chispa, para servir y para jugar.'],
+celebracion:['¡Bravo! ¡Una estrella más para el bolsillo! ¡Ja, ja, ja!','¡Toma ya! Una estrella más, ¡qué bien!','¡Olé! Esa tarea está hecha y la estrella es tuya.','¡Genial! Un salto más hacia tu premio.','¡Bien hecho! Mi cola está haciendo la ola.','¡Eso es! Estrella conseguida, a por la siguiente.'],
+desmarcar:['Vale, lo desmarco. ¡Yo no he visto nada!','Sin problema, lo desmarco.','Marcha atrás, como los cangrejos.','Vale, esa estrella vuelve a su sitio.','Desmarcado. Aquí no ha pasado nada.'],
+todo:['¡Meta de hoy conseguida! ¡A bailar!','¡Todo hecho hoy! Eres un campeón o una campeona.','¡Ya no queda nada por hoy! Fiesta en la madriguera.','¡Trabajo terminado! Mi cola aplaude sola.','¡Todas las tareas hechas! Qué orgullo de zorrito.','¡Fin de las tareas de hoy! A descansar y a jugar.'],
+premio:['¡Premio conseguido! ¡Qué emoción!','¡Lo lograste! Tu premio ya está aquí.','¡Meta alcanzada! A disfrutar tu premio.','¡Enhorabuena! Ese premio te lo has ganado.','¡Sííí! Premio para ti, campeón o campeona.','¡Conseguido! Hoy la casa entera celebra.'],
+premioFalta:['Te cuento cómo va tu premio. ¡Cada estrella acerca la meta!','Mira tu premio: ya queda menos que ayer.','Estrella a estrella, tu premio está más cerca.','Tu meta te espera. ¡A seguir sumando!','Casi, casi: sigue así y el premio es tuyo.'],
+queToca:['Te cuento lo que te toca hoy.','Vamos a ver tus tareas de hoy.','Esto es lo que tienes para hoy. ¡Tú puedes!','Repaso de tareas: escucha, escucha.','Tu lista de hoy está aquí. ¡A por ella!','Mira lo que te toca y elige por dónde empezar.'],
+sinTareas:['Hoy no tienes tareas. ¡A vivir como un gato!','Hoy no hay tareas para ti. ¡Día de descanso!','Sin tareas hoy: a jugar y a soñar.','Tu lista está vacía hoy. ¡Qué suerte!','Hoy no te toca nada. Yo me echo una siestecita.'],
+horaIntro:['Tic, tac. Te digo la hora.','Mira el reloj conmigo.','Hora de mirar la hora.','Mi reloj de cola dice que es esta hora.'],
+temporizador:['¡Temporizador en marcha! Te aviso cuando acabe.','Cuenta atrás empezada. ¡Tic, tac!','Reloj corriendo. Yo vigilo el tiempo.','Temporizador puesto. A la tarea, sin prisa pero sin pausa.','Empieza el tiempo. ¡Tú puedes!'],
+temporizadorFin:['¡Tiempo! Lo has hecho tan bien que se me han rizado las antenas.','¡Se acabó el tiempo! Muy bien hecho.','¡Ding, ding! Temporizador terminado.','¡Ya está! El reloj dice que has acabado.','¡Tiempo cumplido! Mi cola te aplaude.','¡Fin del temporizador! Buen trabajo.'],
+nota:['Nota guardada. ¡Que no se nos olvide!','Apuntado en la nota. Yo lo vigilo.','Nota lista. Queda pegada en la nevera imaginaria.','Guardado. Mi memoria de zorrito lo recuerda.','Nota hecha. ¡Qué bien organizado está todo!'],
+comida:['Te cuento qué hay de comer hoy.','Mmm, hoy toca algo rico. Mira el menú.','Mi barriga ya sabe lo que hay hoy.','Menú del día: escucha, escucha.','Hoy se come en casa, y huele de maravilla.'],
+extra:['Hoy hay actividad. ¡No vayas en pijama!','Repaso de actividades de hoy.','Apunta: hoy tienes un plan fuera de casa.','Actividad a la vista. Prepara la mochila.','Hoy toca salir. ¡A divertirse!'],
+calendario:['Miremos el calendario juntos.','Cuántos días... yo solo sé contar hasta tres.','El calendario guarda muchos planes.','Días, días y más días. ¡Ayúdame a contarlos!','Aquí están los planes de la familia.'],
+carrera:['¡Carrera! Cada tarea que marcas es un salto hacia la bandera.','A correr por las estrellas. ¿Quién llega antes a su meta?','La carrera está emocionante. ¡Pincha tu carita!','Cada estrella mueve tu avatar. ¡A por la meta!','Salida, carrera y meta. ¡Que gane la constancia!'],
+extras:['Toca una carita y te enseño sus horas.','Estas son las actividades de la semana.','Mira qué toca cada día.','Extraescolares a la vista. ¡A moverse!','Planes, horarios y mucha energía.'],
+animo:['Eres más listo que un zorro con gafas.','Si recoger fuera deporte, ganarías la medalla de oro.','Hoy brillas tanto que me he puesto gafas de sol.','Un paso pequeño también cuenta. Yo tengo los pies diminutos y aquí estoy.','Tú puedes. Y si no, lo intentamos juntos otra vez.','Cada día lo haces un poquito mejor. ¡Se nota!','Mi cola cree en ti. Y mi cola nunca se equivoca.','Respira, sonríe y a por ello. ¡Vamos!'],
+baile:['¡Chin pon, chin pon! Mírame, que solo me sé este paso.','¡A bailar! Mueve la cola como yo.','Música imaginaria, ¡ya! Baile de zorrito.','Un pasito aquí, otro allá. ¡Qué ritmo!','Baile de la estrella: gira, salta y ríe.'],
+ruidito:['¡Uy! Ha sido la silla. Lo juro.','Perdón, se me ha escapado una idea por detrás.','Eso no he sido yo. Ha sido mi antena.','¡Prrrt! Era mi cola, que está contenta.','Perdón, perdón. Culpa de las croquetas.','Ese ruido era un aplauso... de mi barriga.'],
+despedida:['¡Adiós! Vuelve pronto a jugar conmigo.','¡Hasta luego! Mi cola te saluda.','Me voy a mi madriguera. ¡Nos vemos!','¡Chao! Que tengas un día de estrellas.','Adiós, adiós. Chispa se despide bailando.'],
+retoFin:['¡Reto superado! Qué bien lo has hecho.','¡Tiempo! Reto conseguido, campeón o campeona.','¡Lo lograste! Mi cola hace la ola.','¡Fin del reto! Eres rapidísimo o rapidísima.','¡Bravo! Ese reto ya es tuyo.'],
+sinPremio:['Aún no hay premios apuntados. ¡Pídeselos a los mayores!','Todavía no hay premio elegido. Pide uno a los mayores.','Sin premio de momento. ¡Hay que inventar uno bueno!','Elige tu premio en ajustes y a por él.']
+};
 var JOKES=['¿Qué le dice un calcetín a otro? ¡Qué pies tan majos tenemos!',
   'Yo me cepillo los dientes todos los días. Y eso que solo tengo uno.',
   'He intentado hacer la cama... y la cama me ha hecho una siesta a mí.',
   'Los juguetes del suelo dicen que quieren volver a su casa.',
   'Si la ropa sucia anduviera sola, yo me quedaría sin trabajo.',
-  '¿Por qué el libro fue al médico? ¡Porque se le caían las hojas!'];
+  '¿Por qué el libro fue al médico? ¡Porque se le caían las hojas!',
+  'Mi cola brilla tanto que de noche leo sin luz.',
+  'He escondido una estrella... ¡ah, no, era mi cola!',
+  'Si me pierdo, seguid el rastro de purpurina.',
+  'Soy un zorrito puntual: siempre llego a la hora de jugar.'];
 var guideTurn=0, guideText='', guideAt=0;
 function guideLines(){
   var now=new Date(), today=wd(now), done=doneToday(), out=[], h=now.getHours();
-  if(S.timers.length)out.push('¡Tic, tac! El reloj corre más que yo cuando huele a galletas.');
+  if(S.timers.length)out.push({t:'¡Tic, tac! El reloj corre más que yo cuando huele a galletas.',c:'temporizador'});
   var kids=S.members.filter(function(m){return tasksFor(m.id,today).length;});
   kids.forEach(function(m){
     var left=tasksFor(m.id,today).filter(function(t){return !done[t.id];});
-    if(!left.length)out.push('🏆 ¡'+m.name+' ha llegado a la meta! Voy a bailar el baile del pollo.');
-    else out.push(m.name+', te '+(left.length===1?'queda 1 salto':'quedan '+left.length+' saltos')+'. Prueba con '+taskIcon(taskTitle(left[0]))+' '+taskTitle(left[0]).toLowerCase()+'.');
+    if(!left.length)out.push({t:'🏆 ¡'+m.name+' ha llegado a la meta de hoy! Voy a bailar el baile del pollo.',c:'todo'});
+    else out.push({t:m.name+', te '+(left.length===1?'queda 1 salto':'quedan '+left.length+' saltos')+'. Prueba con '+taskIcon(taskTitle(left[0]))+' '+taskTitle(left[0]).toLowerCase()+'.',c:'queToca'});
     var goal=goalOf(m.id), stars=S.stars[m.id]||0;
-    if(goal&&stars>=goal.cost)out.push('¡'+m.name+', ya puedes pedir '+(goal.face||'🎁')+' '+goal.title+'!');
+    if(goal&&stars>=goal.cost)out.push({t:'¡'+m.name+', ya puedes pedir '+(goal.face||'🎁')+' '+goal.title+'!',c:'premio'});
   });
   extrasOn(today).forEach(function(x){
-    if(x.to&&mins(x.to)>nowMins())out.push('Hoy '+member(x.member).name+' tiene '+x.title+(x.from?' a las '+x.from:'')+'. ¡No vayas en pijama!');
+    if(x.to&&mins(x.to)>nowMins())out.push({t:'Hoy '+member(x.member).name+' tiene '+x.title+(x.from?' a las '+x.from:'')+'. ¡No vayas en pijama!',c:'extra'});
   });
   var food=h<15?S.lunch[today]:S.menu[today];
-  if(food)out.push('Hoy toca '+food+'. Mi barriga ya está aplaudiendo.');
-  if(view==='extras')out.unshift('Toca una carita y te enseño sus horas.');
-  if(view==='race')out.unshift('¡Carrera! Cada tarea que marcas es un salto hacia la bandera.');
-  if(view==='month'||view==='week')out.unshift('Cuántos días... yo solo sé contar hasta tres. ¡Ayúdame!');
-  var hello='¡Hola! Soy Chispa. Tócame y te cuento cosas.';
-  out.push(hello,JOKES[(now.getDate()+guideTurn)%JOKES.length]);
+  if(food)out.push({t:'Hoy toca '+food+'. Mi barriga ya está aplaudiendo.',c:'comida'});
+  if(view==='extras')out.unshift({t:'Toca una carita y te enseño sus horas.',c:'extras'});
+  if(view==='race')out.unshift({t:'¡Carrera! Cada tarea que marcas es un salto hacia la bandera.',c:'carrera'});
+  if(view==='month'||view==='week')out.unshift({t:'Cuántos días... yo solo sé contar hasta tres. ¡Ayúdame!',c:'calendario'});
+  out.push({t:'¡Hola! Soy Chispa. Tócame y te cuento cosas.',c:'saludo'});
+  out.push({t:JOKES[(now.getDate()+guideTurn)%JOKES.length],c:null});
   return out;
 }
-function guideSay(text,withVoice){
-  var lines=guideLines();
-  guideText=text||lines[guideTurn%lines.length];
+function guideSay(text,withVoice,ctx){
+  var lines=guideLines(), line=lines[guideTurn%lines.length];
+  guideText=text||line.t; if(!text)ctx=line.c;
   $('bubble').textContent=guideText;guideAt=Date.now();
   var g=$('guide');g.className='talk';
   setTalking(true,guideText);
-  if(withVoice)speak(guideText);
+  if(withVoice)speak(guideText,ctx);
 }
-// Voz de Chispa: frases ya grabadas en voz.json, sin enviar nada a ningún sitio.
-// Lo que lleva nombres, tareas u horas no está grabado: suena la frase comodín.
+// Voz de Chispa: clips por frase exacta o por contexto (FRASES), sin enviar nada.
+// Sin clip correcto para ese apartado NO suena nada: nunca un comodín ajeno.
 var clips=null, clipsClasica=null, clipsNueva=null, playing=null, sayId=0, sayTimer=null;
 function pickClips(){clips=(S.voice==='clasica'?clipsClasica:clipsNueva)||clipsNueva||clipsClasica;}
 fetch('voz-nueva.json').then(function(r){return r.json();}).then(function(d){clipsNueva=d;pickClips();}).catch(function(){});
@@ -4504,25 +4537,48 @@ function renderVoiceBtns(){
 function setVoice(v){S.voice=v;save();pickClips();renderVoiceBtns();}
 document.addEventListener('DOMContentLoaded',function(){
   var n=$('voiceNueva'),c=$('voiceClasica'),t=$('voiceTest');
-  if(n)n.onclick=function(){setVoice('nueva');speak('¡Holaaa! Soy Chispa. ¿A qué jugamos?');};
-  if(c)c.onclick=function(){setVoice('clasica');speak('¡Holaaa! Soy Chispa. ¿A qué jugamos?');};
-  if(t)t.onclick=function(){speak('¡Holaaa! Soy Chispa. ¿A qué jugamos?');};
+  if(n)n.onclick=function(){setVoice('nueva');speak(draw1('saludoTxt',FRASES.saludo),'saludo');};
+  if(c)c.onclick=function(){setVoice('clasica');speak(draw1('saludoTxt',FRASES.saludo),'saludo');};
+  if(t)t.onclick=function(){speak(draw1('saludoTxt',FRASES.saludo),'saludo');};
   renderVoiceBtns();
 });
 function stopVoice(){
   sayId++;clearTimeout(sayTimer);setTalking(false);
   if(playing){try{playing.stop();}catch(e){}playing=null;}
 }
-function speak(text){
-  stopVoice();
-  unlockAudio();
-  if(!clips||!audio)return;
-  var b64=clips[text]||clips['*'];if(!b64)return;var bin=atob(b64), bytes=new Uint8Array(bin.length), id=sayId;
+function clipKeyFor(text,ctx){
+  if(!clips)return null;
+  if(clips[text])return text;
+  if(ctx&&FRASES[ctx]){
+    var ok=FRASES[ctx].filter(function(f){return clips[f];});
+    if(ok.length)return draw1('voz-'+ctx,ok);
+  }
+  return null;
+}
+function playKey(key,text,id,done){
+  var b64=clips[key];if(!b64){if(done)done();return;}
+  var bin=atob(b64),bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   audio.decodeAudioData(bytes.buffer,function(buf){
     if(id!==sayId)return;
-    playing=audio.createBufferSource();playing.buffer=buf;playing.connect(audio.destination);setTalking(true,text);playing.onended=function(){setTalking(false);};playing.start();
-  },function(){});
+    playing=audio.createBufferSource();playing.buffer=buf;playing.connect(audio.destination);
+    setTalking(true,text);playing.onended=function(){if(done)done();else setTalking(false);};playing.start();
+  },function(){if(done)done();});
+}
+function speak(text,ctx){
+  stopVoice();unlockAudio();
+  var key=clipKeyFor(text,ctx);
+  window.__lastSpeak={text:text,ctx:ctx||null,key:key};
+  if(!key||!audio)return;
+  playKey(key,text,sayId,null);
+}
+function speakSeq(keys,text,ctx){
+  stopVoice();unlockAudio();
+  keys=keys.filter(function(k){return clips&&clips[k];});
+  window.__lastSpeak={text:text,ctx:ctx||null,key:keys.join(' + ')||null};
+  if(!keys.length||!audio)return;
+  var id=sayId,i=0;
+  (function next(){if(i>=keys.length){setTalking(false);return;}playKey(keys[i++],text,id,next);})();
 }
 
 // Ruiditos hechos en la tableta: cada uno es una lista de [nota inicial, nota final, cuándo, cuánto dura]
@@ -4551,7 +4607,13 @@ var CHISTES=['¿Qué le dice un calcetín a otro? ¡Qué peste, compañero!',
   '¿Qué animal es el más antiguo? La cebra, porque está en blanco y negro.',
   'Ayer me comí un reloj. Se me hizo muy pesado, sobre todo repetir.',
   '¿Qué hace un pez mago? ¡Nada por aquí, nada por allá!',
-  'Me he puesto los calzoncillos en la cabeza. Dicen que así se piensa mejor. No funciona, pero abriga.'];
+  'Me he puesto los calzoncillos en la cabeza. Dicen que así se piensa mejor. No funciona, pero abriga.',
+  '¿Qué le dice una estrella a otra? ¡Nos vemos en el cielo, vecina!',
+  '¿Por qué los zorros no usan paraguas? Porque ya tienen la cola mojada de ideas.',
+  '¿Qué hace un reloj en la cocina? Da la hora de comer.',
+  '¿Cuál es el animal más divertido? El zorro, porque siempre está de broma en broma.',
+  '¿Qué le dice el zapato al calcetín? ¡Hoy te toca a ti oler mal!',
+  'He ido a la luna en pijama. La luna me ha dicho: vuelve a la cama.'];
 var ADIVINANZAS=[['Oro parece, plata no es. ¿Qué es?','El plátano 🍌'],
   ['Blanca por dentro, verde por fuera. Si quieres que te lo diga, espera.','La pera 🍐'],
   ['Tengo agujas y no sé coser, tengo números y no sé leer.','El reloj ⏰'],
@@ -4559,23 +4621,28 @@ var ADIVINANZAS=[['Oro parece, plata no es. ¿Qué es?','El plátano 🍌'],
   ['Cuanto más le quitas, más grande es.','El agujero 🕳️'],
   ['Tiene dientes y no come, tiene cabeza y no es hombre.','El ajo 🧄'],
   ['Soy redonda como el mundo, al morir me despedazan, me reducen a pellejo y todo el jugo me sacan.','La naranja 🍊'],
-  ['Con su casa a cuestas va caminando y deja un camino de baba brillando.','El caracol 🐌']];
+  ['Con su casa a cuestas va caminando y deja un camino de baba brillando.','El caracol 🐌'],
+  ['Tengo corona y no soy rey, tengo escamas y no soy pez. ¿Qué soy?','La piña 🍍'],
+  ['Subo llena y bajo vacía, y si no me apuro, la sopa se enfría.','La cuchara 🥄'],
+  ['Tiene ojos y no ve, tiene agua y no la bebe.','La patata 🥔'],
+  ['Cuanto más seca, más moja. ¿Qué es?','La toalla 🏖️']];
 var RETOS=[['Anda como un pingüino',15],['Quédate quieto como una estatua',10],['Salta como una rana',10],
   ['Pon la cara más fea del mundo',8],['A la pata coja sin reírte',10],['Abraza a alguien de la casa',10],
-  ['Guarda 5 cosas antes de que llegue a cero',30],['Ruge como un león con dolor de muelas',8],['Tócate la nariz con la lengua. ¡Suerte!',10]];
+  ['Guarda 5 cosas antes de que llegue a cero',30],['Ruge como un león con dolor de muelas',8],['Tócate la nariz con la lengua. ¡Suerte!',10],
+  ['Baila sin música como si tuvieras hormigas',12],['Di tu nombre al revés tres veces',10],['Camina de puntillas sin hacer ruido',12],['Haz 5 saltos de estrella',10]];
 var bag={}, chispaTimer=null;
 // Va sacando sin repetir hasta agotar la lista
 function draw1(name,list){
   if(!bag[name]||!bag[name].length)bag[name]=list.map(function(x,i){return i;}).sort(function(){return Math.random()-.5;});
   return list[bag[name].pop()];
 }
-function tell(text,noise){
+function tell(text,noise,ctx){
   $('chispaSay').textContent=text;
   var f=$('chispaFace');f.className='talk';
   setTalking(true,text);
   stopVoice();
   if(noise)sound(noise);
-  sayTimer=setTimeout(function(){speak(text);},noise?600:0);
+  sayTimer=setTimeout(function(){speak(text,ctx);},noise?600:0);
 }
 function stopReto(){clearInterval(chispaTimer);chispaTimer=null;}
 function moreButton(text,fn){$('chispaMore').appendChild(button(text,'primary',fn));}
@@ -4589,7 +4656,7 @@ var MENU=[['😂','Un chiste',function(){tell(draw1('c',CHISTES)+' ¡Ja, ja, ja!
     var count=el('div','big',left);$('chispaMore').appendChild(count);
     chispaTimer=setInterval(function(){
       count.textContent=--left;sound('tic');
-      if(left<=0){stopReto();$('chispaMore').textContent='';tell('¡Tiempo! Lo has hecho tan bien que se me han rizado las antenas.','tada');party();}
+      if(left<=0){stopReto();$('chispaMore').textContent='';tell(draw1('retoFinTxt',FRASES.retoFin),'tada','retoFin');party();}
     },1000);
   }],
   ['🏁','¿Qué me toca?',function(){
@@ -4606,7 +4673,7 @@ var MENU=[['😂','Un chiste',function(){tell(draw1('c',CHISTES)+' ¡Ja, ja, ja!
         else parts.push('Hoy no tienes tareas, '+m.name+'. ¡A vivir como un gato!');
         extrasOn(today).forEach(function(x){if(member(x.member).id===m.id)parts.push('Hoy tienes '+x.title+(x.from?' a las '+x.from:'')+'.');});
         if(goal)parts.push(stars>=goal.cost?'¡Y ya puedes pedir tu premio: '+goal.title+'!':'Te faltan '+(goal.cost-stars)+' estrellas para '+goal.title+'.');
-        tell(parts.join(' '),'tada');
+        tell(parts.join(' '),'tada',left.length?'queToca':(tasksFor(m.id,today).length?'todo':'sinTareas'));
       });
       b.style.borderColor=m.color;
       add(b,face(m),el('span','',m.name));
@@ -4619,18 +4686,26 @@ var MENU=[['😂','Un chiste',function(){tell(draw1('c',CHISTES)+' ¡Ja, ja, ja!
       var g=goalOf(m.id), left=g.cost-(S.stars[m.id]||0);
       return left>0?m.name+', te faltan '+left+' estrellas para '+g.title+'.':'¡'+m.name+', ya puedes pedir '+g.title+'!';
     });
-    tell(out.join(' ')||'Aún no hay premios apuntados. ¡Pídeselos a los mayores!','magic');
+    var anyLeft=S.members.some(function(m){var g=goalOf(m.id);return g&&(g.cost-(S.stars[m.id]||0))>0;});
+    tell(out.join(' ')||draw1('sinPremioTxt',FRASES.sinPremio),'magic',out.length?(anyLeft?'premioFalta':'premio'):'sinPremio');
   }],
   ['🕒','¿Qué hora es?',function(){
-    var d=new Date(), h=d.getHours()%12||12, m=d.getMinutes();
-    tell((h===1?'Es la una':'Son las '+h)+(m?' y '+m:' en punto')+'. Hora de... ¡mirarme a mí, que soy guapísimo!','tic');
+    var d=new Date();
+    if(FAKEHOUR!==null)d=new Date(2026,0,1,Math.floor(FAKEHOUR),Math.round((FAKEHOUR%1)*60));
+    var h=d.getHours()%12||12, m=d.getMinutes();
+    var horas=['','Es la una','Son las dos','Son las tres','Son las cuatro','Son las cinco','Son las seis','Son las siete','Son las ocho','Son las nueve','Son las diez','Son las once','Son las doce'];
+    var mins=['en punto','y uno','y dos','y tres','y cuatro','y cinco','y seis','y siete','y ocho','y nueve','y diez','y once','y doce','y trece','y catorce','y quince','y dieciséis','y diecisiete','y dieciocho','y diecinueve','y veinte','y veintiuno','y veintidós','y veintitrés','y veinticuatro','y veinticinco','y veintiséis','y veintisiete','y veintiocho','y veintinueve','y treinta','y treinta y uno','y treinta y dos','y treinta y tres','y treinta y cuatro','y treinta y cinco','y treinta y seis','y treinta y siete','y treinta y ocho','y treinta y nueve','y cuarenta','y cuarenta y uno','y cuarenta y dos','y cuarenta y tres','y cuarenta y cuatro','y cuarenta y cinco','y cuarenta y seis','y cuarenta y siete','y cuarenta y ocho','y cuarenta y nueve','y cincuenta','y cincuenta y uno','y cincuenta y dos','y cincuenta y tres','y cincuenta y cuatro','y cincuenta y cinco','y cincuenta y seis','y cincuenta y siete','y cincuenta y ocho','y cincuenta y nueve'];
+    var intro=draw1('horaIntroTxt',FRASES.horaIntro);
+    var text=intro+' '+(h===1?'Es la una':'Son las '+h)+(m?' y '+m:' en punto')+'.';
+    $('chispaSay').textContent=text;setTalking(true,text);stopVoice();sound('tic');
+    sayTimer=setTimeout(function(){speakSeq([intro,horas[h],mins[m]],text,'hora');},600);
   }],
   ['💃','¡Baila!',function(){
-    tell('¡Chin pon, chin pon! Mírame, que solo me sé este paso.','tada');
+    tell(draw1('baileTxt',FRASES.baile),'tada','baile');
     var f=$('chispaFace');f.className='dance';var ds=f.querySelector('.chispa');if(ds)ds.classList.add('dancing');party();
   }],
-  ['💨','Un ruidito',function(){tell(draw1('p',['¡Uy! Ha sido la silla. Lo juro.','Perdón, se me ha escapado una idea por detrás.','Eso no he sido yo. Ha sido mi antena.']),'fart');}],
-  ['💪','Ánimos',function(){tell(draw1('m',['Eres más listo que un zorro con gafas.','Si recoger fuera deporte, ganarías la medalla de oro.','Hoy brillas tanto que me he puesto gafas de sol.','Un paso pequeño también cuenta. Yo tengo los pies diminutos y aquí estoy.']),'tada');}]];
+  ['💨','Un ruidito',function(){tell(draw1('p',FRASES.ruidito),'fart','ruidito');}],
+  ['💪','Ánimos',function(){tell(draw1('m',FRASES.animo),'tada','animo');}]];
 function openChispa(){
   closeAll();stopReto();$('chispaMore').textContent='';
   $('chispaFace').innerHTML=chispaSVG('piensa');
@@ -4641,9 +4716,9 @@ function openChispa(){
     add(btn,el('i','',item[0]),el('span','',item[1]));menu.appendChild(btn);
   });
   open('chispaModal');
-  tell('¡Holaaa! Soy Chispa. ¿A qué jugamos?','boing');
+  tell(draw1('saludoTxt',FRASES.saludo),'boing','saludo');
 }
-function byeChispa(){stopReto();stopVoice();closeAll();}
+function byeChispa(){stopReto();closeAll();guideSay(draw1('despedidaTxt',FRASES.despedida),true,'despedida');}
 $('guide').onclick=function(){chispaReact($('guideFace'),Math.random()<.35);sound('boing');setTimeout(openChispa,reducedMotion?0:420);};
 $('chispaBye').onclick=byeChispa;
 setInterval(function(){if(!resting()&&Date.now()-guideAt>20000){guideTurn++;guideSay();}},5000);
@@ -4691,8 +4766,9 @@ function tick(){
   if(S.timers.length){
     if(S.timers.some(function(t){return !t.paused&&t.end<=now;})){
       if(seconds%3===0)beep(3);
+      if(!window.__timerSaid){window.__timerSaid=true;guideSay(draw1('timerFinTxt',FRASES.temporizadorFin),true,'temporizadorFin');}
       wakeUp();lastTouch=now;
-    }
+    }else window.__timerSaid=false;
   }
   if(++seconds%8===0&&$('saver').className==='show'&&photos.length){saverClock();slide();}
   // Tras 3 minutos sin tocar: vuelve al inicio y muestra el periódico
