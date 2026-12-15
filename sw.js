@@ -1,6 +1,6 @@
 // Nuestra casa: red primero, caché de respaldo.
 // Sube la versión de CACHE en cada publicación para que la tableta reciba la nueva.
-const CACHE = 'nuestra-casa-v16';
+const CACHE = 'nuestra-casa-v17';
 const FILES = ['./', 'index.html', 'movil.html', 'voz.json', 'voz-nueva.json', 'manifest.webmanifest',
   'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 

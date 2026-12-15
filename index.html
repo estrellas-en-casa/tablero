@@ -1968,6 +1968,236 @@ body.night .catRow .catCost{background:#4a3d1a;border-color:#6e5a24;color:#ffd94
   #todayCard .ev .face{width:30px;height:30px;font-size:16px}
   #todayCard .ev .sub{font-size:12px}
 }
+
+/* v17: navegación ABAJO en barra fina + panel único carrusel en Inicio.
+   Todo el ancho para carrusel y columnas de niños (tableta 10,1"). */
+#app{grid-template-columns:minmax(0,1fr);grid-template-rows:76px minmax(0,1fr) 56px;
+  grid-template-areas:"head" "main" "nav";padding:12px 14px;gap:10px}
+footer{flex-direction:row;align-items:stretch;gap:8px;padding:6px 10px;border-radius:20px}
+footer button{flex:1;flex-direction:row;gap:9px;font-size:15.5px;border-radius:14px;padding:4px 6px;min-height:44px}
+footer button svg{width:24px;height:24px;flex:none}
+#demoBadge{flex:0 0 auto;align-self:center;margin:0;max-width:118px;font-size:10px;padding:5px 7px}
+#strip{left:14px;right:14px;bottom:80px}
+#celebrate{left:50%;bottom:80px}
+#updateBar{bottom:80px;left:50%}
+#guideFace{width:58px;height:58px;flex-basis:58px}
+#guideFace svg{width:58px;height:58px}
+#clock{font-size:46px}
+#home{grid-template-columns:304px minmax(0,1fr);gap:16px}
+#todayCol{display:grid;grid-template-rows:minmax(0,1fr);gap:0}
+#carousel{display:flex;flex-direction:column;padding:18px 20px 14px;cursor:pointer}
+#carHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+#carTitle{font-size:19px;margin:0;color:var(--teal)}
+#carDots{display:flex;gap:2px}
+#carDots button{width:30px;height:30px;min-height:30px;padding:0;border:0;background:transparent;
+  display:grid;place-items:center;cursor:pointer}
+#carDots button i{width:11px;height:11px;border-radius:50%;background:var(--line);display:block;transition:background .2s,transform .2s}
+#carDots button.on i{background:var(--teal);transform:scale(1.35)}
+#carBody{flex:1;min-height:0;overflow:hidden}
+#carBody.carFade{animation:carFade .45s ease both}
+@keyframes carFade{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+#carBody .carNext{margin-bottom:12px}
+#carBody .carLabel{color:var(--teal);font-size:13px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+#carBody .carBig{font-size:31px;font-weight:900;line-height:1.15;margin:3px 0}
+#carBody .carSub{font-size:17px;color:var(--muted);font-weight:700;line-height:1.3}
+#carBody .carChip{display:inline-block;margin-top:9px;background:#fff3d6;border:1px solid #f3ddae;color:#8a5a12;
+  border-radius:999px;padding:4px 14px;font-size:15px;font-weight:800}
+body.night #carBody .carChip{background:#4a3d1a;border-color:#6e5a24;color:#ffd94d}
+#carBody .ev{grid-template-columns:56px 40px minmax(0,1fr);gap:10px;padding:11px 6px}
+#carBody .ev b{font-size:16px}
+#carBody .ev .face{width:40px;height:40px;font-size:21px}
+#carBody .ev>div{font-size:18px}
+#carBody .ev .sub,#carBody .ev .evwho{font-size:14px}
+#carBody .carMore{padding:9px 6px;font-weight:800;color:var(--muted);font-size:15px}
+#carBody .meal{display:flex;align-items:center;gap:16px;background:var(--card2);border-radius:20px;
+  padding:20px;margin-top:14px;cursor:pointer;color:var(--ink)}
+#carBody .meal b{font-size:40px;line-height:1}
+#carBody .meal div{font-size:24px;font-weight:900;line-height:1.2;min-width:0}
+#carBody .meal small{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:900}
+#carBody .carEmpty{text-align:center;color:var(--muted);padding:34px 10px}
+#carBody .carEmpty .carEmptyIcon{font-size:54px;line-height:1.2}
+#carBody .carEmpty p{font-size:19px;font-weight:800;margin:8px 0 0;line-height:1.35}
+#carFoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+#carNote{border:1px solid var(--line);background:var(--card2);border-radius:999px;
+  padding:6px 16px;font-size:14.5px;font-weight:800;color:var(--ink);min-height:38px;cursor:pointer;
+  max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#carHint{color:var(--muted);font-size:13px;font-weight:700;white-space:nowrap}
+#kidsHome>h2{font-size:22px;margin:2px 2px 12px}
+#kidCards{gap:18px}
+.kid{padding:15px 18px 13px}
+.khead .face{width:50px;height:50px;font-size:29px}
+.kid .todo{margin-bottom:7px}
+.kid .todo>button:first-child{min-height:48px;font-size:18.5px;padding:6px 15px;border-radius:18px}
+.kid .todo .ticon{width:40px;height:40px;flex-basis:40px;font-size:22px}
+.kid .todo .checkbox{width:32px;height:32px;flex-basis:32px}
+.todo .play{width:50px;flex-basis:50px}
+@media (max-height:720px){
+  #app{grid-template-rows:72px minmax(0,1fr) 52px;padding:10px 12px;gap:8px}
+  footer{padding:5px 8px;gap:6px}
+  footer button{font-size:14px;gap:7px;min-height:40px}
+  footer button svg{width:21px;height:21px}
+  #guideFace{width:50px;height:50px;flex-basis:50px}
+  #guideFace svg{width:50px;height:50px}
+  #clock{font-size:38px}
+  #bubble{font-size:14.5px;max-height:54px}
+  #home{grid-template-columns:272px minmax(0,1fr);gap:12px}
+  #carousel{padding:13px 15px 10px}
+  #carTitle{font-size:16px}
+  #carBody .carBig{font-size:24px}
+  #carBody .carSub{font-size:15px}
+  #carBody .ev{grid-template-columns:48px 34px minmax(0,1fr);gap:8px;padding:7px 4px}
+  #carBody .ev b{font-size:14px}
+  #carBody .ev .face{width:34px;height:34px;font-size:18px}
+  #carBody .ev>div{font-size:15.5px}
+  #carBody .meal{padding:13px 15px;margin-top:10px;gap:12px}
+  #carBody .meal b{font-size:30px}
+  #carBody .meal div{font-size:19px}
+  #carBody .carEmpty{padding:20px 8px}
+  #carBody .carEmpty .carEmptyIcon{font-size:40px}
+  #carBody .carEmpty p{font-size:16px}
+  #carNote{min-height:34px;font-size:13.5px}
+  #kidsHome>h2{font-size:18px;margin-bottom:8px}
+  #kidCards{gap:12px}
+  .kid{padding:11px 13px 10px}
+  .kid .todo{margin-bottom:4px}
+  .kid .todo>button:first-child{min-height:35px;font-size:15.5px;padding:4px 11px}
+  .kid .todo .ticon{width:30px;height:30px;flex-basis:30px;font-size:17px}
+  .kid .todo .checkbox{width:25px;height:25px;flex-basis:25px}
+  .todo .play{width:36px;flex-basis:36px}
+  #strip{bottom:70px}
+  #celebrate{bottom:70px}
+}
+@media (orientation:portrait){
+  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:64px minmax(0,1fr) 56px;
+    grid-template-areas:"head" "main" "nav"}
+  #home{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);overflow-y:auto}
+  #carousel{min-height:270px}
+  footer button{font-size:11px;flex-direction:column;gap:2px}
+  footer button svg{width:20px;height:20px}
+}
+@media (prefers-reduced-motion:reduce){#carBody.carFade{animation:none}}
+
+/* v17b: que todo quepa con la barra inferior (niños 1024 y carrera) */
+.lane{padding:14px 16px}
+.track{height:66px;margin:10px 0 4px}
+.runner{width:52px;height:52px;top:7px;margin-left:-26px;font-size:32px}
+.goalBadge{width:56px;height:56px;top:5px;font-size:28px}
+.lane .starpath{margin:8px 2px 4px}
+.chips{gap:7px}
+.chips .todo>button:first-child{min-height:43px;font-size:15.5px}
+@media (max-height:720px){
+  .khead .face{width:38px;height:38px;font-size:22px}
+  .khead strong{font-size:20px}
+  .kid .starpath{margin:4px 2px 0;font-size:12.5px}
+  .kid .goaltext{font-size:12.5px;margin:1px 0 5px}
+  .kid .todo>button:first-child{min-height:33px;font-size:14.5px}
+  .kid .todo .ticon{width:26px;height:26px;flex-basis:26px;font-size:15px}
+  .lane{padding:10px 13px}
+  .lhead .face{width:38px;height:38px;font-size:22px}
+  .lhead strong{font-size:20px}
+  .track{height:50px;margin:6px 0 2px}
+  .runner{width:40px;height:40px;top:5px;margin-left:-20px;font-size:24px}
+  .goalBadge{width:44px;height:44px;top:3px;font-size:22px}
+  .lane .starpath{margin:5px 2px 2px;font-size:12.5px}
+  .chips{gap:5px}
+  .chips .todo>button:first-child{min-height:34px;font-size:14px;padding:3px 10px}
+}
+/* v17c: menú de Chispa a pantalla completa útil, todas las acciones visibles */
+#chispaModal{padding:12px}
+#chispaModal .modal{width:100%;max-width:none;height:100%;max-height:none;overflow:hidden;
+  display:grid;grid-template-columns:330px minmax(0,1fr);
+  grid-template-rows:auto auto minmax(0,1fr) auto;
+  grid-template-areas:"face menu" "say menu" "more menu" "actions actions";
+  column-gap:22px;row-gap:8px;padding:20px 24px;border-radius:26px}
+#chispaFace{grid-area:face}
+#chispaFace svg{width:210px;height:210px}
+#chispaSay{grid-area:say;font-size:21px;margin:0;align-self:start}
+#chispaMore{grid-area:more;align-self:start;overflow:hidden}
+#chispaMenu{grid-area:menu;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:repeat(3,minmax(0,1fr));gap:14px;margin:0;min-height:0}
+#chispaMenu button{min-height:0;height:100%;font-size:19px;border-radius:24px;padding:10px;gap:6px}
+#chispaMenu i{font-size:52px}
+#chispaModal .actions{grid-area:actions;margin:0}
+#chispaModal .actions button{min-height:52px;font-size:18px;padding:8px 34px}
+.whoGrid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.whoGrid button{min-height:96px}
+@media (max-height:720px){
+  #chispaModal{padding:8px}
+  #chispaModal .modal{grid-template-columns:272px minmax(0,1fr);padding:14px 18px;column-gap:16px}
+  #chispaFace svg{width:150px;height:150px}
+  #chispaSay{font-size:17px;padding:10px 13px}
+  #chispaMenu{gap:10px}
+  #chispaMenu button{font-size:16.5px;border-radius:20px}
+  #chispaMenu i{font-size:40px}
+  #chispaModal .actions button{min-height:44px;font-size:16px}
+  .whoGrid button{min-height:78px}
+}
+@media (orientation:portrait){
+  #chispaModal .modal{grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto auto minmax(0,1fr) auto;
+    grid-template-areas:"face" "say" "more" "menu" "actions"}
+  #chispaFace svg{width:120px;height:120px}
+  #chispaMenu{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media (max-height:720px){
+  #app{grid-template-rows:64px minmax(0,1fr) 50px}
+  #kidsHome>h2{font-size:16px;margin:0 2px 6px}
+  .khead .face{width:34px;height:34px;font-size:20px}
+  .khead strong{font-size:19px}
+  .kid{padding:10px 12px 9px}
+  .kid .todo{margin-bottom:3px}
+  .kid .todo>button:first-child{min-height:31px;font-size:14px;padding:3px 10px}
+  .kid .todo .ticon{width:24px;height:24px;flex-basis:24px;font-size:14px}
+  .kid .todo .checkbox{width:22px;height:22px;flex-basis:22px}
+  .todo .play{width:32px;flex-basis:32px}
+  #carNote{max-width:none;flex:none}
+  #carHint{display:none}
+  .track{height:44px}
+  .runner{width:36px;height:36px;margin-left:-18px;font-size:21px}
+  .goalBadge{width:40px;height:40px;font-size:20px}
+  .chips{gap:4px}
+  .chips .todo>button:first-child{min-height:31px;font-size:13.5px}
+}
+
+/* v17d: las tarjetas no se salen de su fila (height:100% heredado empujaba) */
+#kidCards{height:auto;min-height:0}
+.kid{min-height:0;overflow:hidden}
+.lane{min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.chips{flex:1;min-height:0;display:flex;flex-direction:column}
+.chips .todo{flex:1;min-height:0}
+
+@media (max-height:720px){
+  .kid .goaltext{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kid .todo>button:first-child{min-height:29px}
+  .lane{padding:9px 12px}
+  .lhead .face{width:34px;height:34px;font-size:20px}
+  .track{height:40px;margin:5px 0 1px}
+  .runner{width:32px;height:32px;top:4px;margin-left:-16px;font-size:19px}
+  .goalBadge{width:36px;height:36px;top:2px;font-size:18px}
+  .lane .starpath{margin:4px 2px 1px;font-size:12px}
+  .chips{gap:3px}
+  .chips .todo>button:first-child{min-height:28px;font-size:13px;padding:2px 9px}
+  .chips .todo .primary{flex-basis:34px}
+}
+
+@media (max-height:720px){
+  .todo .play,.chips .todo .primary{min-height:0}
+  .khead{line-height:1}
+  .khead .star{padding:2px 10px;font-size:15px}
+}
+#carNote{max-width:none;flex:none}
+
+/* v17f: en el menú grande, Chispa a la izquierda y centrada verticalmente */
+#chispaModal .modal{grid-template-rows:minmax(0,1fr) auto auto auto minmax(0,1fr) auto;
+  grid-template-areas:". menu" "face menu" "say menu" "more menu" ". menu" "actions actions"}
+#chispaFace{align-self:center;justify-self:center}
+#chispaSay{align-self:center;justify-self:stretch;text-align:center}
+#chispaMore{align-self:center;justify-self:center;text-align:center}
+@media (orientation:portrait){
+  #chispaModal .modal{grid-template-rows:auto auto auto minmax(0,1fr) auto;
+    grid-template-areas:"face" "say" "more" "menu" "actions"}
+}
 </style>
 </head>
 <body>
@@ -1983,9 +2213,11 @@ body.night .catRow .catCost{background:#4a3d1a;border-color:#6e5a24;color:#ffd94
 
   <div class="screen show" id="home">
     <div id="todayCol">
-      <section id="hero" aria-label="Qué toca ahora"></section>
-      <section class="card scroll" id="todayCard"><h2><span class="hic" data-icon="calendar"></span>Hoy en casa</h2><div id="todayList"></div></section>
-      <section class="card" id="homeMini" aria-label="De un vistazo"></section>
+      <section class="card" id="carousel" aria-label="Eventos, menú y extraescolares">
+        <div id="carHead"><h2 id="carTitle"></h2><div id="carDots" aria-label="Vistas del panel"></div></div>
+        <div id="carBody"></div>
+        <div id="carFoot"><button id="carNote" type="button">📝 La nota</button><span id="carHint">Toca para abrir</span></div>
+      </section>
     </div>
     <div id="kidsHome"><h2 id="kidsTitle"></h2><div id="kidCards"></div></div>
     <div id="side" hidden>
@@ -2870,22 +3102,99 @@ function nextThing(){
   }
   return null;
 }
-function renderHero(){
-  var hero=$('hero'), nt=nextThing(), cd=countdowns()[0], d=daypart();
-  hero.textContent='';
-  var pic=el('div','hicon',nt?(nt.item.face||'📌'):(d==='noche'?'🌙':'☀️'));
-  var text=el('div','htext');
-  if(nt){
-    add(text,el('div','hlabel',nt.label),el('div','htitle',nt.item.title),
-      el('div','hsub',(nt.item.face?nt.item.face+' ':'')+nt.item.sub+' · '+nt.item.time));
-  }else{
-    add(text,el('div','hlabel',d==='noche'?'A descansar':'Día libre'),
-      el('div','htitle',d==='noche'?'Dientes, pijama y a soñar':'¡Nada apuntado! A jugar'),
-      el('div','hsub','Chispa vigila la casa.'));
-  }
-  if(cd)text.appendChild(el('span','hchip','🎈 '+(cd.days===0?'¡Hoy! ':cd.days===1?'Mañana: ':'En '+cd.days+' días: ')+title(cd.e,cd.ds)));
-  text.className='htext signpost';add(hero,pic,text);
+/* v17: panel único carrusel de Inicio (Eventos / Menú / Extraescolares) */
+var carIdx=0, carPausedUntil=0, carViews=[];
+function carEmpty(icon,text){
+  var box=el('div','carEmpty');
+  add(box,el('div','carEmptyIcon',icon),el('p','',text));
+  return box;
 }
+function buildCarViews(){
+  var now=new Date(), ds=iso(now), t=hhmm(now), views=[];
+  // EVENTOS: lo siguiente + hoy en casa + cuenta atrás
+  var evBox=el('div','carView'), nt=nextThing(), cd=countdowns()[0], d=daypart();
+  var next=el('div','carNext');
+  if(nt){
+    add(next,el('div','carLabel',nt.label),el('div','carBig',nt.item.title),
+      el('div','carSub',(nt.item.face?nt.item.face+' ':'')+nt.item.sub+' · '+nt.item.time));
+  }else{
+    add(next,el('div','carLabel',d==='noche'?'A descansar':'Día libre'),
+      el('div','carBig',d==='noche'?'Dientes, pijama y a soñar':'¡Nada apuntado! A jugar'),
+      el('div','carSub','Chispa vigila la casa.'));
+  }
+  if(cd)next.appendChild(el('span','carChip','🎈 '+(cd.days===0?'¡Hoy! ':cd.days===1?'Mañana: ':'En '+cd.days+' días: ')+title(cd.e,cd.ds)));
+  evBox.appendChild(next);
+  var todayEvents=eventsOn(ds), nextDone=false;
+  todayEvents.slice(0,4).forEach(function(e){
+    var past=e.time&&e.time<t, isNext=e.time&&!past&&!nextDone;
+    if(isNext)nextDone=true;
+    evBox.appendChild(eventRow(e,ds,isNext?'next':past?'past':'',e.time||'Todo el día',isNext?'Ahora toca':''));
+  });
+  if(todayEvents.length>4)evBox.appendChild(el('div','carMore','+'+(todayEvents.length-4)+' más hoy · toca para ver el calendario'));
+  if(!todayEvents.length)evBox.appendChild(el('div','carMore','Hoy no hay eventos apuntados.'));
+  views.push({key:'eventos',title:'📅 Eventos',body:evBox,go:function(){show('month');}});
+  // MENÚ de hoy
+  var menuBox=el('div','carView'), lunch=S.lunch[wd(now)], dinner=dinnerToday();
+  if(lunch||dinner){
+    add(menuBox,meal('🥗','Comida',lunch),meal('🍲','Cena',dinner));
+  }else{
+    menuBox.appendChild(carEmpty('🍽️','El menú de hoy aún no está apuntado. Toca para ponerlo en Ajustes.'));
+  }
+  views.push({key:'menu',title:'🍽️ Menú de hoy',body:menuBox,go:function(){parent(openSettings);}});
+  // EXTRAESCOLARES de hoy
+  var exBox=el('div','carView'), ex=extrasOn(wd(now)), n=nowMins();
+  if(ex.length){
+    ex.slice(0,5).forEach(function(x){
+      var m=member(x.member), state='';
+      if(x.from){
+        var a=mins(x.from), b=x.to?mins(x.to):a+60;
+        if(n>=b)state='past';else if(n>=a)state='next';
+      }
+      var row=el('div','ev '+state), text=el('div');
+      if(state==='next')text.appendChild(el('em','','Ahora'));
+      add(text,el('div','',(x.face||'')+' '+x.title),el('div','sub',m.name));
+      add(row,el('b','',hours(x)||'Hoy'),face(m),text);
+      exBox.appendChild(row);
+    });
+    if(ex.length>5)exBox.appendChild(el('div','carMore','+'+(ex.length-5)+' más hoy'));
+  }else{
+    exBox.appendChild(carEmpty('⚽','Hoy no hay extraescolares. ¡Tarde de jugar!'));
+  }
+  views.push({key:'extras',title:'⚽ Extraescolares',body:exBox,go:function(){kid=null;show('extras');}});
+  return views;
+}
+function renderCarousel(fade){
+  carViews=buildCarViews();
+  if(carIdx>=carViews.length)carIdx=0;
+  var v=carViews[carIdx];
+  $('carTitle').textContent=v.title;
+  var body=$('carBody');body.textContent='';body.appendChild(v.body);
+  body.className=fade&&!reducedMotion?'carFade':'';
+  var dots=$('carDots');dots.textContent='';
+  carViews.forEach(function(view,i){
+    var b=button('',i===carIdx?'on':'',function(ev){
+      ev.stopPropagation();carIdx=i;carPausedUntil=Date.now()+25000;renderCarousel(true);
+    });
+    b.setAttribute('aria-label','Ver '+view.title);
+    b.appendChild(el('i'));
+    dots.appendChild(b);
+  });
+  var note=$('carNote');
+  note.textContent='📝 La nota'+(S.notes||S.draw?' •':'');
+  note.title=S.notes||(S.draw?'Hay un dibujo':'');
+}
+function carBusy(){
+  return view!=='home'||document.hidden||reducedMotion||resting()||
+    !!document.querySelector('.overlay.show')||
+    $('celebrate').className.indexOf('show')>=0||
+    $('strip').className==='show'||daypart()==='noche'||
+    Date.now()<carPausedUntil;
+}
+setInterval(function(){
+  if(carBusy()||!carViews.length)return;
+  carIdx=(carIdx+1)%carViews.length;
+  renderCarousel(true);
+},9000);
 function renderKids(){
   var box=$('kidCards'), done=doneToday(), today=wd(new Date());
   $('kidsTitle').textContent='★ Mis estrellas de hoy';
@@ -2935,47 +3244,13 @@ function renderKids(){
   lastPop=null;
 }
 function renderHome(){
-  var now=new Date(), ds=iso(now), t=hhmm(now), box=$('todayList'), nextDone=false;
-  renderHero();renderKids();
-  box.textContent='';
-  var todayEvents=eventsOn(ds);
-  todayEvents.slice(0,4).forEach(function(e){
-    var past=e.time&&e.time<t, next=e.time&&!past&&!nextDone;
-    if(next)nextDone=true;
-    box.appendChild(eventRow(e,ds,next?'next':past?'past':'',e.time||'Todo el día',next?'Ahora toca':''));
-  });
-  if(todayEvents.length>4){
-    var more=el('div','sub','+'+(todayEvents.length-4)+' más hoy · toca Calendario');
-    more.style.cssText='padding:7px 6px;font-weight:800';
-    box.appendChild(more);
-  }
-  if(!box.firstChild)box.appendChild(emptyState('Día libre en casa. ¿Apuntamos algo?','＋ Evento',function(){openEvent(null,ds);}));
-
-  var din=$('dinner');din.textContent='';
-  add(din,meal('🥗','Comida',S.lunch[wd(now)]),meal('🍲','Cena',dinnerToday()));
-  $('upcoming').textContent='';$('count').textContent='';
+  renderKids();
+  renderCarousel(false);
+  // Nota y menú ocultos de la rejilla antigua: se mantienen al día por si se usan
+  var din=$('dinner');if(din){din.textContent='';add(din,meal('🥗','Comida',S.lunch[wd(new Date())]),meal('🍲','Cena',dinnerToday()));}
   $('noteText').textContent=S.notes||(S.draw?'':'Toca para escribir o dibujar');
   $('noteImg').style.display=S.draw?'':'none';
   if(S.draw)$('noteImg').src=S.draw;
-
-  // Franja mínima: menú, cuenta atrás, extraescolares y nota en una línea cada uno
-  var mini=$('homeMini');mini.textContent='';
-  function miniRow(icon,text,sub,fn){
-    var b=button('','miniRow',fn), tx=el('span','miniText',text);
-    if(sub)tx.appendChild(el('small','',sub));
-    add(b,el('span','miniIcon',icon),tx);
-    mini.appendChild(b);
-  }
-  var lunch=S.lunch[wd(now)], dinner=dinnerToday();
-  miniRow('🍽️','Menú de hoy',(lunch?'Comida: '+lunch:'')+(lunch&&dinner?' · ':'')+(dinner?'Cena: '+dinner:'')||'Sin apuntar',
-    function(){parent(openSettings);});
-  var cd=countdowns()[0];
-  if(cd)miniRow('🎈',title(cd.e,cd.ds),cd.days===0?'¡Es hoy!':cd.days===1?'Mañana':'En '+cd.days+' días',
-    function(){show('month');});
-  var ex=extrasOn(wd(now));
-  miniRow('⚽','Extraescolares de hoy',ex.length?ex.map(function(x){return (x.from?x.from+' ':'')+x.title;}).join(' · '):'Ninguna hoy',
-    function(){kid=null;show('extras');});
-  miniRow('📝','La nota',S.notes||(S.draw?'Hay un dibujo':'Toca para escribir o dibujar'),openNote);
 }
 
 /* ---------- la carrera de tareas ---------- */
@@ -4009,6 +4284,12 @@ $('prev').onclick=function(){move(-1);};
 $('next').onclick=function(){move(1);};
 $('now').onclick=function(){show(view);};
 $('vhome').onclick=function(){show('home');};
+$('carousel').addEventListener('pointerdown',function(){carPausedUntil=Date.now()+25000;});
+$('carousel').onclick=function(ev){
+  if(ev.target.closest&&ev.target.closest('.ev,.meal,button'))return;
+  var v=carViews[carIdx];if(v)v.go();
+};
+$('carNote').onclick=function(ev){ev.stopPropagation();openNote();};
 $('vextras').onclick=function(){kid=null;show('extras');};
 $('vrace').onclick=function(){show('race');};
 $('vcal').onclick=function(){show('month');};
