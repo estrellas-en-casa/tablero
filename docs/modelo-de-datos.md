@@ -66,6 +66,10 @@ usa el primero de la lista.
 `HH:MM` (ambas o ninguna). `mins`: minutos de cronómetro opcional.
 Marcarla suma 1 estrella al miembro; desmarcarla la resta, salvo que ya
 esté canjeada. Las tareas traídas del móvil pueden no llevar `mins`.
+Las predefinidas de casa llevan además `preset` (`dientes`, `mesa`,
+`cama`, `juguetes`, `leer`, `ropa`, `plegar`); la de `mesa` muestra
+«Preparar la mesa» o «Quitar la mesa» alternando por día y entre
+hermanos, calculado desde la fecha sin guardar nada más.
 
 ### Premio y canje
 
@@ -77,6 +81,9 @@ esté canjeada. Las tareas traídas del móvil pueden no llevar `mins`.
 
 Al canjear se restan las estrellas y se crea un `claim` pendiente de
 entregar; un adulto lo marca entregado o lo anula devolviendo estrellas.
+Los premios del catálogo de la app llevan `catalog` con su clave; si la
+casa aún no tiene ningún premio, el catálogo de 13 entra solo, y si ya
+hay premios propios se conservan y el catálogo se añade desde Ajustes.
 
 ### Extraescolar
 

@@ -1863,6 +1863,111 @@ footer button{font-size:11.5px;letter-spacing:-.01em}
   #hero .big{font-size:19px}
   #hero .count{font-size:11px;padding:3px 8px;margin-top:4px}
 }
+
+/* v16: Chispa una sola vez (cabecera), 7 tareas predefinidas, catálogo de premios */
+body:has(.overlay.show) #guide{visibility:hidden}
+#hero .hicon{width:64px;height:64px;flex:0 0 64px;display:grid;place-items:center;font-size:38px;
+  background:var(--teal-soft);border:1px solid var(--line);border-radius:20px}
+.empty .emptyIcon{font-size:38px;line-height:1}
+#celebrate .bigStar{font-size:52px;line-height:1;color:#f2b705;flex:none;
+  text-shadow:0 3px 0 rgba(138,90,18,.35);animation:checkPop .5s cubic-bezier(.3,2,.5,1)}
+.doing .ttimerIcon{font-size:30px;flex:none;display:grid;place-items:center;width:48px}
+.catRow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;
+  padding:7px 10px;border:1px solid var(--line);border-radius:14px;margin-bottom:6px;background:var(--card2)}
+.catRow .catName{font-weight:800;font-size:15.5px;min-width:0}
+.catRow .catCost{font-weight:900;color:#8a5a12;background:#fff3d6;border:1px solid #f3ddae;
+  border-radius:999px;padding:3px 11px;white-space:nowrap}
+body.night .catRow .catCost{background:#4a3d1a;border-color:#6e5a24;color:#ffd94d}
+.catRow button{min-height:38px;padding:4px 14px;font-weight:800}
+.goalRow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;margin-bottom:7px}
+.goalRow .goalWho{font-weight:900;display:flex;align-items:center;gap:7px;min-width:110px}
+.goalRow select{min-height:44px;font-weight:700;width:100%}
+.tplAll{margin:2px 0 10px}
+.kid .todo{margin-bottom:6px}
+.kid .todo>button:first-child{min-height:40px}
+@media (max-height:720px){
+  .kid{padding:11px 12px 10px}
+  .khead .face{width:42px;height:42px;font-size:24px}
+  .khead strong{font-size:21px}
+  .kid .starpath{margin:6px 2px 0;font-size:14px}
+  .kid .goaltext{margin:1px 0 6px;font-size:13px}
+  .kid .todo{margin-bottom:5px}
+  .kid .todo>button:first-child{min-height:33px;font-size:13.6px;padding:3px 9px;gap:7px}
+  .kid .todo .ticon{width:26px;height:26px;flex-basis:26px;font-size:15px;border-radius:9px}
+  .kid .todo .checkbox{width:23px;height:23px;flex-basis:23px;font-size:14px}
+  #hero .hicon{width:52px;height:52px;flex-basis:52px;font-size:30px}
+}
+
+/* v16 Inicio ligero para tableta de 10,1": cabecera + columna estrecha + niños */
+#home{grid-template-columns:258px minmax(0,1fr);gap:16px}
+#side{display:none}
+#todayCol{grid-template-rows:auto minmax(0,1fr) auto;gap:14px}
+#guideFace{width:64px;height:64px;flex-basis:64px}
+#guideFace svg{width:64px;height:64px}
+#bubble{font-size:16px;max-height:64px}
+#clock{font-size:48px}
+#hero{padding:16px}
+#hero .htitle{font-size:27px}
+#hero .hsub{font-size:16px}
+#todayCard{padding:14px 16px}
+#todayCard .ev{padding:9px 6px}
+#todayCard .ev>div{font-size:16px}
+#homeMini{padding:10px 12px;display:grid;gap:7px}
+#homeMini .miniRow{display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+  border:1px solid var(--line);background:var(--card2);border-radius:14px;
+  padding:8px 11px;font-size:14.5px;font-weight:800;color:var(--ink);min-height:42px}
+#homeMini .miniRow .miniIcon{font-size:20px;flex:none}
+#homeMini .miniRow .miniText{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#homeMini .miniRow small{display:block;color:var(--muted);font-size:12px;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kidsHome>h2{font-size:21px;margin:2px 2px 12px}
+#kidCards{gap:16px}
+.kid{padding:18px 18px 16px;border-radius:26px}
+.khead .face{width:56px;height:56px;font-size:32px}
+.khead strong{font-size:27px}
+.khead .star{font-size:18px;padding:5px 15px}
+.kid .goaltext{font-size:15px}
+.kid .todo{margin-bottom:8px}
+.kid .todo>button:first-child{min-height:50px;font-size:17.5px;border-radius:18px;padding:7px 14px}
+.kid .todo .ticon{width:40px;height:40px;flex-basis:40px;font-size:22px}
+.kid .todo .checkbox{width:32px;height:32px;flex-basis:32px}
+.todo .play{width:46px;flex-basis:46px}
+@media (max-height:720px){
+  #home{grid-template-columns:238px minmax(0,1fr);gap:12px}
+  #todayCol{gap:10px}
+  #guideFace{width:54px;height:54px;flex-basis:54px}
+  #guideFace svg{width:54px;height:54px}
+  #clock{font-size:40px}
+  #hero{padding:11px 13px}
+  #hero .htitle{font-size:22px}
+  #hero .hsub{font-size:14px}
+  #todayCard{padding:11px 13px}
+  #todayCard .ev{padding:6px 4px}
+  #todayCard .ev>div{font-size:14.5px}
+  #homeMini{padding:8px 10px;gap:5px}
+  #homeMini .miniRow{min-height:36px;padding:5px 9px;font-size:13.5px}
+  #homeMini .miniRow .miniIcon{font-size:17px}
+  #kidsHome>h2{font-size:18px;margin-bottom:8px}
+  #kidCards{gap:12px}
+  .kid{padding:12px 13px 11px}
+  .khead .face{width:44px;height:44px;font-size:25px}
+  .khead strong{font-size:22px}
+  .kid .todo{margin-bottom:5px}
+  .kid .todo>button:first-child{min-height:36px;font-size:14.5px;padding:4px 10px}
+  .kid .todo .ticon{width:28px;height:28px;flex-basis:28px;font-size:16px}
+  .kid .todo .checkbox{width:24px;height:24px;flex-basis:24px}
+  .todo .play{width:34px;flex-basis:34px}
+}
+
+#todayCard .ev{padding:6px 6px;grid-template-columns:48px 34px minmax(0,1fr)}
+#todayCard .ev .face{width:34px;height:34px;font-size:18px}
+#todayCard h2{margin-bottom:6px}
+#hero .hchip{margin-top:5px}
+@media (max-height:720px){
+  #todayCard .ev{padding:4px;grid-template-columns:44px 30px minmax(0,1fr)}
+  #todayCard .ev .face{width:30px;height:30px;font-size:16px}
+  #todayCard .ev .sub{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -1880,10 +1985,10 @@ footer button{font-size:11.5px;letter-spacing:-.01em}
     <div id="todayCol">
       <section id="hero" aria-label="Qué toca ahora"></section>
       <section class="card scroll" id="todayCard"><h2><span class="hic" data-icon="calendar"></span>Hoy en casa</h2><div id="todayList"></div></section>
-      <section class="card" id="extrasCard"><h2><span class="hic" data-icon="ball"></span>Extraescolares de hoy</h2><div id="extrasToday"></div></section>
+      <section class="card" id="homeMini" aria-label="De un vistazo"></section>
     </div>
     <div id="kidsHome"><h2 id="kidsTitle"></h2><div id="kidCards"></div></div>
-    <div id="side">
+    <div id="side" hidden>
       <section class="card" id="menuCard"><h2><span class="hic" data-icon="menu"></span>Menú de hoy</h2><div id="dinner"></div></section>
       <section class="card" id="countCard"><h2><span class="hic" data-icon="flag"></span>Cuenta atrás</h2><div id="count"></div><div id="upcoming"></div></section>
       <section class="card note" id="note"><h2>La nota</h2><div id="noteText"></div><img id="noteImg" alt="Dibujo de la nota"></section>
@@ -2007,9 +2112,15 @@ footer button{font-size:11.5px;letter-spacing:-.01em}
   <h3>Ajustes</h3>
   <label for="sFamily">Nombre de la casa</label><input id="sFamily">
   <h2>Miembros (avatar, nombre, color)</h2><p class="sub">Toca el avatar de cada persona para cambiarlo.</p><div id="memberRows"></div><div id="quickMembers"></div><button id="addMember">＋ Miembro</button>
-  <h2>Premios (cara, premio, estrellas)</h2><div id="rewardRows"></div><button id="addReward">＋ Premio</button>
-  <h2>Tareas de cada día</h2>
-  <p class="sub">La idea es que cada niño tenga al menos 5 tareas al día. Toca una plantilla para añadirla a ese niño (todos los días); luego puedes editarla desde su lista de tareas.</p>
+  <h2>Premio objetivo de cada niño</h2>
+  <p class="sub">Elige el premio que persigue cada niño. Cada tarea hecha da 1 estrella.</p>
+  <div id="goalPickers"></div>
+  <h2>Catálogo de premios</h2>
+  <p class="sub">13 premios de menos a más emoción. «Añadir» lo suma a la lista de premios de casa; luego cada niño puede elegirlo como meta o canjearlo al llegar.</p>
+  <div id="rewardCatalog"></div>
+  <h2>Premios de casa (cara, premio, estrellas)</h2><div id="rewardRows"></div><button id="addReward">＋ Premio personalizado</button>
+  <h2>Tareas predefinidas de cada día</h2>
+  <p class="sub">Las 7 tareas de casa, todos los días, y cada una da 1 estrella. La mesa alterna sola: un día preparar y al siguiente quitar, y a cada niño le toca lo contrario que a su hermano. Toca una para añadirla o «Añadir todas»; no se duplican.</p>
   <div id="taskTemplates"></div>
   <h2>PIN de padres</h2><button id="changePin">Cambiar PIN</button>
   <h2>Menú (comida y cena)</h2><div id="menuRows"></div>
@@ -2019,7 +2130,7 @@ footer button{font-size:11.5px;letter-spacing:-.01em}
   <div class="check"><input type="checkbox" id="sPaper"><label for="sPaper">Carrusel de fotos tras 3 minutos sin tocar</label></div>
   <div class="check"><input type="checkbox" id="sAwake"><label for="sAwake">Pantalla siempre encendida (Wake Lock)</label></div>
   <p class="sub" id="awakeMsg"></p>
-  <h2>Voz de Chispa</h2><div class="voiceBtns"><button id="voiceNueva" type="button">🦊 Nueva de niños</button><button id="voiceClasica" type="button">⭐ Clásica</button><button id="voiceTest" type="button" class="primary">▶ Escuchar a Chispa</button></div><p class="sub">La nueva es una voz infantil creada para el zorrito. La clásica es la de siempre (Piper «sharvard», CC BY 3.0, tono modificado).</p>
+  <h2>Voz de Chispa</h2><div class="voiceBtns"><button id="voiceNueva" type="button">🔊 Nueva de niños</button><button id="voiceClasica" type="button">⭐ Clásica</button><button id="voiceTest" type="button" class="primary">▶ Escuchar a Chispa</button></div><p class="sub">La nueva es una voz infantil creada para el zorrito. La clásica es la de siempre (Piper «sharvard», CC BY 3.0, tono modificado).</p>
   <h2>Instalar en la tableta Android</h2>
   <div class="btns"><button id="bInstall" class="primary">📲 Instalar app</button><button id="bFull">⛶ Pantalla completa</button></div>
   <p class="sub" id="installMsg"></p>
@@ -2041,13 +2152,13 @@ var DEMO=/[?&]demo=1(&|$)/.test(location.search);
 var KEY=DEMO?'fcal.demo.v1':'fcal.v1', PKEY=DEMO?'fcal.demo.photos':'fcal.photos';
 var PHOTODB=DEMO?'fcal-demo':'fcal';
 var S={family:'Nuestra casa',members:[
-  {id:'m0',name:'Familia',color:'#3b6fc4',face:'🏠'},{id:'m1',name:'Persona 1',color:'#c2446a',face:'🦊'},
+  {id:'m0',name:'Familia',color:'#3b6fc4',face:'🏠'},{id:'m1',name:'Persona 1',color:'#c2446a',face:'🦄'},
   {id:'m2',name:'Persona 2',color:'#1f8a5b',face:'🐼'},{id:'m3',name:'Persona 3',color:'#c2701c',face:'🦁'}
 ],notes:'',draw:'',voice:'nueva',night:false,paper:true,awake:false,menu:['','','','','','',''],tasks:[],done:{},stars:{},timers:[],rewards:[],claims:[],pin:'',extras:[],goals:{},lunch:['','','','','','','']};
 var EV={}, photos=[];
 var view='home', cursor=new Date(), hidden={}, editing=null, lastTouch=Date.now(), shownDay='', wake=null, audio=null, photoIndex=0, openMember=null;
 var WEEK=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
-var AVATARS=['🦊','🐼','🦁','🐸','🐯','🐨','🐵','🐰','🐶','🐱','🦄','🦖','🐙','🦋','🐝','🐧','🦉','🐳','🐢','🦩','🦜','🐺','🦝','🐷','👧','👦','👩','👨','🧔','👱‍♀️','👱‍♂️','👩‍🦰','👨‍🦰','👩‍🦱','👨‍🦱','👵','👴','🦸‍♀️','🦸‍♂️','🧚','🧙‍♀️','🧙‍♂️','👩‍🚀','🧑‍🚀','🤖','👑','⭐','🌈','🚀','⚽','🏠'];
+var AVATARS=['🦄','🐼','🦁','🐸','🐯','🐨','🐵','🐰','🐶','🐱','🦄','🦖','🐙','🦋','🐝','🐧','🦉','🐳','🐢','🦩','🦜','🐺','🦝','🐷','👧','👦','👩','👨','🧔','👱‍♀️','👱‍♂️','👩‍🦰','👨‍🦰','👩‍🦱','👨‍🦱','👵','👴','🦸‍♀️','🦸‍♂️','🧚','🧙‍♀️','🧙‍♂️','👩‍🚀','🧑‍🚀','🤖','👑','⭐','🌈','🚀','⚽','🏠'];
 var ACTIVITIES=['⚽','🏀','🏊','🥋','💃','🎹','🎸','🎨','🇬🇧','🤸','🚴','🎾','♟️','🤖','📚','🎭','⛸️','🏐'];
 
 
@@ -2157,9 +2268,8 @@ function paintIcons(root){
     if(!n.firstChild)n.innerHTML=iconSVG(n.getAttribute('data-icon'));
   });
 }
-function emptyState(text,actionLabel,fn,pose){
-  var box=el('div','empty'), right=el('div');
-  right.innerHTML=chispaSVG(pose||chispaPose());
+function emptyState(text,actionLabel,fn){
+  var box=el('div','empty'), right=el('div','emptyIcon','⭐');
   var wrap=el('div');wrap.appendChild(el('p','',text));
   if(actionLabel&&fn)wrap.appendChild(button(actionLabel,'primary',fn));
   add(box,right,wrap);
@@ -2169,7 +2279,7 @@ var celebrateTimer=null, lastPop=null;
 function celebrate(text,big){
   var box=$('celebrate');
   box.className=big?'big':'';
-  box.innerHTML=chispaSVG('celebra');var cs=box.querySelector('.chispa');if(cs)cs.classList.add('dancing','talking');
+  box.innerHTML='';box.appendChild(el('span','bigStar','★'));
   box.appendChild(el('span','',text));
   void box.offsetWidth;
   box.className=(big?'big ':'')+'show';
@@ -2179,7 +2289,8 @@ function celebrate(text,big){
 }
 function starPath(stars,cost){
   var row=el('div','starpath'), total=Math.min(cost,14);
-  for(var i=0;i<total;i++)row.appendChild(el('span',i<stars?'lit':'off','★'));
+  var lit=cost>14?Math.round(Math.min(stars,cost)/cost*total):Math.min(stars,total);
+  for(var i=0;i<total;i++)row.appendChild(el('span',i<lit?'lit':'off','★'));
   if(cost>14)row.appendChild(el('span','','…'));
   return row;
 }
@@ -2273,7 +2384,7 @@ function chispaReact(node,spin){
 }
 var talkTimer=null;
 function setTalking(on,text){
-  Array.prototype.forEach.call(document.querySelectorAll('#guide .chispa,#hero .chispa,#chispaFace .chispa,#celebrate .chispa'),function(s){
+  Array.prototype.forEach.call(document.querySelectorAll('#guide .chispa,#chispaFace .chispa'),function(s){
     s.classList.toggle('talking',!!on);
   });
   clearTimeout(talkTimer);
@@ -2308,16 +2419,6 @@ function flyCelebration(fromRect,mid){
       },k*130);
     })(i);
   }
-  var fly=el('div','flyChispa');
-  fly.innerHTML=chispaSVG('celebra');
-  fly.style.left=(x0-110)+'px';fly.style.top=(y0-70)+'px';
-  document.body.appendChild(fly);
-  fly.animate([
-    {transform:'translate(0,0) rotate(-7deg) scale(.82)',opacity:0},
-    {transform:'translate('+((x1-x0)*.4-10)+'px,'+(midY-y0+36)+'px) rotate(7deg) scale(1)',opacity:1,offset:.45},
-    {transform:'translate('+(x1-x0-16)+'px,'+(y1-y0+8)+'px) rotate(-5deg) scale(.9)',opacity:1,offset:.86},
-    {transform:'translate('+(x1-x0+40)+'px,'+(y1-y0-54)+'px) rotate(9deg) scale(.8)',opacity:0}
-  ],{duration:1450,easing:'cubic-bezier(.3,.7,.4,1)'}).onfinish=function(){fly.remove();};
 }
 buildScene();sunPosition();
 setInterval(sunPosition,60000);
@@ -2393,6 +2494,70 @@ function tasksFor(mid,day){
   return S.tasks.filter(function(t){return t.member===mid&&t.days.indexOf(day)>=0;});
 }
 function doneToday(){var d=iso(new Date());return S.done[d]||(S.done[d]={});}
+/* ---------- v16: tareas predefinidas y catálogo de premios ---------- */
+var PRESET_TASKS=[
+  {key:'dientes',title:'Lavarse los dientes',icon:'🪥',mins:2},
+  {key:'mesa',title:'Preparar la mesa',alt:'Quitar la mesa',icon:'🍽️',mins:5},
+  {key:'cama',title:'Hacerse la cama',icon:'🛏️',mins:3},
+  {key:'juguetes',title:'Recoger los juguetes',icon:'🧸',mins:5},
+  {key:'leer',title:'Leer 5 páginas',icon:'📖',mins:10},
+  {key:'ropa',title:'Recoger la ropa',icon:'🧺',mins:5},
+  {key:'plegar',title:'Plegar y guardar la ropa',icon:'👕',mins:5}
+];
+var REWARD_CATALOG=[
+  {key:'cancion',title:'Elegir la canción del desayuno',cost:10,face:'🎵'},
+  {key:'cuento',title:'Elegir el cuento de la noche',cost:15,face:'📖'},
+  {key:'pelicula',title:'Elegir la película del viernes',cost:20,face:'🎬'},
+  {key:'helado',title:'Helado el sábado',cost:25,face:'🍦'},
+  {key:'cocinar',title:'Cocinar algo rico juntos',cost:30,face:'🧁'},
+  {key:'parque',title:'Tarde larga de parque',cost:40,face:'🌳'},
+  {key:'juego',title:'Elegir el juego de mesa en familia',cost:50,face:'🎲'},
+  {key:'pijamada',title:'Pijamada en el salón',cost:60,face:'🏕️'},
+  {key:'cena',title:'Cena especial elegida por ti',cost:75,face:'🍕'},
+  {key:'plan',title:'Plan de sábado a tu elección',cost:90,face:'🎡'},
+  {key:'excursion',title:'Excursión especial (zoo, museo o granja)',cost:110,face:'🦁'},
+  {key:'aventuras',title:'Día de aventuras en familia',cost:130,face:'🌊'},
+  {key:'granpremio',title:'Gran premio sorpresa de campeones',cost:150,face:'🏆'}
+];
+function kidIndex(mid){
+  var kids=S.members.filter(function(m){return m.id!=='m0'&&m.role!=='adulto';});
+  for(var i=0;i<kids.length;i++)if(kids[i].id===mid)return i;
+  return 0;
+}
+// La mesa alterna por día y entre hermanos: hoy uno prepara y el otro
+// quita; mañana al revés. La fecha manda, sin guardar nada.
+function taskTitle(t,date){
+  if(t.preset==='mesa'){
+    var d=date||new Date();
+    var day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+    return (day+kidIndex(t.member))%2===0?'Preparar la mesa':'Quitar la mesa';
+  }
+  return t.title;
+}
+function hasPreset(mid,p){
+  return S.tasks.some(function(t){
+    if(t.member!==mid)return false;
+    if(t.preset===p.key)return true;
+    var title=(t.title||'').toLowerCase();
+    if(p.key==='mesa')return /^(preparar|quitar|poner) la mesa$/.test(title);
+    return title===p.title.toLowerCase();
+  });
+}
+function addPreset(mid,p){
+  if(hasPreset(mid,p))return false;
+  S.tasks.push({id:'t'+uid(),member:mid,title:p.title,preset:p.key,days:[0,1,2,3,4,5,6],from:'',to:'',mins:p.mins});
+  return true;
+}
+function catalogReward(c){
+  for(var i=0;i<S.rewards.length;i++)if(S.rewards[i].catalog===c.key)return S.rewards[i];
+  return null;
+}
+function ensureCatalogReward(c){
+  var r=catalogReward(c);
+  if(!r){r={id:'r'+uid(),title:c.title,cost:c.cost,face:c.face,catalog:c.key};S.rewards.push(r);}
+  return r;
+}
+
 
 /* ---------- horarios y metas ---------- */
 function mins(h){var p=h.split(':');return +p[0]*60+(+p[1]);}
@@ -2457,14 +2622,13 @@ function drawStrip(){
         S.timers=S.timers.filter(function(x){return x.id!==t.id;});save();drawStrip();
       }));
     }
-    var tc=el('div','tchispa');tc.innerHTML=chispaSVG(left?(t.paused?'piensa':'corre'):'celebra');
-    add(c,tc,ring,info,btns);box.appendChild(c);
+    add(c,el('div','ttimerIcon',left?'⏱️':'🎉'),ring,info,btns);box.appendChild(c);
   });
   activeWindows().forEach(function(t){
     var m=member(t.member), c=el('div','doing'), info=el('div','tinfo');
     var ring=el('div','ring');ring.style.background='conic-gradient(#174f4a '+((mins(t.to)-n)/(mins(t.to)-mins(t.from))*100)+'%,#f6e7c8 0)';
     ring.appendChild(el('i','',Math.ceil(mins(t.to)-n)+'′'));
-    add(info,el('div','tname',(m.face||'')+' '+m.name+': '+t.title),el('div','tsub','Hasta las '+t.to));
+    add(info,el('div','tname',(m.face||'')+' '+m.name+': '+taskTitle(t)),el('div','tsub','Hasta las '+t.to));
     var btns=el('div','tbtns');
     btns.appendChild(button('Ver','primary',function(){openTasks(t.member);}));
     add(c,ring,info,btns);box.appendChild(c);
@@ -2654,7 +2818,7 @@ function toggleTask(mid,t,srcEl){
     return;
   }
   done[t.id]=1;S.stars[mid]=starsBefore+1;beep(1);lastPop=mid;
-  S.timers=S.timers.filter(function(x){return x.name!==t.title+' · '+m.name;});
+  S.timers=S.timers.filter(function(x){return x.name!==taskTitle(t)+' · '+m.name;});
   var allDone=tasksFor(mid,today).every(function(x){return done[x.id];});
   var goalReached=goalBefore&&starsBefore<goalBefore.cost&&S.stars[mid]>=goalBefore.cost;
   save();render();drawStrip();
@@ -2693,7 +2857,7 @@ function nextThing(){
     if(x.from)items.push({at:mins(x.from),end:x.to?mins(x.to):mins(x.from)+60,title:(x.face||'')+' '+x.title,sub:member(x.member).name,time:x.from+(x.to?'–'+x.to:''),face:member(x.member).face});
   });
   activeWindows().forEach(function(t){
-    items.push({at:mins(t.from),end:mins(t.to),title:taskIcon(t.title)+' '+t.title,sub:member(t.member).name+' · hasta las '+t.to,time:t.from+'–'+t.to,face:member(t.member).face});
+    items.push({at:mins(t.from),end:mins(t.to),title:taskIcon(taskTitle(t))+' '+taskTitle(t),sub:member(t.member).name+' · hasta las '+t.to,time:t.from+'–'+t.to,face:member(t.member).face});
   });
   items.sort(function(a,b){return a.at-b.at;});
   var current=items.filter(function(i){return n>=i.at&&n<i.end;})[0];
@@ -2707,11 +2871,10 @@ function nextThing(){
   return null;
 }
 function renderHero(){
-  var hero=$('hero'), nt=nextThing(), cd=countdowns()[0];
+  var hero=$('hero'), nt=nextThing(), cd=countdowns()[0], d=daypart();
   hero.textContent='';
-  var pic=el('div','hchispa');pic.innerHTML=chispaSVG(chispaPose());
+  var pic=el('div','hicon',nt?(nt.item.face||'📌'):(d==='noche'?'🌙':'☀️'));
   var text=el('div','htext');
-  var d=daypart();
   if(nt){
     add(text,el('div','hlabel',nt.label),el('div','htitle',nt.item.title),
       el('div','hsub',(nt.item.face?nt.item.face+' ':'')+nt.item.sub+' · '+nt.item.time));
@@ -2722,7 +2885,6 @@ function renderHero(){
   }
   if(cd)text.appendChild(el('span','hchip','🎈 '+(cd.days===0?'¡Hoy! ':cd.days===1?'Mañana: ':'En '+cd.days+' días: ')+title(cd.e,cd.ds)));
   text.className='htext signpost';add(hero,pic,text);
-  pic.title='Tócame';pic.onclick=function(){chispaReact(pic,Math.random()<.4);guideSay(null,true);};
 }
 function renderKids(){
   var box=$('kidCards'), done=doneToday(), today=wd(new Date());
@@ -2755,14 +2917,14 @@ function renderKids(){
     }
     list.slice().sort(function(a,b){return (done[a.id]?1:0)-(done[b.id]?1:0);}).forEach(function(t){
       var row=el('div','todo'), b=button('',done[t.id]?'done':'',function(){toggleTask(m.id,t,this);});
-      var label=el('span','ttitle',t.title), w=done[t.id]?'¡Hecho!':windowText(t);
+      var label=el('span','ttitle',taskTitle(t)), w=done[t.id]?'¡Hecho!':windowText(t);
       if(w&&w.indexOf('Dura ')===0)w=''; // la duración ya la dice el botón ▶; así el título no se corta
       if(w)label.appendChild(el('small','',w));
-      add(b,el('span','checkbox',done[t.id]?'✓':''),el('span','ticon',taskIcon(t.title)),label);
+      add(b,el('span','checkbox',done[t.id]?'✓':''),el('span','ticon',taskIcon(taskTitle(t))),label);
       row.appendChild(b);
       if(t.mins&&!done[t.id]){
-        var play=button('▶','play',function(){startTimer(t.title+' · '+m.name,t.mins);});
-        play.setAttribute('aria-label','Cronómetro de '+t.title);
+        var play=button('▶','play',function(){startTimer(taskTitle(t)+' · '+m.name,t.mins);});
+        play.setAttribute('aria-label','Cronómetro de '+taskTitle(t));
         row.appendChild(play);
       }
       card.appendChild(row);
@@ -2776,46 +2938,50 @@ function renderHome(){
   var now=new Date(), ds=iso(now), t=hhmm(now), box=$('todayList'), nextDone=false;
   renderHero();renderKids();
   box.textContent='';
-  eventsOn(ds).forEach(function(e){
+  var todayEvents=eventsOn(ds);
+  todayEvents.slice(0,4).forEach(function(e){
     var past=e.time&&e.time<t, next=e.time&&!past&&!nextDone;
     if(next)nextDone=true;
     box.appendChild(eventRow(e,ds,next?'next':past?'past':'',e.time||'Todo el día',next?'Ahora toca':''));
   });
+  if(todayEvents.length>4){
+    var more=el('div','sub','+'+(todayEvents.length-4)+' más hoy · toca Calendario');
+    more.style.cssText='padding:7px 6px;font-weight:800';
+    box.appendChild(more);
+  }
   if(!box.firstChild)box.appendChild(emptyState('Día libre en casa. ¿Apuntamos algo?','＋ Evento',function(){openEvent(null,ds);}));
 
   var din=$('dinner');din.textContent='';
   add(din,meal('🥗','Comida',S.lunch[wd(now)]),meal('🍲','Cena',dinnerToday()));
-
-  var up=$('upcoming'), count=0;up.textContent='';
-  for(var j=1;j<45&&count<5;j++){
-    var d=addDays(now,j), k=iso(d);
-    eventsOn(k).forEach(function(e){
-      if(count>=5)return;
-      count++;
-      up.appendChild(eventRow(e,k,'',when(j,d),''));
-    });
-  }
-  if(count)up.insertBefore(el('h2','','Próximos días'),up.firstChild);
-
-  renderExtrasToday();
-
-  var c=$('count'), cd=countdowns();c.textContent='';
-  if(cd.length){
-    var info=el('div');
-    info.appendChild(el('div','',(cd[0].days===0?'¡Es hoy! ':cd[0].days===1?'día para ':'días para ')+title(cd[0].e,cd[0].ds)));
-    cd.slice(1).forEach(function(x){info.appendChild(el('div','sub',title(x.e,x.ds)+' · '+x.days+' días'));});
-    add(c,el('div','big',cd[0].days===0?'🎉':cd[0].days),info);
-  }else c.appendChild(emptyState('Marca un cumpleaños o un evento especial y contaré los días.'));
-
+  $('upcoming').textContent='';$('count').textContent='';
   $('noteText').textContent=S.notes||(S.draw?'':'Toca para escribir o dibujar');
   $('noteImg').style.display=S.draw?'':'none';
   if(S.draw)$('noteImg').src=S.draw;
+
+  // Franja mínima: menú, cuenta atrás, extraescolares y nota en una línea cada uno
+  var mini=$('homeMini');mini.textContent='';
+  function miniRow(icon,text,sub,fn){
+    var b=button('','miniRow',fn), tx=el('span','miniText',text);
+    if(sub)tx.appendChild(el('small','',sub));
+    add(b,el('span','miniIcon',icon),tx);
+    mini.appendChild(b);
+  }
+  var lunch=S.lunch[wd(now)], dinner=dinnerToday();
+  miniRow('🍽️','Menú de hoy',(lunch?'Comida: '+lunch:'')+(lunch&&dinner?' · ':'')+(dinner?'Cena: '+dinner:'')||'Sin apuntar',
+    function(){parent(openSettings);});
+  var cd=countdowns()[0];
+  if(cd)miniRow('🎈',title(cd.e,cd.ds),cd.days===0?'¡Es hoy!':cd.days===1?'Mañana':'En '+cd.days+' días',
+    function(){show('month');});
+  var ex=extrasOn(wd(now));
+  miniRow('⚽','Extraescolares de hoy',ex.length?ex.map(function(x){return (x.from?x.from+' ':'')+x.title;}).join(' · '):'Ninguna hoy',
+    function(){kid=null;show('extras');});
+  miniRow('📝','La nota',S.notes||(S.draw?'Hay un dibujo':'Toca para escribir o dibujar'),openNote);
 }
 
 /* ---------- la carrera de tareas ---------- */
 var lastPct={};
 function taskIcon(title){
-  var map=[[/mesa/i,'🍽️'],[/diente/i,'🪥'],[/ropa/i,'👕'],[/juguete/i,'🧸'],[/leer|lectura/i,'📚'],[/cama/i,'🛏️'],[/mochila/i,'🎒'],[/ducha|baño/i,'🛁'],[/planta|regar/i,'🪴'],[/perro|gato|mascota/i,'🐶'],[/zapato/i,'👟'],[/vest/i,'👚'],[/basura/i,'🗑️'],[/deber/i,'✏️']];
+  var map=[[/mesa/i,'🍽️'],[/diente/i,'🪥'],[/plegar|guardar la ropa/i,'👕'],[/recoger la ropa/i,'🧺'],[/ropa/i,'👕'],[/juguete/i,'🧸'],[/leer|lectura|páginas/i,'📖'],[/cama/i,'🛏️'],[/mochila/i,'🎒'],[/ducha|baño/i,'🛁'],[/planta|regar/i,'🪴'],[/perro|gato|mascota/i,'🐶'],[/zapato/i,'👟'],[/vest/i,'👚'],[/basura/i,'🗑️'],[/deber/i,'✏️']];
   for(var i=0;i<map.length;i++)if(map[i][0].test(title))return map[i][1];
   return '⭐';
 }
@@ -2861,14 +3027,14 @@ function renderRace(){
       },60);
     })(run,fromPct,pct,track);
     var chips=el('div','chips');
-    if(!list.length)chips.appendChild(emptyState('Hoy '+m.name+' no tiene tareas. ¡A jugar o a por el premio!','',null,'carrera'));
+    if(!list.length)chips.appendChild(emptyState('Hoy '+m.name+' no tiene tareas. ¡A jugar o a por el premio!'));
     list.slice().sort(function(a,b){return (done[a.id]?1:0)-(done[b.id]?1:0);}).forEach(function(t){
-      var row=el('div','todo'), b=button('',done[t.id]?'done':'',function(){toggleTask(m.id,t);}), text=el('span','',t.title);
+      var row=el('div','todo'), b=button('',done[t.id]?'done':'',function(){toggleTask(m.id,t);}), text=el('span','',taskTitle(t));
       var w=done[t.id]?'':windowText(t).replace('Dura ','');
       if(w)text.appendChild(el('small','',w));
-      add(b,el('i','',done[t.id]?'✅':taskIcon(t.title)),text);
+      add(b,el('i','',done[t.id]?'✅':taskIcon(taskTitle(t))),text);
       row.appendChild(b);
-      if(t.mins&&!done[t.id])row.appendChild(button('▶','primary',function(){startTimer(t.title+' · '+m.name,t.mins);}));
+      if(t.mins&&!done[t.id])row.appendChild(button('▶','primary',function(){startTimer(taskTitle(t)+' · '+m.name,t.mins);}));
       chips.appendChild(row);
     });
     add(lane,head,track);if(goal)lane.appendChild(starPath(stars,goal.cost));lane.appendChild(chips);box.appendChild(lane);
@@ -3053,14 +3219,14 @@ function openTasks(mid){
     .sort(function(a,b){return (b.days.indexOf(today)>=0)-(a.days.indexOf(today)>=0);})
     .forEach(function(t){
     var row=el('div','task'), isToday=t.days.indexOf(today)>=0;
-    var b=button((done[t.id]?'✅ ':'⬜️ ')+t.title,done[t.id]?'done':'',function(){
+    var b=button((done[t.id]?'✅ ':'⬜️ ')+taskTitle(t)+(t.preset==='mesa'?' (alterna cada día)':''),done[t.id]?'done':'',function(){
       toggleTask(mid,t);openTasks(mid);
     });
     b.disabled=!isToday;
     var info=isToday?(done[t.id]?'':windowText(t)):'Hoy no toca';
     if(info)b.appendChild(el('small','',info));
     row.appendChild(b);
-    if(t.mins&&isToday&&!done[t.id])row.appendChild(button('▶','primary',function(){startTimer(t.title+' · '+m.name,t.mins);}));
+    if(t.mins&&isToday&&!done[t.id])row.appendChild(button('▶','primary',function(){startTimer(taskTitle(t)+' · '+m.name,t.mins);}));
     row.appendChild(button('✏️','',function(){parent(function(){taskForm(mid,t);});}));
     row.appendChild(button('✕','danger',function(){
       parent(function(){
@@ -3255,7 +3421,7 @@ $('padClear').onclick=function(){
   noteUndo.push(padc.toDataURL('image/png'));
   ctx.clearRect(0,0,padc.width,padc.height);noteDirty=true;
 };
-$('note').onclick=function(){
+function openNote(){
   closeAll();
   noteSnapshot={notes:S.notes,draw:S.draw};
   noteUndo=[];noteDirty=false;
@@ -3263,7 +3429,8 @@ $('note').onclick=function(){
   restoreDraw(S.draw);
   noteTools();
   open('noteModal');
-};
+}
+$('note').onclick=openNote;
 $('noteCancel').onclick=function(){
   if(noteSnapshot){S.notes=noteSnapshot.notes;S.draw=noteSnapshot.draw;}
   closeAll();render();
@@ -3390,16 +3557,14 @@ function rewardRows(){
     cost.type='number';cost.min=1;
     var name=field(r.title,'Premio',function(v){r.title=v;});name.placeholder='Elegir la película';
     rows.appendChild(add(el('div','row'),field(r.face||'','Cara (emoji)',function(v){r.face=v;}),name,cost,button('✕','danger',function(){
-      S.rewards.splice(i,1);save();rewardRows();
+      S.rewards.splice(i,1);save();rewardRows();renderRewardCatalog();renderGoalPickers();
     })));
   });
 }
-$('addReward').onclick=function(){S.rewards.push({id:'r'+uid(),title:'',cost:10,face:'🎁'});save();rewardRows();};
+$('addReward').onclick=function(){S.rewards.push({id:'r'+uid(),title:'',cost:10,face:'🎁'});save();rewardRows();renderGoalPickers();};
 $('changePin').onclick=function(){pinDone=null;showPin('new','PIN nuevo');};
 
-/* Plantillas rápidas para llegar a 5 tareas al día por niño (solo padres) */
-var TASK_TEMPLATES=[['Hacer la cama',0],['Lavarse los dientes',2],['Recoger los juguetes',5],
-  ['Leer un cuento',10],['Poner la mesa',5],['Regar las plantas',3],['Mochila lista',5],['Vestirse solo',5]];
+/* Tareas predefinidas de casa (solo padres): añadir sin duplicar */
 function renderTaskTemplates(){
   var box=$('taskTemplates');if(!box)return;
   box.textContent='';
@@ -3407,16 +3572,23 @@ function renderTaskTemplates(){
   S.members.filter(function(m){return m.id!=='m0'&&m.role!=='adulto';}).forEach(function(m){
     var n=tasksFor(m.id,today).length;
     var head=el('div','tplKid',(m.face?m.face+' ':'')+m.name+': '+n+' tarea'+(n===1?'':'s')+' hoy');
-    if(n<5)head.appendChild(el('span','tplWarn',' · le faltan '+(5-n)+' para llegar a 5'));
-    else head.appendChild(el('span','',' · ¡ya tiene sus 5! 🎉'));
+    if(n<7)head.appendChild(el('span','tplWarn',' · le faltan '+(7-n)+' para las 7 de casa'));
+    else head.appendChild(el('span','',' · ¡ya tiene sus 7! 🎉'));
     box.appendChild(head);
-    var btns=el('div','tplBtns');
-    TASK_TEMPLATES.forEach(function(t){
-      var has=S.tasks.some(function(x){return x.member===m.id&&x.title.toLowerCase()===t[0].toLowerCase();});
-      var b=button(taskIcon(t[0])+' '+t[0]+(has?' ✓':''),'',function(){
-        if(has)return;
-        S.tasks.push({id:'t'+uid(),member:m.id,title:t[0],days:[0,1,2,3,4,5,6],from:'',to:'',mins:t[1]});
+    var missing=PRESET_TASKS.filter(function(p){return !hasPreset(m.id,p);});
+    if(missing.length){
+      var all=button('＋ Añadir todas ('+missing.length+')','primary tplAll',function(){
+        missing.forEach(function(p){addPreset(m.id,p);});
         save();renderTaskTemplates();render();
+      });
+      box.appendChild(all);
+    }
+    var btns=el('div','tplBtns');
+    PRESET_TASKS.forEach(function(p){
+      var has=hasPreset(m.id,p);
+      var label=p.icon+' '+(p.key==='mesa'?'Preparar / quitar la mesa (alterna)':p.title)+(has?' ✓':'');
+      var b=button(label,'',function(){
+        if(addPreset(m.id,p)){save();renderTaskTemplates();render();}
       });
       if(has)b.disabled=true;
       btns.appendChild(b);
@@ -3424,10 +3596,60 @@ function renderTaskTemplates(){
     box.appendChild(btns);
   });
 }
+/* Catálogo de premios y premio objetivo por niño (solo padres) */
+function renderRewardCatalog(){
+  var box=$('rewardCatalog');if(!box)return;
+  box.textContent='';
+  var missing=REWARD_CATALOG.filter(function(c){return !catalogReward(c);});
+  if(missing.length){
+    box.appendChild(button('＋ Añadir todo el catálogo ('+missing.length+' premios)','primary tplAll',function(){
+      missing.forEach(ensureCatalogReward);
+      save();renderRewardCatalog();renderGoalPickers();rewardRows();render();
+    }));
+  }
+  REWARD_CATALOG.forEach(function(c){
+    var has=!!catalogReward(c), row=el('div','catRow');
+    add(row,el('span','catName',c.face+' '+c.title),el('span','catCost','★ '+c.cost));
+    var b=button(has?'En casa ✓':'Añadir','',function(){
+      ensureCatalogReward(c);save();renderRewardCatalog();renderGoalPickers();rewardRows();render();
+    });
+    if(has)b.disabled=true;
+    row.appendChild(b);
+    box.appendChild(row);
+  });
+}
+function renderGoalPickers(){
+  var box=$('goalPickers');if(!box)return;
+  box.textContent='';
+  S.members.filter(function(m){return m.id!=='m0'&&m.role!=='adulto';}).forEach(function(m){
+    var row=el('div','goalRow'), who=el('span','goalWho');
+    add(who,face(m),el('span','',m.name+' ★ '+(S.stars[m.id]||0)));
+    var sel=el('select');sel.setAttribute('aria-label','Premio objetivo de '+m.name);
+    var goal=goalOf(m.id);
+    REWARD_CATALOG.forEach(function(c){
+      var o=el('option','',c.face+' '+c.title+' · ★ '+c.cost);
+      o.value='cat:'+c.key;sel.appendChild(o);
+    });
+    S.rewards.filter(function(r){return !r.catalog;}).forEach(function(r){
+      var o=el('option','',(r.face||'🎁')+' '+r.title+' (de casa) · ★ '+r.cost);
+      o.value='r:'+r.id;sel.appendChild(o);
+    });
+    if(goal)sel.value=goal.catalog?'cat:'+goal.catalog:'r:'+goal.id;
+    sel.onchange=function(){
+      if(sel.value.indexOf('cat:')===0){
+        var c=REWARD_CATALOG.filter(function(x){return x.key===sel.value.slice(4);})[0];
+        S.goals[m.id]=ensureCatalogReward(c).id;
+      }else S.goals[m.id]=sel.value.slice(2);
+      save();renderRewardCatalog();renderGoalPickers();rewardRows();render();
+    };
+    add(row,who,sel);
+    box.appendChild(row);
+  });
+}
 function openSettings(){
   closeAll();
   $('sFamily').value=S.family;
-  memberRows();rewardRows();renderTaskTemplates();
+  memberRows();rewardRows();renderTaskTemplates();renderRewardCatalog();renderGoalPickers();
   var menu=$('menuRows');menu.textContent='';
   WEEK.forEach(function(d,i){
     var a=field(S.lunch[i]||'','Comida del '+d,function(v){S.lunch[i]=v;});
@@ -3603,7 +3825,7 @@ function guideLines(){
   kids.forEach(function(m){
     var left=tasksFor(m.id,today).filter(function(t){return !done[t.id];});
     if(!left.length)out.push('🏆 ¡'+m.name+' ha llegado a la meta! Voy a bailar el baile del pollo.');
-    else out.push(m.name+', te '+(left.length===1?'queda 1 salto':'quedan '+left.length+' saltos')+'. Prueba con '+taskIcon(left[0].title)+' '+left[0].title.toLowerCase()+'.');
+    else out.push(m.name+', te '+(left.length===1?'queda 1 salto':'quedan '+left.length+' saltos')+'. Prueba con '+taskIcon(taskTitle(left[0]))+' '+taskTitle(left[0]).toLowerCase()+'.');
     var goal=goalOf(m.id), stars=S.stars[m.id]||0;
     if(goal&&stars>=goal.cost)out.push('¡'+m.name+', ya puedes pedir '+(goal.face||'🎁')+' '+goal.title+'!');
   });
@@ -3737,7 +3959,7 @@ var MENU=[['😂','Un chiste',function(){tell(draw1('c',CHISTES)+' ¡Ja, ja, ja!
         var today=wd(new Date()), done=doneToday();
         var left=tasksFor(m.id,today).filter(function(t){return !done[t.id];});
         var goal=goalOf(m.id), stars=S.stars[m.id]||0, parts=[];
-        if(left.length)parts.push(m.name+', te '+(left.length===1?'queda 1 salto':'quedan '+left.length+' saltos')+': '+left.map(function(t){return taskIcon(t.title)+' '+t.title.toLowerCase();}).join(', ')+'.');
+        if(left.length)parts.push(m.name+', te '+(left.length===1?'queda 1 salto':'quedan '+left.length+' saltos')+': '+left.map(function(t){return taskIcon(taskTitle(t))+' '+taskTitle(t).toLowerCase();}).join(', ')+'.');
         else if(tasksFor(m.id,today).length)parts.push('¡'+m.name+', ya has llegado a la meta de hoy! 🏆');
         else parts.push('Hoy no tienes tareas, '+m.name+'. ¡A vivir como un gato!');
         extrasOn(today).forEach(function(x){if(member(x.member).id===m.id)parts.push('Hoy tienes '+x.title+(x.from?' a las '+x.from:'')+'.');});
@@ -3841,29 +4063,26 @@ function seedDemo(){
   var today=new Date(), dow=wd(today);
   S.family='Nuestra casa (demo)';
   S.members=[{id:'m0',name:'Familia',color:'#3b6fc4',face:'🏠'},
-    {id:'m1',name:'Nora',color:'#c2446a',face:'🦊',role:'nino'},
+    {id:'m1',name:'Nora',color:'#c2446a',face:'🦄',role:'nino'},
     {id:'m2',name:'Leo',color:'#1f8a5b',face:'🐼',role:'nino'},
     {id:'m3',name:'Papá',color:'#3b6fc4',face:'👨',role:'adulto'},
     {id:'m4',name:'Mamá',color:'#c2701c',face:'👩',role:'adulto'}];
   S.notes='Ejemplo: leche, pan y fruta 🍎';
   S.lunch=['Pasta','Arroz','Sopa','Pollo','Pizza','Ensalada','Tortilla'];
   S.menu=['Crema de verduras','Huevos','Pescado','Ensalada','Sándwiches','Sopa','Fruta y yogur'];
-  S.tasks=[{id:'td1',member:'m1',title:'Hacer la cama',days:[0,1,2,3,4,5,6],from:'',to:'',mins:0},
-    {id:'td2',member:'m1',title:'Lavarse los dientes',days:[0,1,2,3,4,5,6],from:'',to:'',mins:2},
-    {id:'td3',member:'m1',title:'Poner la mesa',days:[0,1,2,3,4,5,6],from:'',to:'',mins:5},
-    {id:'td4',member:'m1',title:'Regar las plantas',days:[0,1,2,3,4,5,6],from:'',to:'',mins:3},
-    {id:'td5',member:'m1',title:'Mochila lista',days:[0,1,2,3,4,5,6],from:'',to:'',mins:5},
-    {id:'td6',member:'m2',title:'Recoger los juguetes',days:[0,1,2,3,4,5,6],from:'',to:'',mins:5},
-    {id:'td7',member:'m2',title:'Lavarse los dientes',days:[0,1,2,3,4,5,6],from:'',to:'',mins:2},
-    {id:'td8',member:'m2',title:'Leer un cuento',days:[0,1,2,3,4,5,6],from:'',to:'',mins:10},
-    {id:'td9',member:'m2',title:'Vestirse solo',days:[0,1,2,3,4,5,6],from:'',to:'',mins:5},
-    {id:'td10',member:'m2',title:'Poner la mesa',days:[0,1,2,3,4,5,6],from:'',to:'',mins:5}];
-  S.done={};S.done[iso(today)]={td1:1,td6:1};
+  S.tasks=[];
+  ['m1','m2'].forEach(function(mid,ki){
+    PRESET_TASKS.forEach(function(p,i){
+      S.tasks.push({id:'td'+(ki*7+i+1),member:mid,title:p.title,preset:p.key,days:[0,1,2,3,4,5,6],from:'',to:'',mins:p.mins});
+    });
+  });
+  S.done={};S.done[iso(today)]={td3:1,td11:1};
   S.pin='1234';
-  S.stars={m1:3,m2:5};
-  S.rewards=[{id:'rd1',title:'Elegir la película',cost:10,face:'🎬'},
-    {id:'rd2',title:'Helado el sábado',cost:20,face:'🍦'}];
-  S.goals={m1:'rd1',m2:'rd1'};
+  S.stars={m1:18,m2:9};
+  S.rewards=REWARD_CATALOG.map(function(c){
+    return {id:'rd-'+c.key,title:c.title,cost:c.cost,face:c.face,catalog:c.key};
+  });
+  S.goals={m1:'rd-helado',m2:'rd-cuento'};
   S.extras=[{id:'xd1',member:'m1',title:'Fútbol',face:'⚽',days:[dow],from:'17:00',to:'18:00'},
     {id:'xd2',member:'m2',title:'Piano',face:'🎹',days:[dow],from:'18:30',to:'19:15'}];
   EV={ed1:{id:'ed1',title:'Dentista (ejemplo)',date:iso(addDays(today,1)),time:'10:30',member:'m1',repeat:'none',birthday:false,count:false},
@@ -3941,10 +4160,12 @@ if(DEMO){
   tag.id='demoBadge';
   document.querySelector('footer').appendChild(tag);
 }
-load();if(DEMO)S.pin='1234';loadPhotos();
+load();if(DEMO)S.pin='1234';
+if(!S.rewards.length){REWARD_CATALOG.forEach(ensureCatalogReward);save();}
+loadPhotos();
 WEEK.forEach(function(d,i){$('dow').appendChild(el('div',i>=5?'weekend':'',d));});
 paintIcons();render();drawPills();tick();keepAwake();guideSay();
-setTimeout(function(){var g=$('guideFace');if(g){var gs=g.querySelector('.chispa');if(gs)gs.classList.add('waving');chispaReact(g,false);}var h=document.querySelector('#hero .hchispa');if(h)chispaReact(h,false);},450);
+setTimeout(function(){var g=$('guideFace');if(g){var gs=g.querySelector('.chispa');if(gs)gs.classList.add('waving');chispaReact(g,false);}},450);
 setInterval(tick,1000);
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
