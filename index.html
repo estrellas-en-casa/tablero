@@ -2198,6 +2198,160 @@ body.night #carBody .carChip{background:#4a3d1a;border-color:#6e5a24;color:#ffd9
   #chispaModal .modal{grid-template-rows:auto auto auto minmax(0,1fr) auto;
     grid-template-areas:"face" "say" "more" "menu" "actions"}
 }
+
+/* v18: poner/quitar tareas, premios niños+padres, Papá y Mamá juegan */
+#kidsHead{display:flex;align-items:center;gap:10px;min-width:0}
+#kidsHead h2{flex:none}
+#parentsMini{display:flex;gap:6px;margin-left:auto;min-width:0}
+#parentsMini button{display:flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px 4px 5px;font-weight:900;font-size:14px;min-height:34px;background:var(--card);border:2px solid var(--line);white-space:nowrap}
+#parentsMini .face{width:24px;height:24px;font-size:15px}
+#lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:12px;height:100%;overflow-y:auto;padding:2px;align-content:stretch}
+.lane{min-width:0}
+.putRow{display:flex;align-items:center;gap:8px;background:#f4fbf5;border:1.5px solid #cfe8d4;border-radius:14px;padding:5px 8px 5px 12px;margin:0 0 6px}
+body.night .putRow{background:#24304d;border-color:#3a4a73}
+.putRow .putName{flex:1;min-width:0;font-weight:800;font-size:15px}
+.putRow button{min-height:38px;padding:4px 14px;font-weight:900;border-radius:999px}
+.putLabel{font-weight:900;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.65;margin:10px 0 6px}
+.customTask{display:flex;gap:8px;margin:6px 0 14px}
+.customTask input{flex:1;min-width:0}
+.customTask button{font-weight:900;border-radius:999px;padding:4px 16px}
+@media (max-height:720px){#parentsMini button{font-size:12.5px;min-height:29px;padding:2px 9px 2px 4px}#parentsMini .face{width:20px;height:20px;font-size:13px}}
+
+/* v18b: carrera en 4 columnas legibles en 10,1" */
+.lane{padding:12px 13px}
+.lhead{flex-wrap:wrap;row-gap:2px}
+.lhead .face{width:42px;height:42px;font-size:24px}
+.lhead strong{font-size:21px}
+.lhead .goal{flex:1 1 100%;margin-left:0;text-align:left;font-size:13.5px}
+.lhead .goal .sub{display:inline;margin-left:6px;font-size:12.5px}
+.track{height:56px;margin:7px 0 2px}
+.runner{width:44px;height:44px;top:6px;margin-left:-22px;font-size:26px}
+.goalBadge{width:46px;height:46px;top:5px;font-size:23px}
+.goalBadge small{display:none}
+.lane .starpath{margin:5px 2px 3px;font-size:13px}
+.chips{gap:5px;margin-top:3px}
+.chips .todo{flex:1 1 0;min-height:0}
+.chips .todo>button:first-child{min-height:0;height:100%;font-size:14.5px;padding:3px 10px;gap:8px;border-radius:13px}
+.chips .todo i{font-size:20px}
+.chips .todo .primary{flex:0 0 38px;border-radius:13px}
+@media (max-height:720px){
+  .lane{padding:9px 11px}
+  .lhead .face{width:34px;height:34px;font-size:20px}
+  .lhead strong{font-size:18px}
+  .lhead .goal{font-size:12px}
+  .track{height:42px;margin:5px 0 1px}
+  .runner{width:34px;height:34px;top:4px;margin-left:-17px;font-size:20px}
+  .goalBadge{width:36px;height:36px;top:3px;font-size:18px}
+  .lane .starpath{font-size:11px;margin:3px 2px 2px}
+  .chips{gap:4px}
+  .chips .todo>button:first-child{font-size:12.8px;padding:2px 8px;gap:6px}
+  .chips .todo i{font-size:16px}
+  .chips .todo .primary{flex-basis:32px}
+}
+
+/* v19: Tareas como carrera con tablero en medio y usuarios alrededor */
+#race{padding:2px}
+#lanes{display:block;height:100%;overflow:hidden;padding:0}
+.raceWrap{display:grid;grid-template-columns:218px minmax(0,1fr) 218px;gap:12px;height:100%;min-height:0}
+.raceSide{display:grid;grid-template-rows:1fr 1fr;gap:12px;min-height:0}
+.raceCard{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  border:3px solid var(--line);border-radius:24px;background:var(--card);box-shadow:var(--shadow);
+  padding:10px 12px;text-align:center;color:var(--ink);cursor:pointer;min-height:0;overflow:hidden}
+.raceCard:active{transform:scale(.98)}
+.raceCard .face{width:64px;height:64px;font-size:38px;border-width:4px;flex:none}
+.raceCard strong{font-size:23px;font-weight:900;line-height:1.05}
+.raceCard .rcStars{font-size:17px;font-weight:900;background:#fff3d6;border:1px solid #f3ddae;color:#8a5a12;border-radius:999px;padding:2px 13px}
+body.night .raceCard .rcStars{background:#4a3d1a;border-color:#6e5a24;color:#ffd94d}
+.raceCard .rcGoal{font-size:14.5px;font-weight:800;color:var(--muted);line-height:1.25}
+.raceCard .rcToday{font-size:13.5px;font-weight:800;color:var(--teal)}
+.raceCard .rcTap{font-size:12.5px;font-weight:900;letter-spacing:.03em;opacity:.55}
+.raceCard .crown{position:absolute;top:6px;right:10px;font-size:26px}
+.raceCard.leader{box-shadow:0 0 0 3px #f2b705,var(--shadow)}
+.raceBoard{position:relative;display:flex;flex-direction:column;min-height:0;border-radius:28px;overflow:hidden;
+  border:3px solid #b7dfc2;box-shadow:var(--shadow);
+  background:linear-gradient(180deg,#dff1fb 0,#eaf7ee 55%,#d9f2df 100%);padding:12px 16px 10px}
+body.night .raceBoard{background:linear-gradient(180deg,#26305e,#1e4034);border-color:#3a4a73}
+.raceTitle{display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;font-weight:900;color:var(--ink);flex:none}
+.raceTitle .flag{font-size:24px}
+.raceSub{text-align:center;font-size:13.5px;font-weight:800;color:var(--muted);flex:none;margin-bottom:6px}
+.raceLanes{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+.raceLane{position:relative;flex:1;min-height:0;border-radius:20px;border:2px dashed rgba(43,51,80,.18)}
+.raceLane .laneName{position:absolute;left:12px;top:6px;font-size:14px;font-weight:900;color:rgba(38,48,77,.75);z-index:3;
+  background:rgba(255,255,255,.75);border-radius:999px;padding:1px 10px}
+body.night .raceLane .laneName{background:rgba(30,37,71,.8);color:#e8ecff}
+.raceLane .startFlag{position:absolute;left:10px;bottom:6px;font-size:17px;z-index:2}
+.raceLane .finish{position:absolute;right:0;top:0;bottom:0;width:34px;z-index:1;border-radius:0 18px 18px 0;
+  background:repeating-conic-gradient(#26304d 0% 25%,#fff 0% 50%) 0 0/17px 17px;opacity:.85}
+.raceLane .prizeBadge{position:absolute;right:40px;top:50%;transform:translateY(-50%);z-index:2;width:58px;height:58px;
+  display:grid;place-items:center;font-size:30px;border-radius:50%;background:#fff3d6;border:3px solid #f2b705}
+.raceLane .stone{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;z-index:1;
+  background:#fff;border:3px solid rgba(43,51,80,.25)}
+.raceLane .stone.got{background:#f2b705;border-color:#d99a06}
+.raceLane .pctTag{position:absolute;bottom:5px;transform:translateX(-50%);font-size:11px;font-weight:900;color:rgba(38,48,77,.55);z-index:2}
+body.night .raceLane .pctTag{color:rgba(232,236,255,.6)}
+.raceToken{position:absolute;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;z-index:4;border-radius:50%;
+  border:5px solid;background:#fff;font-size:38px;display:grid;place-items:center;cursor:pointer;padding:0;
+  box-shadow:0 6px 16px rgba(20,26,64,.28);transition:left 1.1s cubic-bezier(.3,1.35,.45,1)}
+body.night .raceToken{background:#2a3157}
+.raceToken:active{transform:scale(.94)}
+.raceToken .tokPct{position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:900;
+  background:#26304d;color:#fff;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.raceToken.won{animation:tokBounce .7s ease-in-out infinite alternate}
+@keyframes tokBounce{from{margin-top:-33px}to{margin-top:-45px}}
+@media (prefers-reduced-motion:reduce){.raceToken{transition:none;animation:none}}
+/* Panel lateral de tareas al pinchar un usuario */
+#raceDrawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,92vw);z-index:45;display:none;flex-direction:column;
+  background:var(--card);border-left:3px solid var(--line);box-shadow:-18px 0 44px rgba(20,26,64,.3);padding:16px 18px}
+#raceDrawer.show{display:flex}
+#raceDrawer .rdHead{display:flex;align-items:center;gap:12px;flex:none}
+#raceDrawer .rdHead .face{width:58px;height:58px;font-size:34px;border-width:4px}
+#raceDrawer .rdHead strong{font-size:25px;font-weight:900;display:block;line-height:1.05}
+#raceDrawer .rdHead .rdStars{font-size:15px;font-weight:900;color:#8a5a12}
+body.night #raceDrawer .rdStars{color:#ffd94d}
+#raceDrawer .rdClose{margin-left:auto;width:48px;height:48px;flex:none;border-radius:50%;font-size:22px;font-weight:900;
+  border:2px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer}
+#raceDrawer .rdGoal{flex:none;margin:10px 0 4px;font-size:15.5px;font-weight:800;color:var(--muted);line-height:1.3}
+#raceDrawer .bar{flex:none;margin:6px 0 12px}
+#raceDrawer .rdTasks{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px}
+#raceDrawer .todo{display:flex;gap:8px;margin:0;flex:none}
+#raceDrawer .todo>button:first-child{flex:1;min-width:0;min-height:56px;display:flex;align-items:center;gap:11px;
+  text-align:left;border:1.5px solid var(--line);border-radius:16px;background:var(--card2);box-shadow:none;
+  font-size:16.5px;font-weight:800;padding:7px 14px;color:var(--ink);cursor:pointer}
+body.night #raceDrawer .todo>button:first-child{background:#2a3157}
+#raceDrawer .todo>button.done{background:#e3f4e7;border-color:#bfe6c8;color:#1e6b3a}
+body.night #raceDrawer .todo>button.done{background:#1e4034;border-color:#2c5c4a;color:#9fe8b4}
+#raceDrawer .todo i{font-style:normal;font-size:26px;flex:none}
+#raceDrawer .todo>button>span{min-width:0;line-height:1.2}
+#raceDrawer .todo small{display:block;font-size:12.5px;color:var(--muted);font-weight:700}
+#raceDrawer .todo .primary{flex:0 0 50px;border-radius:16px;font-size:16px}
+#raceDrawer .rdFoot{flex:none;display:flex;gap:8px;margin-top:12px}
+#raceDrawer .rdFoot button{flex:1;min-height:50px;font-weight:900;font-size:15.5px;border-radius:16px}
+@media (max-width:1150px){
+  .raceWrap{grid-template-columns:178px minmax(0,1fr) 178px;gap:9px}
+  .raceCard .face{width:50px;height:50px;font-size:30px}
+  .raceCard strong{font-size:19px}
+  .raceCard .rcGoal{font-size:12.5px}
+  .raceTitle{font-size:18px}
+  .raceToken{width:54px;height:54px;margin:-27px 0 0 -27px;font-size:31px;border-width:4px}
+  .raceLane .prizeBadge{width:46px;height:46px;font-size:24px;right:38px}
+}
+@media (max-height:720px){
+  .raceCard{gap:1px;padding:7px 9px;border-radius:20px}
+  .raceCard .face{width:44px;height:44px;font-size:27px}
+  .raceCard strong{font-size:18px}
+  .raceCard .rcStars{font-size:14px;padding:1px 10px}
+  .raceCard .rcGoal{font-size:12px}
+  .raceCard .rcToday{font-size:12px}
+  .raceCard .rcTap{display:none}
+  .raceBoard{padding:8px 12px 8px}
+  .raceTitle{font-size:17px}
+  .raceSub{display:none}
+  .raceLanes{gap:7px;margin-top:6px}
+  .raceToken{width:48px;height:48px;margin:-24px 0 0 -24px;font-size:27px}
+  .raceLane .prizeBadge{width:42px;height:42px;font-size:21px}
+  .raceLane .stone{width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-width:2.5px}
+  #raceDrawer .todo>button:first-child{min-height:48px;font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -2219,7 +2373,7 @@ body.night #carBody .carChip{background:#4a3d1a;border-color:#6e5a24;color:#ffd9
         <div id="carFoot"><button id="carNote" type="button">📝 La nota</button><span id="carHint">Toca para abrir</span></div>
       </section>
     </div>
-    <div id="kidsHome"><h2 id="kidsTitle"></h2><div id="kidCards"></div></div>
+    <div id="kidsHome"><div id="kidsHead"><h2 id="kidsTitle"></h2><div id="parentsMini" aria-label="Estrellas de Papá y Mamá"></div></div><div id="kidCards"></div></div>
     <div id="side" hidden>
       <section class="card" id="menuCard"><h2><span class="hic" data-icon="menu"></span>Menú de hoy</h2><div id="dinner"></div></section>
       <section class="card" id="countCard"><h2><span class="hic" data-icon="flag"></span>Cuenta atrás</h2><div id="count"></div><div id="upcoming"></div></section>
@@ -2344,21 +2498,23 @@ body.night #carBody .carChip{background:#4a3d1a;border-color:#6e5a24;color:#ffd9
   <h3>Ajustes</h3>
   <label for="sFamily">Nombre de la casa</label><input id="sFamily">
   <h2>Miembros (avatar, nombre, color)</h2><p class="sub">Toca el avatar de cada persona para cambiarlo.</p><div id="memberRows"></div><div id="quickMembers"></div><button id="addMember">＋ Miembro</button>
-  <h2>Premio objetivo de cada niño</h2>
-  <p class="sub">Elige el premio que persigue cada niño. Cada tarea hecha da 1 estrella.</p>
+  <h2>Premio objetivo de cada persona</h2>
+  <p class="sub">Elige el premio que persigue cada uno, niños y también Papá y Mamá. Cada tarea hecha da 1 estrella.</p>
   <div id="goalPickers"></div>
-  <h2>Catálogo de premios</h2>
-  <p class="sub">13 premios de menos a más emoción. «Añadir» lo suma a la lista de premios de casa; luego cada niño puede elegirlo como meta o canjearlo al llegar.</p>
+  <h2>Catálogo de premios de los niños</h2>
+  <p class="sub">16 premios de menos a más emoción, con invitar a un amig@, cine y bolera. «Añadir» lo suma a la lista de premios de casa; luego cada niño puede elegirlo como meta o canjearlo al llegar.</p>
   <div id="rewardCatalog"></div>
+  <h2>Catálogo de premios de Papá y Mamá</h2>
+  <p class="sub">Porque ellos también juegan: siesta sol@, día libre de los papás y más. «Añadir» lo suma a la lista de casa y Papá o Mamá pueden elegirlo como meta o canjearlo.</p>
+  <div id="rewardCatalogParents"></div>
   <h2>Premios de casa (cara, premio, estrellas)</h2><div id="rewardRows"></div><button id="addReward">＋ Premio personalizado</button>
-  <h2>Tareas predefinidas de cada día</h2>
-  <p class="sub">Las 7 tareas de casa, todos los días, y cada una da 1 estrella. La mesa alterna sola: un día preparar y al siguiente quitar, y a cada niño le toca lo contrario que a su hermano. Toca una para añadirla o «Añadir todas»; no se duplican.</p>
+  <h2>Tareas: poner y quitar</h2>
+  <p class="sub">Por cada persona: arriba las tareas <b>puestas ahora</b>, con su botón <b>Quitar</b>; debajo el catálogo para <b>Poner</b> las que faltan o «Añadir todas», y una tarea personalizada. Quitar una tarea no borra las estrellas ya ganadas. La mesa alterna sola entre hermanos, y Papá y Mamá tienen tareas con los niños (leer con…, jugar con…, ir al parque con…).</p>
   <div id="taskTemplates"></div>
   <h2>PIN de padres</h2><button id="changePin">Cambiar PIN</button>
   <h2>Menú (comida y cena)</h2><div id="menuRows"></div>
   <h2>Fotos para el carrusel</h2><input type="file" id="files" accept="image/*" multiple><p class="sub" id="photoMsg">Hasta 200 fotos.</p><div id="thumbs" class="thumbs"></div><button class="danger" id="clearPhotos">Quitar todas</button> <button id="trySaver">▶ Ver carrusel</button>
   <h2>Pantalla</h2>
-  <div class="check"><input type="checkbox" id="sNight"><label for="sNight">Tema oscuro</label></div>
   <div class="check"><input type="checkbox" id="sPaper"><label for="sPaper">Carrusel de fotos tras 3 minutos sin tocar</label></div>
   <div class="check"><input type="checkbox" id="sAwake"><label for="sAwake">Pantalla siempre encendida (Wake Lock)</label></div>
   <p class="sub" id="awakeMsg"></p>
@@ -2395,20 +2551,11 @@ var ACTIVITIES=['⚽','🏀','🏊','🥋','💃','🎹','🎸','🎨','🇬🇧
 
 
 /* ---------- v7: identidad, Chispa y ambiente ---------- */
-// ?hora=10 o ?hora=22:30 fuerza el ambiente (mañana/noche) para probar y capturar; no toca datos.
+// ?hora=10 o ?hora=22:30 fuerza solo el reloj para probar y capturar; el ambiente es siempre tarde.
 var FAKEHOUR=null;
 (function(){var m=/[?&]hora=(\d{1,2})(?::(\d{2}))?/.exec(location.search);if(m)FAKEHOUR=Math.min(23,+m[1])+(m[2]?+m[2]/60:0);})();
-function daypart(){
-  var h=FAKEHOUR!==null?FAKEHOUR:new Date().getHours()+new Date().getMinutes()/60;
-  if(S.night||h>=21||h<7)return 'noche';
-  if(h<12)return 'manana';
-  if(h<18)return 'dia';
-  return 'tarde';
-}
-function chispaPose(){
-  var d=daypart();
-  return d==='noche'?'noche':d==='manana'?'manana':d==='tarde'?'tarde':'dia';
-}
+function daypart(){return 'tarde';} // único ambiente: tarde siempre, a cualquier hora
+function chispaPose(){return 'tarde';} // Chispa despierta con gafas de sol, sin dormir
 // Chispa, zorrito de luz articulado en SVG: orejas que se mueven, cola
 // enorme de llama que brilla y deja chispitas, ojos ámbar que miran,
 // hocico con boca que habla y cuerpo squash-and-stretch.
@@ -2568,7 +2715,7 @@ function buildScene(){
   document.body.insertBefore(s,document.body.firstChild);
 }
 function sunPosition(){
-  var h=FAKEHOUR!==null?FAKEHOUR:new Date().getHours()+new Date().getMinutes()/60;
+  var h=19; // sol de tarde fijo, como el ambiente
   var x,y;
   if(h>=7&&h<=20){var f=(h-7)/13;x=10+f*80;y=30-Math.sin(f*Math.PI)*21;}
   else{var nf=h>20?(h-20)/11:(h+4)/11;x=14+nf*72;y=26-Math.sin(Math.min(1,nf)*Math.PI)*15;}
@@ -2673,6 +2820,7 @@ function load(){
   try{
     var data=JSON.parse(localStorage.getItem(KEY));
     if(data){for(var k in data.S)S[k]=data.S[k];EV=data.EV||{};}
+    S.night=false; // ambiente único de tarde: se ignora el antiguo tema oscuro
   }catch(e){alert('No se han podido leer los datos guardados.');}
 }
 function save(){
@@ -2744,13 +2892,45 @@ var REWARD_CATALOG=[
   {key:'cocinar',title:'Cocinar algo rico juntos',cost:30,face:'🧁'},
   {key:'parque',title:'Tarde larga de parque',cost:40,face:'🌳'},
   {key:'juego',title:'Elegir el juego de mesa en familia',cost:50,face:'🎲'},
-  {key:'pijamada',title:'Pijamada en el salón',cost:60,face:'🏕️'},
-  {key:'cena',title:'Cena especial elegida por ti',cost:75,face:'🍕'},
-  {key:'plan',title:'Plan de sábado a tu elección',cost:90,face:'🎡'},
-  {key:'excursion',title:'Excursión especial (zoo, museo o granja)',cost:110,face:'🦁'},
-  {key:'aventuras',title:'Día de aventuras en familia',cost:130,face:'🌊'},
-  {key:'granpremio',title:'Gran premio sorpresa de campeones',cost:150,face:'🏆'}
+  {key:'amigo',title:'Invitar a un amig@ a casa',cost:60,face:'🧑‍🤝‍🧑'},
+  {key:'pijamada',title:'Pijamada en el salón',cost:70,face:'🏕️'},
+  {key:'cine',title:'Ir al cine',cost:80,face:'🍿'},
+  {key:'cena',title:'Cena especial elegida por ti',cost:90,face:'🍕'},
+  {key:'bolera',title:'Ir a la bolera',cost:100,face:'🎳'},
+  {key:'plan',title:'Plan de sábado a tu elección',cost:110,face:'🎡'},
+  {key:'excursion',title:'Excursión especial (zoo, museo o granja)',cost:125,face:'🦁'},
+  {key:'aventuras',title:'Día de aventuras en familia',cost:140,face:'🌊'},
+  {key:'granpremio',title:'Gran premio sorpresa de campeones',cost:160,face:'🏆'}
 ];
+var REWARD_CATALOG_PARENTS=[
+  {key:'p-musica',title:'Elegir la música de la cena',cost:15,face:'🎵'},
+  {key:'p-desayuno',title:'Desayuno tranquilo el domingo',cost:25,face:'☕'},
+  {key:'p-pelicula',title:'Película en familia a tu elección',cost:35,face:'🎬'},
+  {key:'p-siesta',title:'Siesta sol@',cost:45,face:'😴'},
+  {key:'p-cena',title:'Tu cena favorita en casa',cost:50,face:'🍽️'},
+  {key:'p-picnic',title:'Tarde de picnic en familia',cost:65,face:'🧺'},
+  {key:'p-cinepizza',title:'Noche de cine y pizza en casa',cost:75,face:'🍿'},
+  {key:'p-plan',title:'Plan especial en familia',cost:90,face:'🎡'},
+  {key:'p-libretareas',title:'Día libre de tareas de casa',cost:110,face:'🛋️'},
+  {key:'p-dialibre',title:'Día libre de los papás',cost:125,face:'🌴'},
+  {key:'p-granplan',title:'Gran plan de campeones',cost:140,face:'🏆'}
+];
+/* Tareas de Papá/Mamá con cada niño: el nombre se pone solo y sigue al
+   niño si se le cambia el nombre (se guarda withKid, no el texto). */
+var PRESET_PARENT_TASKS=[
+  {key:'padre-leer',tpl:'Leer con {nino}',icon:'📖',mins:10},
+  {key:'padre-jugar',tpl:'Jugar con {nino}',icon:'🎲',mins:15},
+  {key:'padre-parque',tpl:'Ir al parque con {nino}',icon:'🌳',mins:30},
+  {key:'padre-cocinar',tpl:'Cocinar con {nino}',icon:'🧁',mins:20},
+  {key:'padre-paseo',tpl:'Paseo o bici con {nino}',icon:'🚲',mins:20},
+  {key:'padre-cuento',tpl:'Contar el cuento a {nino}',icon:'🌙',mins:10},
+  {key:'padre-deberes',tpl:'Ayudar a hacer deberes a {nino}',icon:'✏️',mins:15},
+  {key:'padre-bailar',tpl:'Bailar y cantar con {nino}',icon:'🎵',mins:10}
+];
+function kidsOf(){return S.members.filter(function(m){return m.id!=='m0'&&m.role!=='adulto';});}
+function isAdult(mid){return member(mid).role==='adulto';}
+function catalogFor(mid){return isAdult(mid)?REWARD_CATALOG_PARENTS:REWARD_CATALOG;}
+function rewardFor(r,mid){return !r.audience||r.audience===(isAdult(mid)?'adulto':'nino');}
 function kidIndex(mid){
   var kids=S.members.filter(function(m){return m.id!=='m0'&&m.role!=='adulto';});
   for(var i=0;i<kids.length;i++)if(kids[i].id===mid)return i;
@@ -2759,6 +2939,10 @@ function kidIndex(mid){
 // La mesa alterna por día y entre hermanos: hoy uno prepara y el otro
 // quita; mañana al revés. La fecha manda, sin guardar nada.
 function taskTitle(t,date){
+  if(t.preset&&t.preset.indexOf('padre-')===0){
+    var p=PRESET_PARENT_TASKS.filter(function(x){return x.key===t.preset;})[0];
+    if(p)return p.tpl.replace('{nino}',member(t.withKid).name);
+  }
   if(t.preset==='mesa'){
     var d=date||new Date();
     var day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
@@ -2766,6 +2950,7 @@ function taskTitle(t,date){
   }
   return t.title;
 }
+function taskKey(t){return t.preset?(t.preset+(t.withKid?':'+t.withKid:'')):'t:'+(t.title||'').toLowerCase();}
 function hasPreset(mid,p){
   return S.tasks.some(function(t){
     if(t.member!==mid)return false;
@@ -2775,10 +2960,45 @@ function hasPreset(mid,p){
     return title===p.title.toLowerCase();
   });
 }
+function hasParentPreset(mid,p,kidId){
+  return S.tasks.some(function(t){return t.member===mid&&t.preset===p.key&&t.withKid===kidId;});
+}
+// Si una tarea hecha hoy se quita y se vuelve a poner el mismo día,
+// vuelve marcada: la estrella ya se ganó y no se gana dos veces.
+function restoreDone(mid,t){
+  var d=iso(new Date()), gone=(S.removedDone||{})[d]||{};
+  if(gone[mid+'|'+taskKey(t)])doneToday()[t.id]=1;
+}
 function addPreset(mid,p){
   if(hasPreset(mid,p))return false;
-  S.tasks.push({id:'t'+uid(),member:mid,title:p.title,preset:p.key,days:[0,1,2,3,4,5,6],from:'',to:'',mins:p.mins});
+  var t={id:'t'+uid(),member:mid,title:p.title,preset:p.key,days:[0,1,2,3,4,5,6],from:'',to:'',mins:p.mins};
+  S.tasks.push(t);restoreDone(mid,t);
   return true;
+}
+function addParentPreset(mid,p,kidId){
+  if(hasParentPreset(mid,p,kidId))return false;
+  var t={id:'t'+uid(),member:mid,title:p.tpl.replace('{nino}',member(kidId).name),preset:p.key,withKid:kidId,days:[0,1,2,3,4,5,6],from:'',to:'',mins:p.mins};
+  S.tasks.push(t);restoreDone(mid,t);
+  return true;
+}
+function addCustomTask(mid,title){
+  title=(title||'').trim();if(!title)return false;
+  if(S.tasks.some(function(t){return t.member===mid&&taskTitle(t).toLowerCase()===title.toLowerCase();}))return false;
+  var t={id:'t'+uid(),member:mid,title:title,days:[0,1,2,3,4,5,6],from:'',to:'',mins:0};
+  S.tasks.push(t);restoreDone(mid,t);
+  return true;
+}
+// Quitar una tarea no borra estrellas, historial ni premios; si estaba
+// hecha hoy se apunta para que al reponerla no dé otra estrella.
+function removeTask(t){
+  var d=iso(new Date());
+  if(doneToday()[t.id]){
+    if(!S.removedDone)S.removedDone={};
+    if(!S.removedDone[d])S.removedDone[d]={};
+    S.removedDone[d][t.member+'|'+taskKey(t)]=1;
+    delete doneToday()[t.id];
+  }
+  S.tasks.splice(S.tasks.indexOf(t),1);
 }
 function catalogReward(c){
   for(var i=0;i<S.rewards.length;i++)if(S.rewards[i].catalog===c.key)return S.rewards[i];
@@ -2786,8 +3006,25 @@ function catalogReward(c){
 }
 function ensureCatalogReward(c){
   var r=catalogReward(c);
-  if(!r){r={id:'r'+uid(),title:c.title,cost:c.cost,face:c.face,catalog:c.key};S.rewards.push(r);}
+  if(!r){r={id:'r'+uid(),title:c.title,cost:c.cost,face:c.face,catalog:c.key,
+    audience:c.key.indexOf('p-')===0?'adulto':'nino'};S.rewards.push(r);}
   return r;
+}
+// Los premios del catálogo ya en casa adoptan los valores nuevos (también
+// si eran el objetivo de alguien: la meta sigue siendo el mismo premio,
+// solo cambia lo que cuesta). Los personalizados no se tocan.
+function syncCatalogRewards(){
+  var all=REWARD_CATALOG.concat(REWARD_CATALOG_PARENTS), changed=false;
+  S.rewards.forEach(function(r){
+    if(!r.catalog)return;
+    var c=all.filter(function(x){return x.key===r.catalog;})[0];
+    if(!c)return;
+    var aud=c.key.indexOf('p-')===0?'adulto':'nino';
+    if(r.cost!==c.cost||r.title!==c.title||r.face!==c.face||r.audience!==aud){
+      r.cost=c.cost;r.title=c.title;r.face=c.face;r.audience=aud;changed=true;
+    }
+  });
+  return changed;
 }
 
 
@@ -2804,7 +3041,7 @@ function windowText(t){
 }
 function bar(pct){var b=el('div','bar'),i=el('i');i.style.width=Math.max(0,Math.min(100,pct))+'%';b.appendChild(i);return b;}
 function goalOf(mid){
-  var list=S.rewards.slice().sort(function(a,b){return a.cost-b.cost;}), stars=S.stars[mid]||0;
+  var list=S.rewards.filter(function(r){return rewardFor(r,mid);}).sort(function(a,b){return a.cost-b.cost;}), stars=S.stars[mid]||0;
   if(!list.length)return null;
   for(var i=0;i<list.length;i++)if(list[i].id===S.goals[mid])return list[i];
   for(var j=0;j<list.length;j++)if(list[j].cost>stars)return list[j];
@@ -2928,7 +3165,7 @@ function renderExtras(){
   var mine=days[today];
   $('todaySummary').textContent=mine.length?m.name+' hoy tiene '+mine.length+(mine.length===1?' cosa':' cosas'):'Hoy '+m.name+' no tiene nada';
   var tl=$('todayTimeline');tl.textContent='';
-  var arc=el('div','dayArc'), arcSun=el('span','arcSun',daypart()==='noche'?'🌙':'☀️');
+  var arc=el('div','dayArc'), arcSun=el('span','arcSun','☀️');
   var arcF=Math.max(0,Math.min(1,(nowMins()-420)/(1260-420)));
   arcSun.style.left=(arcF*100)+'%';arcSun.style.top=(-24-Math.sin(arcF*Math.PI)*26)+'px';
   arc.appendChild(arcSun);tl.appendChild(arc);
@@ -3187,7 +3424,7 @@ function carBusy(){
   return view!=='home'||document.hidden||reducedMotion||resting()||
     !!document.querySelector('.overlay.show')||
     $('celebrate').className.indexOf('show')>=0||
-    $('strip').className==='show'||daypart()==='noche'||
+    $('strip').className==='show'||
     Date.now()<carPausedUntil;
 }
 setInterval(function(){
@@ -3199,11 +3436,20 @@ function renderKids(){
   var box=$('kidCards'), done=doneToday(), today=wd(new Date());
   $('kidsTitle').textContent='★ Mis estrellas de hoy';
   box.textContent='';
-  var kids=S.members.filter(function(m){
-    return m.id!=='m0'&&(S.tasks.some(function(t){return t.member===m.id;})||S.stars[m.id]);
+  var kids=kidsOf().filter(function(m){
+    return S.tasks.some(function(t){return t.member===m.id;})||S.stars[m.id];
   });
+  if(!kids.length)kids=kidsOf();
   if(!kids.length)kids=S.members.slice(1);
-  if(!kids.length)kids=S.members.slice();
+  var pm=$('parentsMini');
+  if(pm){pm.textContent='';
+    S.members.filter(function(m){return m.role==='adulto';}).forEach(function(m){
+      var b=button('','',function(){show('race');});
+      b.title='Tareas y premio de '+m.name;
+      add(b,face(m),el('span','',m.name+' ★ '+(S.stars[m.id]||0)));
+      pm.appendChild(b);
+    });
+  }
   kids.forEach(function(m){
     var list=tasksFor(m.id,today), n=list.filter(function(x){return done[x.id];}).length;
     var stars=S.stars[m.id]||0, goal=goalOf(m.id), won=list.length>0&&n===list.length;
@@ -3253,69 +3499,136 @@ function renderHome(){
   if(S.draw)$('noteImg').src=S.draw;
 }
 
-/* ---------- la carrera de tareas ---------- */
-var lastPct={};
+/* ---------- la carrera de tareas: tablero en medio, usuarios alrededor ---------- */
+var lastPct={}, raceOpenMid=null;
 function taskIcon(title){
-  var map=[[/mesa/i,'🍽️'],[/diente/i,'🪥'],[/plegar|guardar la ropa/i,'👕'],[/recoger la ropa/i,'🧺'],[/ropa/i,'👕'],[/juguete/i,'🧸'],[/leer|lectura|páginas/i,'📖'],[/cama/i,'🛏️'],[/mochila/i,'🎒'],[/ducha|baño/i,'🛁'],[/planta|regar/i,'🪴'],[/perro|gato|mascota/i,'🐶'],[/zapato/i,'👟'],[/vest/i,'👚'],[/basura/i,'🗑️'],[/deber/i,'✏️']];
+  var map=[[/mesa/i,'🍽️'],[/diente/i,'🪥'],[/plegar|guardar la ropa/i,'👕'],[/recoger la ropa/i,'🧺'],[/ropa/i,'👕'],[/juguete/i,'🧸'],[/leer|lectura|páginas/i,'📖'],[/cama/i,'🛏️'],[/mochila/i,'🎒'],[/ducha|baño/i,'🛁'],[/planta|regar/i,'🪴'],[/perro|gato|mascota/i,'🐶'],[/zapato/i,'👟'],[/vest/i,'👚'],[/basura/i,'🗑️'],[/deber/i,'✏️'],[/parque/i,'🌳'],[/jugar/i,'🎲'],[/cocinar/i,'🧁'],[/paseo|bici/i,'🚲'],[/cuento/i,'🌙'],[/bailar|cantar/i,'🎵']];
   for(var i=0;i<map.length;i++)if(map[i][0].test(title))return map[i][1];
   return '⭐';
 }
+// Posición en la carrera: % de estrellas hacia su propio premio (justo
+// aunque cada premio cueste distinto). Sin premio, en la salida.
+function racePct(m){
+  var goal=goalOf(m.id), stars=S.stars[m.id]||0;
+  if(!goal||!goal.cost)return 0;
+  return Math.max(0,Math.min(1,stars/goal.cost));
+}
+function raceLeft(pct){return 'calc(52px + (100% - 150px) * '+pct+')';}
+function raceInfo(m){
+  var today=wd(new Date()), done=doneToday(), list=tasksFor(m.id,today);
+  var n=list.filter(function(x){return done[x.id];}).length;
+  return {list:list,n:n,stars:S.stars[m.id]||0,goal:goalOf(m.id),pct:racePct(m)};
+}
 function renderRace(){
-  var box=$('lanes'), done=doneToday(), today=wd(new Date()), scroll=box.scrollTop, others=el('div','others');box.textContent='';
-  var active=S.members.filter(function(m){
-    return S.stars[m.id]||S.tasks.some(function(t){return t.member===m.id;})||S.claims.some(function(x){return x.member===m.id;});
-  });
-  S.members.forEach(function(m){
-    if(active.length&&active.indexOf(m)<0){
-      others.appendChild(button((m.face||'')+' '+m.name,'',function(){openTasks(m.id);}));
-      return;
-    }
-    var list=tasksFor(m.id,today), n=list.filter(function(x){return done[x.id];}).length, stars=S.stars[m.id]||0, goal=goalOf(m.id);
-    var won=list.length>0&&n===list.length, pct=list.length?n/list.length:0;
-    var lane=el('div','lane'+(won?' won':'')), head=el('div','lhead');
-    var rstar=el('span','star'+(lastPop===m.id?' pop':''),'★ '+stars);rstar.setAttribute('data-star-for',m.id);
-    add(head,face(m),el('strong','',m.name),rstar);
-    var gifts=S.claims.filter(function(x){return x.member===m.id;}).length;
-    if(gifts)head.appendChild(el('span','star gift','🎁 '+gifts));
-    var g=el('div','goal',won?'🏆 ¡Has llegado a la meta!':list.length?(list.length-n)+(list.length-n===1?' salto':' saltos')+' para la meta':'sin tareas hoy');
-    if(goal)g.appendChild(el('div','sub',stars>=goal.cost?'¡Ya puedes pedir tu premio!':'faltan '+(goal.cost-stars)+' ★ para el premio'));
-    head.appendChild(g);head.onclick=function(){openTasks(m.id);};
-    var track=el('div','track');
-    for(var i=1;i<list.length;i++){
-      var dot=el('span','mark'+(i<=n?' got':''));dot.style.left=pos(i/list.length);track.appendChild(dot);
-    }
-    var badge=el('span','goalBadge',goal?(goal.face||'🎁'):'🏁');
-    if(goal)badge.appendChild(el('small','',goal.title));
-    track.appendChild(badge);
-    var fromPct=lastPct[m.id]===undefined?pct:lastPct[m.id];
-    var run=el('div','runner',won?'🏆':(m.face||m.name.charAt(0)));
-    run.style.borderColor=m.color;run.style.left=pos(fromPct);
-    lastPct[m.id]=pct;track.appendChild(run);
-    (function(r,from,to,tr){
-      setTimeout(function(){
-        r.style.left=pos(to);
-        if(to>from)for(var k=1;k<=6;k++){
-          var st=el('span','trail','★');
-          st.style.left=pos(from+(to-from)*k/6);st.style.color='#f2b705';
-          st.style.animationDelay=(k*90)+'ms';tr.appendChild(st);
-        }
-      },60);
-    })(run,fromPct,pct,track);
-    var chips=el('div','chips');
-    if(!list.length)chips.appendChild(emptyState('Hoy '+m.name+' no tiene tareas. ¡A jugar o a por el premio!'));
-    list.slice().sort(function(a,b){return (done[a.id]?1:0)-(done[b.id]?1:0);}).forEach(function(t){
-      var row=el('div','todo'), b=button('',done[t.id]?'done':'',function(){toggleTask(m.id,t);}), text=el('span','',taskTitle(t));
-      var w=done[t.id]?'':windowText(t).replace('Dura ','');
-      if(w)text.appendChild(el('small','',w));
-      add(b,el('i','',done[t.id]?'✅':taskIcon(taskTitle(t))),text);
-      row.appendChild(b);
-      if(t.mins&&!done[t.id])row.appendChild(button('▶','primary',function(){startTimer(taskTitle(t)+' · '+m.name,t.mins);}));
-      chips.appendChild(row);
+  var box=$('lanes');box.textContent='';
+  var members=S.members.filter(function(m){return m.id!=='m0';});
+  var infos=members.map(function(m){return {m:m,info:raceInfo(m)};});
+  var best=Math.max.apply(null,infos.map(function(x){return x.info.pct;}).concat([0]));
+  var wrap=el('div','raceWrap'), left=el('div','raceSide'), right=el('div','raceSide');
+  var board=el('div','raceBoard');
+  var title=el('div','raceTitle');
+  add(title,el('span','flag','🏁'),el('span','','¡La gran carrera de las estrellas!'),el('span','flag','🏆'));
+  board.appendChild(title);
+  board.appendChild(el('div','raceSub','Cada tarea hecha es un salto. Pincha en un corredor para ver sus tareas de hoy.'));
+  var lanesBox=el('div','raceLanes');
+  infos.forEach(function(x){
+    var m=x.m, info=x.info, goal=info.goal, pct=info.pct;
+    var lane=el('div','raceLane');
+    lane.style.background='color-mix(in srgb, '+m.color+' 16%, white)';
+    lane.appendChild(el('span','laneName',(m.face||'')+' '+m.name));
+    lane.appendChild(el('span','startFlag','🚩'));
+    [0.25,0.5,0.75].forEach(function(f){
+      var st=el('span','stone'+(pct>=f?' got':''));st.style.left=raceLeft(f);lane.appendChild(st);
+      var tag=el('span','pctTag',Math.round(f*100)+'%');tag.style.left=raceLeft(f);lane.appendChild(tag);
     });
-    add(lane,head,track);if(goal)lane.appendChild(starPath(stars,goal.cost));lane.appendChild(chips);box.appendChild(lane);
+    lane.appendChild(el('div','finish'));
+    var badge=el('div','prizeBadge',goal?(goal.face||'🎁'):'🏁');
+    badge.title=goal?goal.title:'Sin premio elegido';
+    lane.appendChild(badge);
+    var fromPct=lastPct[m.id]===undefined?pct:lastPct[m.id];
+    var won=goal&&info.stars>=goal.cost;
+    var tok=button(won?'🏆':(m.face||m.name.charAt(0)),'raceToken'+(won?' won':''),function(){openRaceTasks(m.id);});
+    tok.style.borderColor=m.color;tok.style.left=raceLeft(fromPct);
+    tok.setAttribute('data-token-for',m.id);
+    tok.setAttribute('data-pct',String(Math.round(pct*100)));
+    tok.setAttribute('aria-label','Tareas de '+m.name+', va al '+Math.round(pct*100)+'% de su premio');
+    tok.appendChild(el('span','tokPct',Math.round(pct*100)+'%'));
+    lane.appendChild(tok);
+    lastPct[m.id]=pct;
+    if(fromPct!==pct)(function(t,to){setTimeout(function(){t.style.left=raceLeft(to);},60);})(tok,pct);
+    lanesBox.appendChild(lane);
   });
-  if(others.firstChild)box.appendChild(others);
-  box.scrollTop=scroll;
+  board.appendChild(lanesBox);
+  // Tarjetas alrededor: mitad a la izquierda, mitad a la derecha
+  infos.forEach(function(x,i){
+    var m=x.m, info=x.info, goal=info.goal;
+    var card=button('','raceCard'+(best>0&&info.pct===best?' leader':''),function(){openRaceTasks(m.id);});
+    card.style.borderColor=m.color;
+    card.setAttribute('data-card-for',m.id);
+    if(best>0&&info.pct===best)card.appendChild(el('span','crown','👑'));
+    card.appendChild(face(m));
+    card.appendChild(el('strong','',m.name));
+    var st=el('span','rcStars','★ '+info.stars);st.setAttribute('data-star-for',m.id);card.appendChild(st);
+    card.appendChild(el('div','rcGoal',goal
+      ?(info.stars>=goal.cost?'🏆 ¡Meta conseguida! '+(goal.face||'')+' '+goal.title
+        :'faltan '+(goal.cost-info.stars)+' ★ para '+(goal.face||'🎁')+' '+goal.title)
+      :'Sin premio elegido todavía'));
+    card.appendChild(el('div','rcToday',info.list.length
+      ?'Hoy: '+info.n+' de '+info.list.length+' tareas hechas'
+      :'Hoy sin tareas'));
+    card.appendChild(el('div','rcTap','👆 Toca para ver sus tareas'));
+    (i<Math.ceil(infos.length/2)?left:right).appendChild(card);
+  });
+  add(wrap,left,board,right);
+  box.appendChild(wrap);
+  if(raceOpenMid)fillRaceDrawer(raceOpenMid);
+}
+function openRaceTasks(mid){
+  raceOpenMid=mid;
+  var d=$('raceDrawer');
+  if(!d){d=el('aside');d.id='raceDrawer';d.setAttribute('aria-label','Tareas del corredor');document.body.appendChild(d);}
+  fillRaceDrawer(mid);
+  d.className='show';
+}
+function closeRaceTasks(){
+  raceOpenMid=null;
+  var d=$('raceDrawer');if(d)d.className='';
+}
+function fillRaceDrawer(mid){
+  var d=$('raceDrawer');if(!d)return;
+  var m=member(mid), info=raceInfo(m), goal=info.goal, done=doneToday();
+  d.textContent='';
+  var head=el('div','rdHead'), who=el('div');
+  add(who,el('strong','',m.name),el('span','rdStars','★ '+info.stars+' estrellas'));
+  var close=button('✕','rdClose',closeRaceTasks);close.setAttribute('aria-label','Cerrar y volver a la carrera');
+  add(head,face(m),who,close);
+  d.appendChild(head);
+  d.appendChild(el('div','rdGoal',goal
+    ?(info.stars>=goal.cost?'🏆 ¡Meta conseguida! '+(goal.face||'')+' '+goal.title+' — a canjearlo.'
+      :'Meta: '+(goal.face||'🎁')+' '+goal.title+' · faltan '+(goal.cost-info.stars)+' ★ ('+Math.round(info.pct*100)+'%)')
+    :'Todavía no tiene premio elegido. Un adulto puede ponerlo en Ajustes.'));
+  if(goal)d.appendChild(bar(info.pct*100));
+  var tasks=el('div','rdTasks');
+  if(!info.list.length){
+    tasks.appendChild(emptyState('Hoy '+m.name+' no tiene tareas puestas. ¡A jugar, o a ponerle alguna en Ajustes!','⚙️ Ajustes (PIN)',function(){closeRaceTasks();parent(openSettings);}));
+  }
+  info.list.slice().sort(function(a,b){return (done[a.id]?1:0)-(done[b.id]?1:0);}).forEach(function(t){
+    var row=el('div','todo');
+    var b=button('',done[t.id]?'done':'',function(){toggleTask(mid,t,b);});
+    var text=el('span','',taskTitle(t));
+    var w=done[t.id]?'':windowText(t).replace('Dura ','');
+    if(w)text.appendChild(el('small','',w));
+    add(b,el('i','',done[t.id]?'✅':taskIcon(taskTitle(t))),text);
+    row.appendChild(b);
+    if(t.mins&&!done[t.id])row.appendChild(button('▶','primary',function(){startTimer(taskTitle(t)+' · '+m.name,t.mins);}));
+    tasks.appendChild(row);
+  });
+  d.appendChild(tasks);
+  var foot=el('div','rdFoot');
+  add(foot,
+    button('🏁 Volver a la carrera','primary',closeRaceTasks),
+    button('🎁 Premios y editar','',function(){closeRaceTasks();openTasks(mid);}));
+  d.appendChild(foot);
 }
 // El corredor va del principio (0) a la bandera (1) sin salirse de la pista
 function pos(f){return 'calc(40px + (100% - 80px) * '+f+')';}
@@ -3406,7 +3719,7 @@ function renderFamilyFaces(){
 function render(){
   shownDay=iso(new Date());
   var dp=daypart();
-  document.body.className=dp==='noche'?'night':'';
+  document.body.className='';
   document.body.setAttribute('data-daypart',dp);
   var gf=$('guideFace');
   if(gf&&gf.getAttribute('data-pose')!==chispaPose()){
@@ -3503,10 +3816,10 @@ function openTasks(mid){
     row.appendChild(b);
     if(t.mins&&isToday&&!done[t.id])row.appendChild(button('▶','primary',function(){startTimer(taskTitle(t)+' · '+m.name,t.mins);}));
     row.appendChild(button('✏️','',function(){parent(function(){taskForm(mid,t);});}));
-    row.appendChild(button('✕','danger',function(){
+    row.appendChild(button('Quitar','danger',function(){
       parent(function(){
-        if(!confirm('¿Borrar la tarea «'+t.title+'»?'))return;
-        S.tasks.splice(S.tasks.indexOf(t),1);save();openTasks(mid);render();
+        if(!confirm('¿Quitar la tarea «'+taskTitle(t)+'» de '+m.name+'? Las estrellas ya ganadas se quedan.'))return;
+        removeTask(t);save();openTasks(mid);render();
       });
     }));
     box.appendChild(row);
@@ -3519,7 +3832,7 @@ function rewardList(box,mid){
   box.appendChild(el('h2','','Premios · tienes ★ '+stars));
   if(!S.rewards.length)box.appendChild(el('p','sub','Un adulto puede añadir premios en Ajustes.'));
   var goal=goalOf(mid);
-  S.rewards.slice().sort(function(a,b){return a.cost-b.cost;}).forEach(function(r){
+  S.rewards.filter(function(r){return rewardFor(r,mid);}).sort(function(a,b){return a.cost-b.cost;}).forEach(function(r){
     var missing=r.cost-stars, card=el('div','reward'), head=el('div','head');
     head.appendChild(el('span','',(r.face||'🎁')+' '+r.title));
     if(missing>0){
@@ -3839,80 +4152,135 @@ function rewardRows(){
 $('addReward').onclick=function(){S.rewards.push({id:'r'+uid(),title:'',cost:10,face:'🎁'});save();rewardRows();renderGoalPickers();};
 $('changePin').onclick=function(){pinDone=null;showPin('new','PIN nuevo');};
 
-/* Tareas predefinidas de casa (solo padres): añadir sin duplicar */
+/* Poner y quitar tareas por persona (solo padres, tras PIN) */
 function renderTaskTemplates(){
   var box=$('taskTemplates');if(!box)return;
   box.textContent='';
   var today=wd(new Date());
-  S.members.filter(function(m){return m.id!=='m0'&&m.role!=='adulto';}).forEach(function(m){
+  S.members.filter(function(m){return m.id!=='m0';}).forEach(function(m){
+    var adult=m.role==='adulto';
+    var mine=S.tasks.filter(function(t){return t.member===m.id;});
     var n=tasksFor(m.id,today).length;
     var head=el('div','tplKid',(m.face?m.face+' ':'')+m.name+': '+n+' tarea'+(n===1?'':'s')+' hoy');
-    if(n<7)head.appendChild(el('span','tplWarn',' · le faltan '+(7-n)+' para las 7 de casa'));
-    else head.appendChild(el('span','',' · ¡ya tiene sus 7! 🎉'));
-    box.appendChild(head);
-    var missing=PRESET_TASKS.filter(function(p){return !hasPreset(m.id,p);});
-    if(missing.length){
-      var all=button('＋ Añadir todas ('+missing.length+')','primary tplAll',function(){
-        missing.forEach(function(p){addPreset(m.id,p);});
-        save();renderTaskTemplates();render();
-      });
-      box.appendChild(all);
+    if(!adult){
+      if(n<7)head.appendChild(el('span','tplWarn',' · le faltan '+(7-n)+' para las 7 de casa'));
+      else head.appendChild(el('span','',' · ¡ya tiene sus 7! 🎉'));
     }
-    var btns=el('div','tplBtns');
-    PRESET_TASKS.forEach(function(p){
-      var has=hasPreset(m.id,p);
-      var label=p.icon+' '+(p.key==='mesa'?'Preparar / quitar la mesa (alterna)':p.title)+(has?' ✓':'');
-      var b=button(label,'',function(){
-        if(addPreset(m.id,p)){save();renderTaskTemplates();render();}
+    box.appendChild(head);
+    box.appendChild(el('div','putLabel','Puestas ahora'));
+    if(!mine.length)box.appendChild(el('p','sub','Ninguna todavía: ponle alguna del catálogo de abajo.'));
+    mine.forEach(function(t){
+      var row=el('div','putRow');
+      row.appendChild(el('span','putName',taskIcon(taskTitle(t))+' '+taskTitle(t)+(t.preset==='mesa'?' (alterna cada día)':'')));
+      var quit=button('Quitar','danger',function(){
+        var yes=button('Sí, quitar','danger',function(){
+          removeTask(t);save();renderTaskTemplates();render();
+        });
+        var no=button('No','',function(){renderTaskTemplates();});
+        row.textContent='';
+        add(row,el('span','putName','¿Quitar «'+taskTitle(t)+'»? Las estrellas ganadas se quedan.'),yes,no);
       });
-      if(has)b.disabled=true;
-      btns.appendChild(b);
+      row.appendChild(quit);
+      box.appendChild(row);
     });
-    box.appendChild(btns);
+    box.appendChild(el('div','putLabel',adult?'Catálogo con los niños':'Catálogo de casa'));
+    if(!adult){
+      var missing=PRESET_TASKS.filter(function(pr){return !hasPreset(m.id,pr);});
+      if(missing.length)box.appendChild(button('＋ Añadir todas ('+missing.length+')','primary tplAll',function(){
+        missing.forEach(function(pr){addPreset(m.id,pr);});
+        save();renderTaskTemplates();render();
+      }));
+      var btns=el('div','tplBtns');
+      PRESET_TASKS.forEach(function(pr){
+        var has=hasPreset(m.id,pr);
+        var b=button(pr.icon+' Poner: '+(pr.key==='mesa'?'Preparar / quitar la mesa (alterna)':pr.title)+(has?' ✓ puesta':''),'',function(){
+          if(addPreset(m.id,pr)){save();renderTaskTemplates();render();}
+        });
+        if(has)b.disabled=true;
+        btns.appendChild(b);
+      });
+      box.appendChild(btns);
+    }else{
+      var kids=kidsOf(), missingP=[];
+      kids.forEach(function(k){PRESET_PARENT_TASKS.forEach(function(pr){
+        if(!hasParentPreset(m.id,pr,k.id))missingP.push([pr,k.id]);
+      });});
+      if(missingP.length)box.appendChild(button('＋ Añadir todas ('+missingP.length+')','primary tplAll',function(){
+        missingP.forEach(function(x){addParentPreset(m.id,x[0],x[1]);});
+        save();renderTaskTemplates();render();
+      }));
+      kids.forEach(function(k){
+        box.appendChild(el('div','putLabel','Con '+k.name));
+        var btns=el('div','tplBtns');
+        PRESET_PARENT_TASKS.forEach(function(pr){
+          var has=hasParentPreset(m.id,pr,k.id);
+          var b=button(pr.icon+' Poner: '+pr.tpl.replace('{nino}',k.name)+(has?' ✓ puesta':''),'',function(){
+            if(addParentPreset(m.id,pr,k.id)){save();renderTaskTemplates();render();}
+          });
+          if(has)b.disabled=true;
+          btns.appendChild(b);
+        });
+        box.appendChild(btns);
+      });
+      if(!kids.length)box.appendChild(el('p','sub','Añade primero a los niños en Miembros.'));
+    }
+    var custom=el('div','customTask'), inp=el('input');
+    inp.placeholder='Tarea personalizada para '+m.name+'…';
+    inp.setAttribute('aria-label','Tarea personalizada para '+m.name);
+    var put=button('＋ Poner','primary',function(){
+      if(addCustomTask(m.id,inp.value)){save();renderTaskTemplates();render();}
+      else inp.focus();
+    });
+    inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();put.onclick();}};
+    add(custom,inp,put);
+    box.appendChild(custom);
   });
 }
 /* Catálogo de premios y premio objetivo por niño (solo padres) */
 function renderRewardCatalog(){
-  var box=$('rewardCatalog');if(!box)return;
-  box.textContent='';
-  var missing=REWARD_CATALOG.filter(function(c){return !catalogReward(c);});
-  if(missing.length){
-    box.appendChild(button('＋ Añadir todo el catálogo ('+missing.length+' premios)','primary tplAll',function(){
-      missing.forEach(ensureCatalogReward);
-      save();renderRewardCatalog();renderGoalPickers();rewardRows();render();
-    }));
-  }
-  REWARD_CATALOG.forEach(function(c){
-    var has=!!catalogReward(c), row=el('div','catRow');
-    add(row,el('span','catName',c.face+' '+c.title),el('span','catCost','★ '+c.cost));
-    var b=button(has?'En casa ✓':'Añadir','',function(){
-      ensureCatalogReward(c);save();renderRewardCatalog();renderGoalPickers();rewardRows();render();
+  [['rewardCatalog',REWARD_CATALOG],['rewardCatalogParents',REWARD_CATALOG_PARENTS]].forEach(function(pair){
+    var box=$(pair[0]);if(!box)return;
+    var catalog=pair[1];
+    box.textContent='';
+    var missing=catalog.filter(function(c){return !catalogReward(c);});
+    if(missing.length){
+      box.appendChild(button('＋ Añadir todo el catálogo ('+missing.length+' premios)','primary tplAll',function(){
+        missing.forEach(ensureCatalogReward);
+        save();renderRewardCatalog();renderGoalPickers();rewardRows();render();
+      }));
+    }
+    catalog.forEach(function(c){
+      var has=!!catalogReward(c), row=el('div','catRow');
+      add(row,el('span','catName',c.face+' '+c.title),el('span','catCost','★ '+c.cost));
+      var b=button(has?'En casa ✓':'Añadir','',function(){
+        ensureCatalogReward(c);save();renderRewardCatalog();renderGoalPickers();rewardRows();render();
+      });
+      if(has)b.disabled=true;
+      row.appendChild(b);
+      box.appendChild(row);
     });
-    if(has)b.disabled=true;
-    row.appendChild(b);
-    box.appendChild(row);
   });
 }
 function renderGoalPickers(){
   var box=$('goalPickers');if(!box)return;
   box.textContent='';
-  S.members.filter(function(m){return m.id!=='m0'&&m.role!=='adulto';}).forEach(function(m){
+  S.members.filter(function(m){return m.id!=='m0';}).forEach(function(m){
     var row=el('div','goalRow'), who=el('span','goalWho');
     add(who,face(m),el('span','',m.name+' ★ '+(S.stars[m.id]||0)));
     var sel=el('select');sel.setAttribute('aria-label','Premio objetivo de '+m.name);
     var goal=goalOf(m.id);
-    REWARD_CATALOG.forEach(function(c){
+    catalogFor(m.id).forEach(function(c){
       var o=el('option','',c.face+' '+c.title+' · ★ '+c.cost);
       o.value='cat:'+c.key;sel.appendChild(o);
     });
-    S.rewards.filter(function(r){return !r.catalog;}).forEach(function(r){
+    S.rewards.filter(function(r){return !r.catalog&&rewardFor(r,m.id);}).forEach(function(r){
       var o=el('option','',(r.face||'🎁')+' '+r.title+' (de casa) · ★ '+r.cost);
       o.value='r:'+r.id;sel.appendChild(o);
     });
     if(goal)sel.value=goal.catalog?'cat:'+goal.catalog:'r:'+goal.id;
     sel.onchange=function(){
       if(sel.value.indexOf('cat:')===0){
-        var c=REWARD_CATALOG.filter(function(x){return x.key===sel.value.slice(4);})[0];
+        var c=REWARD_CATALOG.concat(REWARD_CATALOG_PARENTS).filter(function(x){return x.key===sel.value.slice(4);})[0];
         S.goals[m.id]=ensureCatalogReward(c).id;
       }else S.goals[m.id]=sel.value.slice(2);
       save();renderRewardCatalog();renderGoalPickers();rewardRows();render();
@@ -3932,12 +4300,11 @@ function openSettings(){
     a.placeholder=d+': comida';f.placeholder=d+': cena';
     var row=add(el('div','two'),a,f);row.style.marginBottom='6px';menu.appendChild(row);
   });
-  $('sNight').checked=S.night;$('sPaper').checked=S.paper;$('sAwake').checked=S.awake!==false;renderThumbs();keepAwake();updateInstallMsg();
+$('sPaper').checked=S.paper;$('sAwake').checked=S.awake!==false;renderThumbs();keepAwake();updateInstallMsg();
   $('io').value='';$('msg').textContent='';
   open('setModal');
 }
 $('sFamily').oninput=function(){S.family=this.value;save();render();};
-$('sNight').onchange=function(){S.night=this.checked;save();render();};
 $('sPaper').onchange=function(){S.paper=this.checked;save();};
 $('sAwake').onchange=function(){S.awake=this.checked;save();if(!this.checked&&wake){wake.release();wake=null;}keepAwake();};
 
@@ -4083,7 +4450,7 @@ function move(dir){
   cursor=view==='week'?addDays(cursor,7*dir):new Date(cursor.getFullYear(),cursor.getMonth()+dir,1,12);
   render();
 }
-function show(v){view=v;cursor=new Date();render();guideSay();}
+function show(v){if(v!=='race'&&typeof closeRaceTasks==='function')closeRaceTasks();view=v;cursor=new Date();render();guideSay();}
 
 /* ---------- Chispa, la guía ---------- */
 var JOKES=['¿Qué le dice un calcetín a otro? ¡Qué pies tan majos tenemos!',
@@ -4112,7 +4479,7 @@ function guideLines(){
   if(view==='extras')out.unshift('Toca una carita y te enseño sus horas.');
   if(view==='race')out.unshift('¡Carrera! Cada tarea que marcas es un salto hacia la bandera.');
   if(view==='month'||view==='week')out.unshift('Cuántos días... yo solo sé contar hasta tres. ¡Ayúdame!');
-  var hello=h<12?'¡Buenos días! Soy Chispa. ¿Quién se ha dejado las legañas puestas?':h<20?'¡Hola! Soy Chispa. Tócame y te cuento cosas.':'Uaaah... es de noche. Dientes, pijama y a soñar con croquetas.';
+  var hello='¡Hola! Soy Chispa. Tócame y te cuento cosas.';
   out.push(hello,JOKES[(now.getDate()+guideTurn)%JOKES.length]);
   return out;
 }
@@ -4266,7 +4633,7 @@ var MENU=[['😂','Un chiste',function(){tell(draw1('c',CHISTES)+' ¡Ja, ja, ja!
   ['💪','Ánimos',function(){tell(draw1('m',['Eres más listo que un zorro con gafas.','Si recoger fuera deporte, ganarías la medalla de oro.','Hoy brillas tanto que me he puesto gafas de sol.','Un paso pequeño también cuenta. Yo tengo los pies diminutos y aquí estoy.']),'tada');}]];
 function openChispa(){
   closeAll();stopReto();$('chispaMore').textContent='';
-  $('chispaFace').innerHTML=chispaSVG(daypart()==='noche'?'noche':'piensa');
+  $('chispaFace').innerHTML=chispaSVG('piensa');
   chispaReact($('chispaFace'),false);
   var menu=$('chispaMenu');menu.textContent='';
   MENU.forEach(function(item){
@@ -4357,13 +4724,21 @@ function seedDemo(){
       S.tasks.push({id:'td'+(ki*7+i+1),member:mid,title:p.title,preset:p.key,days:[0,1,2,3,4,5,6],from:'',to:'',mins:p.mins});
     });
   });
-  S.done={};S.done[iso(today)]={td3:1,td11:1};
-  S.pin='1234';
-  S.stars={m1:18,m2:9};
-  S.rewards=REWARD_CATALOG.map(function(c){
-    return {id:'rd-'+c.key,title:c.title,cost:c.cost,face:c.face,catalog:c.key};
+  [['m3','padre-leer','m1'],['m3','padre-jugar','m2'],['m3','padre-parque','m1'],['m3','padre-cocinar','m2'],['m3','padre-deberes','m1'],
+   ['m4','padre-cuento','m2'],['m4','padre-jugar','m1'],['m4','padre-parque','m2'],['m4','padre-bailar','m1'],['m4','padre-deberes','m2']
+  ].forEach(function(spec,i){
+    var pr=PRESET_PARENT_TASKS.filter(function(x){return x.key===spec[1];})[0];
+    S.tasks.push({id:'tp'+(i+1),member:spec[0],title:pr.tpl.replace('{nino}',spec[2]==='m1'?'Nora':'Leo'),
+      preset:pr.key,withKid:spec[2],days:[0,1,2,3,4,5,6],from:'',to:'',mins:pr.mins});
   });
-  S.goals={m1:'rd-helado',m2:'rd-cuento'};
+  S.done={};S.done[iso(today)]={td3:1,td11:1,tp1:1};
+  S.pin='1234';
+  S.stars={m1:18,m2:9,m3:32,m4:47};
+  S.rewards=REWARD_CATALOG.concat(REWARD_CATALOG_PARENTS).map(function(c){
+    return {id:'rd-'+c.key,title:c.title,cost:c.cost,face:c.face,catalog:c.key,
+      audience:c.key.indexOf('p-')===0?'adulto':'nino'};
+  });
+  S.goals={m1:'rd-helado',m2:'rd-cuento',m3:'rd-p-siesta',m4:'rd-p-picnic'};
   S.extras=[{id:'xd1',member:'m1',title:'Fútbol',face:'⚽',days:[dow],from:'17:00',to:'18:00'},
     {id:'xd2',member:'m2',title:'Piano',face:'🎹',days:[dow],from:'18:30',to:'19:15'}];
   EV={ed1:{id:'ed1',title:'Dentista (ejemplo)',date:iso(addDays(today,1)),time:'10:30',member:'m1',repeat:'none',birthday:false,count:false},
@@ -4442,7 +4817,13 @@ if(DEMO){
   document.querySelector('footer').appendChild(tag);
 }
 load();if(DEMO)S.pin='1234';
-if(!S.rewards.length){REWARD_CATALOG.forEach(ensureCatalogReward);save();}
+// Renombres de catálogo (p. ej. «Ayudar a hacer deberes a…»): las tareas ya
+// puestas se reconocen por su clave y adoptan el título nuevo.
+(function(){var changed=false;S.tasks.forEach(function(t){
+  if(t.preset&&t.preset.indexOf('padre-')===0){var nt=taskTitle(t);if(t.title!==nt){t.title=nt;changed=true;}}
+});if(changed)save();})();
+if(!S.rewards.length){REWARD_CATALOG.concat(REWARD_CATALOG_PARENTS).forEach(ensureCatalogReward);save();}
+else if(syncCatalogRewards())save();
 loadPhotos();
 WEEK.forEach(function(d,i){$('dow').appendChild(el('div',i>=5?'weekend':'',d));});
 paintIcons();render();drawPills();tick();keepAwake();guideSay();

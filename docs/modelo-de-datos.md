@@ -69,7 +69,12 @@ esté canjeada. Las tareas traídas del móvil pueden no llevar `mins`.
 Las predefinidas de casa llevan además `preset` (`dientes`, `mesa`,
 `cama`, `juguetes`, `leer`, `ropa`, `plegar`); la de `mesa` muestra
 «Preparar la mesa» o «Quitar la mesa» alternando por día y entre
-hermanos, calculado desde la fecha sin guardar nada más.
+hermanos, calculado desde la fecha sin guardar nada más. Las de Papá y
+Mamá con los niños llevan `preset` `padre-*` y `withKid` con el id del
+niño: el título («Leer con Nora») se calcula con el nombre actual.
+Quitar una tarea desde Ajustes no borra estrellas ni canjes; si estaba
+hecha ese día se apunta en `removedDone[fecha]` y al volver a ponerla
+el mismo día vuelve marcada, sin ganar otra estrella.
 
 ### Premio y canje
 
@@ -81,9 +86,14 @@ hermanos, calculado desde la fecha sin guardar nada más.
 
 Al canjear se restan las estrellas y se crea un `claim` pendiente de
 entregar; un adulto lo marca entregado o lo anula devolviendo estrellas.
-Los premios del catálogo de la app llevan `catalog` con su clave; si la
-casa aún no tiene ningún premio, el catálogo de 13 entra solo, y si ya
-hay premios propios se conservan y el catálogo se añade desde Ajustes.
+Los premios del catálogo de la app llevan `catalog` con su clave y
+`audience` (`nino` o `adulto`): hay catálogo de niños (16, con invitar
+a un amig@, cine y bolera) y de Papá/Mamá (11, con siesta sol@ y día
+libre de los papás). Si la casa aún no tiene ningún premio, ambos
+catálogos entran solos; si ya hay premios, los del catálogo adoptan
+los valores nuevos (también si eran la meta de alguien: mismo premio,
+nuevo coste) y los personalizados se conservan intactos. Papá y Mamá
+también ganan estrellas con sus tareas y canjean igual que los niños.
 
 ### Extraescolar
 
