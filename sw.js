@@ -1,7 +1,7 @@
 // Nuestra casa: red primero revalidando, caché de respaldo.
 // Sube la versión de CACHE en cada publicación para que la tableta reciba la nueva.
-const CACHE = 'nuestra-casa-v23';
-const FILES = ['./', 'index.html', 'movil.html', 'voz.json?v=23', 'voz-nueva.json?v=23', 'manifest.webmanifest',
+const CACHE = 'nuestra-casa-v24';
+const FILES = ['./', 'index.html', 'movil.html', 'voz.json?v=24', 'voz-nueva.json?v=24', 'manifest.webmanifest',
   'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

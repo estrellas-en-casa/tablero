@@ -2352,6 +2352,34 @@ body.night #raceDrawer .todo>button.done{background:#1e4034;border-color:#2c5c4a
   .raceLane .stone{width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-width:2.5px}
   #raceDrawer .todo>button:first-child{min-height:48px;font-size:15px}
 }
+
+/* v24: cuenta atrás Navidad + Reyes como vista del carrusel izquierdo.
+   Solo en temporada (1 dic-6 ene); fuera, la vista no existe. */
+.xmasWrap{display:flex;flex-direction:column;gap:14px;height:100%}
+#carTitle{white-space:nowrap;font-size:18px}
+#carDots button{width:24px}
+@media (max-height:720px){#carTitle{font-size:15.5px}}
+.xmasCard{flex:1;display:flex;align-items:center;gap:14px;border-radius:22px;padding:18px 16px;border:2px solid}
+.xmasCard.navidad{background:linear-gradient(135deg,#e7f6ec,#fdf6e3);border-color:#bfe3cc}
+.xmasCard.reyes{background:linear-gradient(135deg,#fff3d6,#fde9f0);border-color:#f3ddae}
+.xmasCard.done{opacity:.72}
+.xmasIcon{font-size:52px;line-height:1;flex:none}
+.xmasTxt{flex:1;min-width:0}
+.xmasName{font-size:15px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.xmasSub{font-size:16.5px;color:var(--muted);font-weight:800;line-height:1.25;margin-top:2px}
+.xmasBig{font-size:46px;font-weight:900;line-height:1.05;color:var(--ink);white-space:nowrap}
+.xmasBig small{font-size:19px;font-weight:900;color:var(--muted)}
+.xmasBig.hoy{font-size:36px;color:#1e7a46}
+@media (max-height:720px){
+  .xmasWrap{gap:10px}
+  .xmasCard{padding:12px 13px;border-radius:18px;gap:10px}
+  .xmasIcon{font-size:42px}
+  .xmasName{font-size:13px}
+  .xmasSub{font-size:14px}
+  .xmasBig{font-size:37px}
+  .xmasBig small{font-size:16px}
+  .xmasBig.hoy{font-size:29px}
+}
 </style>
 </head>
 <body>
@@ -2367,7 +2395,7 @@ body.night #raceDrawer .todo>button.done{background:#1e4034;border-color:#2c5c4a
 
   <div class="screen show" id="home">
     <div id="todayCol">
-      <section class="card" id="carousel" aria-label="Eventos, menú y extraescolares">
+      <section class="card" id="carousel" aria-label="Eventos, menú, extraescolares y cuenta atrás de Navidad y Reyes">
         <div id="carHead"><h2 id="carTitle"></h2><div id="carDots" aria-label="Vistas del panel"></div></div>
         <div id="carBody"></div>
         <div id="carFoot"><button id="carNote" type="button">📝 La nota</button><span id="carHint">Toca para abrir</span></div>
@@ -2518,7 +2546,7 @@ body.night #raceDrawer .todo>button.done{background:#1e4034;border-color:#2c5c4a
   <div class="check"><input type="checkbox" id="sPaper"><label for="sPaper">Carrusel de fotos tras 3 minutos sin tocar</label></div>
   <div class="check"><input type="checkbox" id="sAwake"><label for="sAwake">Pantalla siempre encendida (Wake Lock)</label></div>
   <p class="sub" id="awakeMsg"></p>
-  <h2>Voz de Chispa</h2><p class="sub">Versión de la app: <b id="appVersion">v23</b></p><div class="voiceBtns"><button id="voiceNueva" type="button">🔊 Nueva de niños</button><button id="voiceClasica" type="button">⭐ Clásica</button><button id="voiceTest" type="button" class="primary">▶ Escuchar a Chispa</button></div><p class="sub">La nueva es una voz infantil creada para el zorrito. La clásica es la de siempre (Piper «sharvard», CC BY 3.0, tono modificado).</p>
+  <h2>Voz de Chispa</h2><p class="sub">Versión de la app: <b id="appVersion">v24</b></p><div class="voiceBtns"><button id="voiceNueva" type="button">🔊 Nueva de niños</button><button id="voiceClasica" type="button">⭐ Clásica</button><button id="voiceTest" type="button" class="primary">▶ Escuchar a Chispa</button></div><p class="sub">La nueva es una voz infantil creada para el zorrito. La clásica es la de siempre (Piper «sharvard», CC BY 3.0, tono modificado).</p>
   <h2>Instalar en la tableta Android</h2>
   <div class="btns"><button id="bInstall" class="primary">📲 Instalar app</button><button id="bFull">⛶ Pantalla completa</button></div>
   <p class="sub" id="installMsg"></p>
@@ -2536,7 +2564,7 @@ body.night #raceDrawer .todo>button.done{background:#1e4034;border-color:#2c5c4a
 (function(){
 'use strict';
 // Modo demo (?demo=1): datos de ejemplo en claves separadas, sin tocar los reales.
-var APP_VERSION='v23';window.__appVersion=APP_VERSION;
+var APP_VERSION='v24';window.__appVersion=APP_VERSION;
 var DEMO=/[?&]demo=1(&|$)/.test(location.search);
 var KEY=DEMO?'fcal.demo.v1':'fcal.v1', PKEY=DEMO?'fcal.demo.photos':'fcal.photos';
 var PHOTODB=DEMO?'fcal-demo':'fcal';
@@ -3348,8 +3376,46 @@ function carEmpty(icon,text){
   add(box,el('div','carEmptyIcon',icon),el('p','',text));
   return box;
 }
+/* v24: cuenta atrás Navidad (25 dic) + Reyes (6 ene) en el carrusel.
+   Temporada: del 1 de diciembre al 6 de enero; fuera de ahí la vista
+   desaparece sola hasta el diciembre siguiente. Días por fecha local. */
+function xmasInfo(now){
+  now=now||new Date();
+  var m=now.getMonth(), y=now.getFullYear();
+  if(m!==11&&!(m===0&&now.getDate()<=6))return null;
+  var today=new Date(y,m,now.getDate());
+  function dias(target){return Math.round((target-today)/86400000);}
+  var nav=dias(new Date(m===0?y-1:y,11,25));
+  var rey=dias(new Date(m===11?y+1:y,0,6));
+  function estado(d){return d>1?'faltan':d===1?'manana':d===0?'hoy':'paso';}
+  return {navidad:{days:nav,state:estado(nav)},reyes:{days:rey,state:estado(rey)}};
+}
+window.__xmasInfo=xmasInfo;
+function xmasCard(cls,icon,name,dateLabel,info,hoyText){
+  var card=el('div','xmasCard '+cls+(info.state==='paso'?' done':''));
+  var txt=el('div','xmasTxt'), big=el('div','xmasBig'+(info.state==='hoy'?' hoy':''));
+  var sub=dateLabel;
+  if(info.state==='manana')sub='¡Mañana! · '+dateLabel;
+  if(info.state==='hoy')sub=hoyText;
+  if(info.state==='paso')sub='¡Ya llegó! · '+dateLabel;
+  if(info.state==='hoy')big.textContent='¡Hoy!';
+  else if(info.state==='paso')big.textContent='✓';
+  else add(big,document.createTextNode(String(info.days)+' '),el('small','',info.days===1?'día':'días'));
+  add(txt,el('div','xmasName',name),big,el('div','xmasSub',sub));
+  add(card,el('div','xmasIcon',icon),txt);
+  return card;
+}
 function buildCarViews(){
   var now=new Date(), ds=iso(now), t=hhmm(now), views=[];
+  // CUENTA ATRÁS Navidad + Reyes (solo en temporada, primera vista)
+  var xm=xmasInfo(now);
+  if(xm){
+    var xmBox=el('div','xmasWrap');
+    add(xmBox,
+      xmasCard('navidad','🎄','Navidad','25 de diciembre',xm.navidad,'¡Feliz Navidad!'),
+      xmasCard('reyes','👑','Reyes','6 de enero',xm.reyes,'¡Ya están aquí los Reyes!'));
+    views.push({key:'navidad',title:'Cuenta atrás',body:xmBox,go:function(){show('month');}});
+  }
   // EVENTOS: lo siguiente + hoy en casa + cuenta atrás
   var evBox=el('div','carView'), nt=nextThing(), cd=countdowns()[0], d=daypart();
   var next=el('div','carNext');
@@ -4530,8 +4596,8 @@ function guideSay(text,withVoice,ctx){
 var clips=null, clipsClasica=null, clipsNueva=null, playing=null, sayId=0, sayTimer=null;
 function pickClips(){clips=(S.voice==='clasica'?clipsClasica:clipsNueva)||null;}
 var voiceReady=Promise.all([
-  fetch('voz-nueva.json?v=23',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){clipsNueva=d;}).catch(function(){}),
-  fetch('voz.json?v=23',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){clipsClasica=d;}).catch(function(){})
+  fetch('voz-nueva.json?v=24',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){clipsNueva=d;}).catch(function(){}),
+  fetch('voz.json?v=24',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){clipsClasica=d;}).catch(function(){})
 ]).then(function(){pickClips();});
 function renderVoiceBtns(){
   var n=$('voiceNueva'),c=$('voiceClasica');if(!n||!c)return;
