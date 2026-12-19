@@ -44,6 +44,7 @@ desconocidas se conservan al guardar.
 | `pin` | texto | PIN de padres de 4 cifras, en claro y solo en el dispositivo; vacío = aún no creado. **Nunca va en la copia de seguridad** |
 | `extras` | lista | Extraescolares |
 | `goals` | objeto | Meta elegida por miembro: `{ idMiembro: idPremio }` |
+| `behavior` | lista | Historial privado de estrellas quitadas por comportamiento (v25); datos antiguos sin este campo cargan con lista vacía |
 
 ### Miembro
 
@@ -94,6 +95,26 @@ catálogos entran solos; si ya hay premios, los del catálogo adoptan
 los valores nuevos (también si eran la meta de alguien: mismo premio,
 nuevo coste) y los personalizados se conservan intactos. Papá y Mamá
 también ganan estrellas con sus tareas y canjean igual que los niños.
+
+### Comportamiento (quitar estrellas)
+
+```json
+{ "id": "b…", "member": "m1", "behavior": "mentir", "stars": 1,
+  "note": "texto opcional de los padres", "date": "2026-12-19",
+  "time": "19:40", "undone": false, "repaired": 0 }
+```
+
+Solo niños y siempre tras PIN: desde Ajustes → Estrellas y comportamiento
+o desde el desplegable «⭐ Extra…» junto al contador de estrellas de cada
+niño en Inicio (y en su panel de la carrera), que pide el PIN cada vez y
+ofrece «Quitar estrellas…» e «Historial» de ese niño. `behavior` es una clave del
+catálogo (mentir, pegarse, no-caso, desobedecer, insultar, molestar,
+romper, no-recoger, palabrotas, otro). Al aplicar se restan `stars`
+del saldo sin bajar nunca de 0 (si no hay suficientes no se aplica
+nada). Anular devuelve las estrellas que queden en el registro y marca
+`undone`; reparar devuelve 1 estrella, resta 1 de `stars` y suma 1 a
+`repaired` (al llegar a 0 el registro queda anulado). Va en la copia de
+seguridad y al importar se fusiona por `id` sin duplicar.
 
 ### Extraescolar
 

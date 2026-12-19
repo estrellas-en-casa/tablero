@@ -78,21 +78,29 @@ function who(){
   w.appendChild(el('label','','Quién'));w.appendChild(sel);w.appendChild(rename);f.who=sel;return w;
 }
 function days(){
-  var w=el('div'), grid=el('div','days');f.days=[];
-  WEEK.forEach(function(d,i){
-    var b=el('button','',d);b.type='button';
-    b.onclick=function(){var at=f.days.indexOf(i);if(at<0){f.days.push(i);b.className='on';}else{f.days.splice(at,1);b.className='';}};
-    grid.appendChild(b);
+  var w=el('div');f.days=[];
+  var sel=el('select');sel.multiple=true;sel.size=3;
+  sel.setAttribute('aria-label','Qué días (toca para elegir varios)');
+  ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'].forEach(function(d,i){
+    var o=el('option','',d);o.value=i;sel.appendChild(o);
   });
-  w.appendChild(el('label','','Qué días'));w.appendChild(grid);return w;
+  sel.onchange=function(){
+    f.days=[];
+    Array.prototype.forEach.call(sel.options,function(o){if(o.selected)f.days.push(+o.value);});
+  };
+  w.appendChild(el('label','','Qué días (desplegable: toca varios)'));w.appendChild(sel);return w;
 }
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 function draw(){
   var tabs=$('tabs');tabs.textContent='';
+  var tsel=el('select');tsel.setAttribute('aria-label','Qué quieres apuntar');
   TYPES.forEach(function(t){
-    var b=el('button',t[0]===type?'on':'',t[1]);
-    b.onclick=function(){type=t[0];draw();};tabs.appendChild(b);
+    var o=el('option','',t[1]);o.value=t[0];tsel.appendChild(o);
   });
+  tsel.value=type;
+  tsel.onchange=function(){type=tsel.value;draw();};
+  tabs.appendChild(el('label','','Qué quieres apuntar'));
+  tabs.appendChild(tsel);
   var box=$('form');box.textContent='';f={};
   function put(){for(var i=0;i<arguments.length;i++)box.appendChild(arguments[i]);}
   if(type==='event'){put(input('title','Qué'),two(input('date','Fecha','date'),input('time','Hora (opcional)','time')),who());f.date.value=today();}

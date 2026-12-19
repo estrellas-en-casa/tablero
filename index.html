@@ -2380,6 +2380,103 @@ body.night #raceDrawer .todo>button.done{background:#1e4034;border-color:#2c5c4a
   .xmasBig small{font-size:16px}
   .xmasBig.hoy{font-size:29px}
 }
+
+/* v25: todo seleccionable en desplegables grandes + Ajustes por submenús */
+select{font:inherit;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--line);
+  border-radius:14px;min-height:48px;padding:8px 38px 8px 14px;max-width:100%;cursor:pointer;
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%2368707d' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center}
+select:focus{outline:3px solid var(--teal-soft);border-color:var(--teal)}
+select[multiple]{background-image:none;padding-right:14px;min-height:0}
+.selRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin:6px 0 10px}
+.selRow label{margin-top:0}
+.selRow select{width:100%}
+#setModal .modal{max-width:880px;width:100%;max-height:100%;display:flex;flex-direction:column;overflow:hidden;padding:18px 22px}
+.setHead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.setHead h3{margin:0}
+.setHead select{width:100%;font-size:19px;min-height:54px;background-color:var(--teal-soft)}
+#setBody{overflow-y:auto;min-height:0;padding-right:4px;margin-top:6px}
+.setSection{display:none}
+.setSection.on{display:block}
+.setSection>h2:first-child{margin-top:4px}
+#setModal .actions{margin-top:12px}
+#avatarPreview{font-size:84px;line-height:1.15;text-align:center;background:var(--card2);
+  border:2px solid var(--line);border-radius:24px;padding:10px;margin:6px 0 12px}
+#avatarSel{width:100%;font-size:19px;min-height:56px}
+#calbar select{min-height:44px}
+#filters select{max-width:230px}
+#kids select{min-height:48px;font-size:17px}
+.behGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.behGrid label{margin-top:2px}
+.behGrid select,.behGrid input{width:100%}
+#behMsg{margin:10px 0;padding:12px 14px;border-radius:16px;background:var(--card2);
+  border:1px solid var(--line);font-weight:800;display:none}
+#behMsg.on{display:block}
+#behMsg .btns2{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.behRow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;
+  padding:8px 10px;border:1px solid var(--line);border-radius:14px;margin-bottom:6px;background:var(--card2)}
+.behRow .behWhat{font-weight:800;min-width:0}
+.behRow small{display:block;color:var(--muted);font-weight:700}
+.behRow.undone{opacity:.55}
+.behRow.undone .behWhat{text-decoration:line-through}
+.behRow button{min-height:40px;padding:4px 13px;font-weight:800}
+#behHistory{max-height:250px;overflow-y:auto;padding-right:2px}
+#menuRows{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#thumbs{max-height:170px;overflow-y:auto}
+.timerSel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-bottom:10px}
+.timerSel select{width:100%}
+.whoSel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:10px;text-align:left}
+.whoSel select{width:100%}
+.rewardPick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin:6px 0}
+.rewardPick select{width:100%}
+@media (max-height:680px){
+  #setModal .modal{padding:12px 16px}
+  .setHead select{min-height:48px;font-size:17px}
+  #behHistory{max-height:170px}
+  #avatarPreview{font-size:60px;padding:4px}
+}
+.memberRow{display:grid;grid-template-columns:60px minmax(0,1fr) 132px 56px 48px;gap:6px;margin-bottom:6px;align-items:center}
+.memberRow select{min-height:44px;padding:4px 30px 4px 10px}
+
+.setSection .putRow{padding:3px 8px 3px 12px;margin-bottom:4px}
+.setSection .putRow button{min-height:34px}
+.setSection .putLabel{margin:7px 0 4px}
+.setSection .tplKid{margin:6px 0 2px}
+.setSection .selRow{margin:4px 0 7px}
+.setSection .goalRow{margin-bottom:5px}
+.setSection h2{margin-top:12px}
+.setSection p.sub{margin:4px 0 8px}
+
+/* v25b: «⭐ Extra…» desplegable junto al contador de estrellas de cada
+   niño en Inicio (y en su panel de la carrera): quitar estrellas por
+   comportamiento e historial, siempre con PIN, sin cargar la tarjeta. */
+.khead .starExtra{flex:0 0 128px;width:128px;min-height:40px;font-size:14.5px;
+  padding:5px 30px 5px 11px;border-radius:999px;background:#fff;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%2368707d' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center}
+#raceDrawer .rdHead>div{flex:1;min-width:0}
+#raceDrawer .starExtra{flex:0 0 132px;width:132px;min-height:42px;font-size:14.5px;
+  padding:5px 30px 5px 11px;border-radius:999px;background:#fff;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%2368707d' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center}
+#behModal .modal{max-width:640px;width:100%}
+#behModal .behWho{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900;margin:2px 0 8px}
+#behModal .behWho .face{width:46px;height:46px;font-size:27px}
+#behModal .behWho .behStars{margin-left:auto;font-size:16px;background:#fff3d6;border:1px solid #f3ddae;
+  color:#8a5a12;border-radius:999px;padding:3px 13px;white-space:nowrap}
+.behMsgBox{margin:10px 0;padding:12px 14px;border-radius:16px;background:var(--card2);
+  border:1px solid var(--line);font-weight:800;display:none}
+.behMsgBox.on{display:block}
+.behMsgBox .btns2{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+#behQuickBox .behRow{margin-bottom:6px}
+button.behApplyBtn{min-height:48px;padding:8px 22px;border-radius:999px;font-weight:900;
+  border:2px solid #f0b9c4;background:#fdeef1;color:#c22e47}
+@media (max-height:720px){
+  .khead{gap:8px}
+  .khead .starExtra{flex-basis:110px;width:110px;min-height:34px;font-size:13px;padding:3px 26px 3px 9px;background-position:right 9px center}
+  #raceDrawer .starExtra{flex-basis:118px;width:118px;min-height:38px;font-size:13.5px}
+}
 </style>
 </head>
 <body>
@@ -2415,7 +2512,7 @@ body.night #raceDrawer .todo>button.done{background:#1e4034;border-color:#2c5c4a
     <section class="card" id="cal">
       <div id="calbar">
         <div><button id="prev" aria-label="Anterior">‹</button> <button id="now">Hoy</button> <button id="next" aria-label="Siguiente">›</button></div>
-        <div><div id="title"></div><div class="calnav" style="justify-content:center"><button id="vmonth">Mes</button><button id="vweek">Semana</button></div></div>
+        <div><div id="title"></div><div class="calnav" style="justify-content:center"><label for="calViewSel" style="margin:0">Vista</label> <select id="calViewSel" aria-label="Vista del calendario"><option value="month">📅 Mes</option><option value="week">🗓️ Semana</option></select></div></div>
         <div id="filters"></div>
       </div>
       <div id="dow"></div><div id="grid"></div>
@@ -2484,8 +2581,10 @@ body.night #raceDrawer .todo>button.done{background:#1e4034;border-color:#2c5c4a
       <option value="monthly">Cada mes</option><option value="yearly">Cada año</option>
     </select></div>
   </div>
-  <div class="check"><input type="checkbox" id="fBirthday"><label for="fBirthday">Es un cumpleaños (la fecha es la de nacimiento)</label></div>
-  <div class="check"><input type="checkbox" id="fCount"><label for="fCount">Mostrar en la cuenta atrás</label></div>
+  <div class="two">
+    <div><label for="fBirthday">¿Es un cumpleaños?</label><select id="fBirthday"><option value="no">No</option><option value="si">🎂 Sí (la fecha es la de nacimiento)</option></select></div>
+    <div><label for="fCount">¿Mostrar en la cuenta atrás?</label><select id="fCount"><option value="no">No</option><option value="si">⏳ Sí</option></select></div>
+  </div>
   <div class="actions"><button type="button" class="danger" id="evDelete">Borrar</button><button type="button" data-close>Cancelar</button><button class="primary">Guardar</button></div>
 </form></div>
 
@@ -2518,64 +2617,120 @@ body.night #raceDrawer .todo>button.done{background:#1e4034;border-color:#2c5c4a
 
 <div class="overlay" id="avatarModal"><div class="modal card">
   <h3 id="avatarTitle">Elige un avatar</h3>
-  <div id="avatarGrid"></div>
+  <div id="avatarPreview" aria-hidden="true">🙂</div>
+  <label for="avatarSel">Avatar</label>
+  <select id="avatarSel"></select>
   <div class="actions"><button class="primary" id="avatarDone">Listo</button></div>
 </div></div>
 
-<div class="overlay" id="setModal"><div class="modal card">
-  <h3>Ajustes</h3>
-  <label for="sFamily">Nombre de la casa</label><input id="sFamily">
-  <h2>Miembros (avatar, nombre, color)</h2><p class="sub">Toca el avatar de cada persona para cambiarlo.</p><div id="memberRows"></div><div id="quickMembers"></div><button id="addMember">＋ Miembro</button>
-  <h2>Premio objetivo de cada persona</h2>
-  <p class="sub">Elige el premio que persigue cada uno, niños y también Papá y Mamá. Cada tarea hecha da 1 estrella.</p>
-  <div id="goalPickers"></div>
-  <h2>Catálogo de premios de los niños</h2>
-  <p class="sub">16 premios de menos a más emoción, con invitar a un amig@, cine y bolera. «Añadir» lo suma a la lista de premios de casa; luego cada niño puede elegirlo como meta o canjearlo al llegar.</p>
-  <div id="rewardCatalog"></div>
-  <h2>Catálogo de premios de Papá y Mamá</h2>
-  <p class="sub">Porque ellos también juegan: siesta sol@, día libre de los papás y más. «Añadir» lo suma a la lista de casa y Papá o Mamá pueden elegirlo como meta o canjearlo.</p>
-  <div id="rewardCatalogParents"></div>
-  <h2>Premios de casa (cara, premio, estrellas)</h2><div id="rewardRows"></div><button id="addReward">＋ Premio personalizado</button>
-  <h2>Tareas: poner y quitar</h2>
-  <p class="sub">Por cada persona: arriba las tareas <b>puestas ahora</b>, con su botón <b>Quitar</b>; debajo el catálogo para <b>Poner</b> las que faltan o «Añadir todas», y una tarea personalizada. Quitar una tarea no borra las estrellas ya ganadas. La mesa alterna sola entre hermanos, y Papá y Mamá tienen tareas con los niños (leer con…, jugar con…, ir al parque con…).</p>
-  <div id="taskTemplates"></div>
-  <h2>PIN de padres</h2><button id="changePin">Cambiar PIN</button>
-  <h2>Menú (comida y cena)</h2><div id="menuRows"></div>
-  <h2>Fotos para el carrusel</h2><input type="file" id="files" accept="image/*" multiple><p class="sub" id="photoMsg">Hasta 200 fotos.</p><div id="thumbs" class="thumbs"></div><button class="danger" id="clearPhotos">Quitar todas</button> <button id="trySaver">▶ Ver carrusel</button>
-  <h2>Pantalla</h2>
-  <div class="check"><input type="checkbox" id="sPaper"><label for="sPaper">Carrusel de fotos tras 3 minutos sin tocar</label></div>
-  <div class="check"><input type="checkbox" id="sAwake"><label for="sAwake">Pantalla siempre encendida (Wake Lock)</label></div>
-  <p class="sub" id="awakeMsg"></p>
-  <h2>Voz de Chispa</h2><p class="sub">Versión de la app: <b id="appVersion">v24</b></p><div class="voiceBtns"><button id="voiceNueva" type="button">🔊 Nueva de niños</button><button id="voiceClasica" type="button">⭐ Clásica</button><button id="voiceTest" type="button" class="primary">▶ Escuchar a Chispa</button></div><p class="sub">La nueva es una voz infantil creada para el zorrito. La clásica es la de siempre (Piper «sharvard», CC BY 3.0, tono modificado).</p>
-  <h2>Instalar en la tableta Android</h2>
-  <div class="btns"><button id="bInstall" class="primary">📲 Instalar app</button><button id="bFull">⛶ Pantalla completa</button></div>
-  <p class="sub" id="installMsg"></p>
-  <p class="sub">En Chrome para Android, toca «Instalar app» aquí arriba o el menú ⋮ de Chrome y luego «Instalar app» / «Añadir a pantalla de inicio»: quedará el icono de Chispa, se abrirá sin barras del navegador y funcionará también sin conexión. Conviene instalarla antes de meter los datos. Si ya los tienes en Chrome, haz primero la copia de seguridad de aquí abajo, instálala y luego impórtala dentro de la app instalada. Las fotos no van en la copia: habrá que volver a elegirlas.</p>
-  <h2>Copia de seguridad (sin fotos)</h2>
-  <div class="btns"><button id="bCopy">Copiar</button><button id="bDown">Descargar / compartir</button><button id="bImport">Importar</button></div>
-  <label for="ioFile">O importa la copia desde un archivo</label><input type="file" id="ioFile" accept="application/json,.json,text/plain">
-  <label for="io">Para importar, pega aquí la copia y pulsa Importar</label>
-  <textarea id="io" rows="3"></textarea>
-  <div id="msg" class="sub" style="margin-top:8px"></div>
+<div class="overlay" id="behModal"><div class="modal card">
+  <h3 id="behQuickTitle">⭐ Estrellas</h3>
+  <div id="behQuickBox"></div>
   <div class="actions"><button class="primary" data-close>Listo</button></div>
 </div></div>
 
+<div class="overlay" id="setModal"><div class="modal card">
+  <div class="setHead"><h3>Ajustes</h3>
+    <select id="setSectionSel" aria-label="Apartado de ajustes">
+      <option value="familia">👨‍👩‍👧‍👦 Familia y avatares</option>
+      <option value="tareas">✅ Tareas: poner y quitar</option>
+      <option value="premios">🎁 Premios y metas</option>
+      <option value="estrellas">⭐ Estrellas y comportamiento</option>
+      <option value="voz">🦊 Voz de Chispa</option>
+      <option value="menu">🍽️ Menú de la semana</option>
+      <option value="fotos">📷 Fotos y pantalla</option>
+      <option value="copia">💾 Copia e instalación</option>
+      <option value="pin">🔒 PIN y versión</option>
+    </select>
+  </div>
+  <div id="setBody">
+  <section class="setSection" data-set="familia">
+    <label for="sFamily">Nombre de la casa</label><input id="sFamily">
+    <h2>Miembros (avatar, nombre, color)</h2><p class="sub">Toca el avatar de cada persona para cambiarlo en un desplegable.</p><div id="memberRows"></div><div id="quickMembers"></div><button id="addMember">＋ Miembro</button>
+  </section>
+  <section class="setSection" data-set="tareas">
+    <h2>Tareas: poner y quitar</h2>
+    <p class="sub">Elige la persona; arriba las <b>puestas ahora</b> (botón <b>Quitar</b>) y debajo el catálogo en desplegable para <b>Poner</b>. Quitar no borra estrellas ganadas. La mesa alterna entre hermanos.</p>
+    <div id="taskTemplates"></div>
+  </section>
+  <section class="setSection" data-set="premios">
+    <h2>Premio objetivo de cada persona</h2>
+    <p class="sub">Elige en cada desplegable el premio que persigue cada uno, niños y también Papá y Mamá. Cada tarea hecha da 1 estrella.</p>
+    <div id="goalPickers"></div>
+    <h2>Catálogo de premios de los niños</h2>
+    <p class="sub">Elige uno en el desplegable y pulsa «Añadir» para sumarlo a la lista de casa.</p>
+    <div id="rewardCatalog"></div>
+    <h2>Catálogo de premios de Papá y Mamá</h2>
+    <p class="sub">Porque ellos también juegan: siesta sol@, día libre de los papás y más.</p>
+    <div id="rewardCatalogParents"></div>
+    <h2>Premios de casa</h2>
+    <p class="sub">Elige un premio en el desplegable para editar su cara, nombre y estrellas.</p>
+    <div id="rewardRows"></div><button id="addReward">＋ Premio personalizado</button>
+  </section>
+  <section class="setSection" data-set="estrellas">
+    <h2>Quitar estrellas por comportamiento</h2>
+    <p class="sub">Solo para los niños y siempre con PIN: desde aquí o desde el desplegable «⭐ Extra…» junto a sus estrellas en Inicio. Sin regaños en público: se quita la estrella y mañana se puede recuperar haciendo las tareas. Nunca se baja de cero.</p>
+    <div id="behaviorBox"></div>
+    <h2>Historial privado</h2>
+    <div id="behHistory"></div>
+  </section>
+  <section class="setSection" data-set="voz">
+    <h2>Voz de Chispa</h2>
+    <label for="voiceSel">Voz</label>
+    <div class="selRow"><select id="voiceSel"><option value="nueva">🦊 Nueva de niños</option><option value="clasica">⭐ Clásica</option></select>
+    <button id="voiceTest" type="button" class="primary">▶ Escuchar a Chispa</button></div>
+    <p class="sub">La nueva es una voz infantil creada para el zorrito. La clásica es la de siempre (Piper «sharvard», CC BY 3.0, tono modificado).</p>
+  </section>
+  <section class="setSection" data-set="menu">
+    <h2>Menú (comida y cena)</h2><div id="menuRows"></div>
+  </section>
+  <section class="setSection" data-set="fotos">
+    <h2>Fotos para el carrusel</h2><input type="file" id="files" accept="image/*" multiple><p class="sub" id="photoMsg">Hasta 200 fotos.</p><div id="thumbs" class="thumbs"></div><button class="danger" id="clearPhotos">Quitar todas</button> <button id="trySaver">▶ Ver carrusel</button>
+    <h2>Pantalla</h2>
+    <div class="two">
+      <div><label for="sPaper">Carrusel de fotos tras 3 minutos sin tocar</label><select id="sPaper"><option value="si">Sí</option><option value="no">No</option></select></div>
+      <div><label for="sAwake">Pantalla siempre encendida</label><select id="sAwake"><option value="si">Sí</option><option value="no">No</option></select></div>
+    </div>
+    <p class="sub" id="awakeMsg"></p>
+  </section>
+  <section class="setSection" data-set="copia">
+    <h2>Instalar en la tableta Android</h2>
+    <div class="btns"><button id="bInstall" class="primary">📲 Instalar app</button><button id="bFull">⛶ Pantalla completa</button></div>
+    <p class="sub" id="installMsg"></p>
+    <p class="sub">En Chrome para Android, toca «Instalar app» aquí arriba o el menú ⋮ de Chrome y luego «Instalar app» / «Añadir a pantalla de inicio»: quedará el icono de Chispa, se abrirá sin barras del navegador y funcionará también sin conexión. Conviene instalarla antes de meter los datos. Si ya los tienes en Chrome, haz primero la copia de seguridad de aquí abajo, instálala y luego impórtala dentro de la app instalada. Las fotos no van en la copia: habrá que volver a elegirlas.</p>
+    <h2>Copia de seguridad (sin fotos ni PIN)</h2>
+    <p class="sub">La copia incluye tareas, estrellas, premios e historial de comportamiento.</p>
+    <div class="btns"><button id="bCopy">Copiar</button><button id="bDown">Descargar / compartir</button><button id="bImport">Importar</button></div>
+    <label for="ioFile">O importa la copia desde un archivo</label><input type="file" id="ioFile" accept="application/json,.json,text/plain">
+    <label for="io">Para importar, pega aquí la copia y pulsa Importar</label>
+    <textarea id="io" rows="3"></textarea>
+    <div id="msg" class="sub" style="margin-top:8px"></div>
+  </section>
+  <section class="setSection" data-set="pin">
+    <h2>PIN de padres</h2><button id="changePin">Cambiar PIN</button>
+    <h2>Versión</h2><p class="sub">Versión de la app: <b id="appVersion">v25</b></p>
+  </section>
+  </div>
+  <div class="actions"><button class="primary" data-close>Listo</button></div>
+</div></div>
 <script>
 (function(){
 'use strict';
 // Modo demo (?demo=1): datos de ejemplo en claves separadas, sin tocar los reales.
-var APP_VERSION='v24';window.__appVersion=APP_VERSION;
+var APP_VERSION='v25';window.__appVersion=APP_VERSION;
 var DEMO=/[?&]demo=1(&|$)/.test(location.search);
 var KEY=DEMO?'fcal.demo.v1':'fcal.v1', PKEY=DEMO?'fcal.demo.photos':'fcal.photos';
 var PHOTODB=DEMO?'fcal-demo':'fcal';
 var S={family:'Nuestra casa',members:[
   {id:'m0',name:'Familia',color:'#3b6fc4',face:'🏠'},{id:'m1',name:'Persona 1',color:'#c2446a',face:'🦄'},
   {id:'m2',name:'Persona 2',color:'#1f8a5b',face:'🐼'},{id:'m3',name:'Persona 3',color:'#c2701c',face:'🦁'}
-],notes:'',draw:'',voice:'nueva',night:false,paper:true,awake:false,menu:['','','','','','',''],tasks:[],done:{},stars:{},timers:[],rewards:[],claims:[],pin:'',extras:[],goals:{},lunch:['','','','','','','']};
+],notes:'',draw:'',voice:'nueva',night:false,paper:true,awake:false,menu:['','','','','','',''],tasks:[],done:{},stars:{},timers:[],rewards:[],claims:[],behavior:[],pin:'',extras:[],goals:{},lunch:['','','','','','','']};
 var EV={}, photos=[];
 var view='home', cursor=new Date(), hidden={}, editing=null, lastTouch=Date.now(), shownDay='', wake=null, audio=null, photoIndex=0, openMember=null;
 var WEEK=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
 var AVATARS=['🦄','🐼','🦁','🐸','🐯','🐨','🐵','🐰','🐶','🐱','🦄','🦖','🐙','🦋','🐝','🐧','🦉','🐳','🐢','🦩','🦜','🐺','🦝','🐷','👧','👦','👩','👨','🧔','👱‍♀️','👱‍♂️','👩‍🦰','👨‍🦰','👩‍🦱','👨‍🦱','👵','👴','🦸‍♀️','🦸‍♂️','🧚','🧙‍♀️','🧙‍♂️','👩‍🚀','🧑‍🚀','🤖','👑','⭐','🌈','🚀','⚽','🏠'];
+var AVATAR_NAMES={'🦄':'Unicornio','🐼':'Panda','🦁':'León','🐸':'Rana','🐯':'Tigre','🐨':'Koala','🐵':'Mono','🐰':'Conejo','🐶':'Perro','🐱':'Gato','🦖':'Dinosaurio','🐙':'Pulpo','🦋':'Mariposa','🐝':'Abeja','🐧':'Pingüino','🦉':'Búho','🐳':'Ballena','🐢':'Tortuga','🦩':'Flamenco','🦜':'Loro','🐺':'Lobo','🦝':'Mapache','🐷':'Cerdito','👧':'Niña','👦':'Niño','👩':'Mujer','👨':'Hombre','🧔':'Barba','👱‍♀️':'Rubia','👱‍♂️':'Rubio','👩‍🦰':'Pelirroja','👨‍🦰':'Pelirrojo','👩‍🦱':'Pelo rizado (ella)','👨‍🦱':'Pelo rizado (él)','👵':'Abuela','👴':'Abuelo','🦸‍♀️':'Superheroína','🦸‍♂️':'Superhéroe','🧚':'Hada','🧙‍♀️':'Maga','🧙‍♂️':'Mago','👩‍🚀':'Astronauta (ella)','🧑‍🚀':'Astronauta','🤖':'Robot','👑':'Corona','⭐':'Estrella','🌈':'Arcoíris','🚀':'Cohete','⚽':'Balón','🏠':'Casa','🙂':'Carita','🎁':'Regalo'};
+var ACTIVITY_NAMES={'⚽':'Fútbol','🏀':'Baloncesto','🏊':'Natación','🥋':'Artes marciales','💃':'Baile','🎹':'Piano','🎸':'Guitarra','🎨':'Pintura','🇬🇧':'Inglés','🤸':'Gimnasia','🚴':'Bici','🎾':'Tenis','♟️':'Ajedrez','🤖':'Robótica','📚':'Lectura','🎭':'Teatro','⛸️':'Patinaje','🏐':'Voleibol'};
 var ACTIVITIES=['⚽','🏀','🏊','🥋','💃','🎹','🎸','🎨','🇬🇧','🤸','🚴','🎾','♟️','🤖','📚','🎭','⛸️','🏐'];
 
 
@@ -2850,6 +3005,7 @@ function load(){
     var data=JSON.parse(localStorage.getItem(KEY));
     if(data){for(var k in data.S)S[k]=data.S[k];EV=data.EV||{};}
     S.night=false; // ambiente único de tarde: se ignora el antiguo tema oscuro
+    if(!Array.isArray(S.behavior))S.behavior=[]; // v25: historial de comportamiento (datos antiguos sin él)
   }catch(e){alert('No se han podido leer los datos guardados.');}
 }
 function save(){
@@ -3172,10 +3328,13 @@ function renderExtras(){
     var taskKid=S.members.filter(function(m){return S.tasks.some(function(t){return t.member===m.id;});})[0];
     kid=(first||taskKid||S.members[0]).id;
   }
+  var ksel=el('select');ksel.setAttribute('aria-label','Persona');
   S.members.forEach(function(m){
-    var b=button('',m.id===kid?'on':'',function(){kid=m.id;renderExtras();});
-    b.style.borderColor=m.color;add(b,face(m),el('span','',m.name));kids.appendChild(b);
+    var o=el('option','',(m.face?m.face+' ':'')+m.name);o.value=m.id;ksel.appendChild(o);
   });
+  ksel.value=kid;
+  ksel.onchange=function(){kid=ksel.value;renderExtras();};
+  kids.appendChild(ksel);
   var m=member(kid), days=[], lo=15, hi=21;
   for(var i=0;i<7;i++){
     var ds=iso(addDays(start,i)), items=[];
@@ -3244,20 +3403,22 @@ function renderExtras(){
 function selectFrom(list,value,aria){
   var sel=el('select');sel.setAttribute('aria-label',aria);
   if(value&&list.indexOf(value)<0)list=[value].concat(list);
-  list.forEach(function(v){var o=el('option','',v);o.value=v;sel.appendChild(o);});
+  list.forEach(function(v){var o=el('option','',v+(ACTIVITY_NAMES[v]?' '+ACTIVITY_NAMES[v]:''));o.value=v;sel.appendChild(o);});
   sel.value=value||list[0];
   return sel;
 }
 function dayPicker(days){
-  var grid=el('div','pick');
-  WEEK.forEach(function(name,i){
-    var b=button(name,days.indexOf(i)>=0?'on':'',function(){
-      var at=days.indexOf(i);
-      if(at<0){days.push(i);b.className='on';}else{days.splice(at,1);b.className='';}
-    });
-    b.style.padding='0';grid.appendChild(b);
+  var sel=el('select');sel.multiple=true;sel.size=3;
+  sel.setAttribute('aria-label','Qué días (toca para elegir varios)');
+  var FULL=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+  FULL.forEach(function(name,i){
+    var o=el('option','',name);o.value=i;o.selected=days.indexOf(i)>=0;sel.appendChild(o);
   });
-  return grid;
+  sel.onchange=function(){
+    days.length=0;
+    Array.prototype.forEach.call(sel.options,function(o){if(o.selected)days.push(+o.value);});
+  };
+  return sel;
 }
 function timeInput(value,aria){var i=el('input');i.type='time';i.value=value||'';i.setAttribute('aria-label',aria);return i;}
 function pair(la,a,lb,b){
@@ -3279,7 +3440,7 @@ function taskForm(mid,task){
     save();openTasks(mid);render();drawStrip();
   })]);
   name.placeholder='Hacer la cama';name.value=task?task.title:'';name.setAttribute('aria-label','Tarea');
-  add(box,name,el('label','','Qué días'),dayPicker(days),
+  add(box,name,el('label','','Qué días (desplegable: toca varios)'),dayPicker(days),
     pair('Hacerla desde (opcional)',from,'hasta',to),
     el('label','','Cronómetro en minutos (opcional): aparece el botón ▶'),dur);
 }
@@ -3303,7 +3464,7 @@ function extraForm(extra){
   }));
   var box=openList(extra?'Editar actividad':'Nueva actividad',actions);
   name.placeholder='Fútbol, piano, inglés...';name.value=extra?extra.title:'';name.setAttribute('aria-label','Actividad');
-  add(box,pair('Quién',who,'Dibujo',icon),el('label','','Actividad'),name,el('label','','Qué días'),dayPicker(days),pair('Empieza',from,'Termina',to));
+  add(box,pair('Quién',who,'Dibujo',icon),el('label','','Actividad'),name,el('label','','Qué días (desplegable: toca varios)'),dayPicker(days),pair('Empieza',from,'Termina',to));
 }
 
 function toggleTask(mid,t,srcEl){
@@ -3525,6 +3686,7 @@ function renderKids(){
     var head=el('div','khead');
     var star=el('span','star'+(lastPop===m.id?' pop':''),'★ '+stars);star.setAttribute('data-star-for',m.id);
     add(head,face(m),el('strong','',m.name),star);
+    if(m.role!=='adulto')head.appendChild(starExtraSelect(m));
     head.onclick=function(){openTasks(m.id);};
     card.appendChild(head);
     if(goal){
@@ -3669,7 +3831,9 @@ function fillRaceDrawer(mid){
   var head=el('div','rdHead'), who=el('div');
   add(who,el('strong','',m.name),el('span','rdStars','★ '+info.stars+' estrellas'));
   var close=button('✕','rdClose',closeRaceTasks);close.setAttribute('aria-label','Cerrar y volver a la carrera');
-  add(head,face(m),who,close);
+  add(head,face(m),who);
+  if(m.role!=='adulto')head.appendChild(starExtraSelect(m));
+  head.appendChild(close);
   d.appendChild(head);
   d.appendChild(el('div','rdGoal',goal
     ?(info.stars>=goal.cost?'🏆 ¡Meta conseguida! '+(goal.face||'')+' '+goal.title+' — a canjearlo.'
@@ -3732,12 +3896,20 @@ function renderCalendar(){
     $('title').textContent=fmt(first,{month:'long',year:'numeric'});
   }
   var f=$('filters');f.textContent='';
+  var only=Object.keys(hidden).filter(function(k){return hidden[k];});
+  var current=only.length===S.members.length-1?S.members.filter(function(m){return !hidden[m.id];})[0]:null;
+  var fsel=el('select');fsel.setAttribute('aria-label','Ver eventos de');
+  var all=el('option','','👨‍👩‍👧‍👦 Toda la familia');all.value='';fsel.appendChild(all);
   S.members.forEach(function(m){
-    var b=button('',hidden[m.id]?'off':'',function(){hidden[m.id]=!hidden[m.id];render();});
-    b.style.borderColor=m.color;b.title=m.name;b.setAttribute('aria-label','Filtrar '+m.name);
-    add(b,face(m),el('span','',m.name));
-    f.appendChild(b);
+    var o=el('option','',(m.face?m.face+' ':'')+'Solo '+m.name);o.value=m.id;fsel.appendChild(o);
   });
+  fsel.value=current?current.id:'';
+  fsel.onchange=function(){
+    hidden={};
+    if(fsel.value)S.members.forEach(function(m){if(m.id!==fsel.value)hidden[m.id]=true;});
+    render();
+  };
+  f.appendChild(fsel);
   var grid=$('grid');
   grid.textContent='';
   grid.className=week?'week':'';
@@ -3805,8 +3977,7 @@ function render(){
   $('vhome').className=view==='home'?'on':'';
   $('vrace').className=view==='race'?'on':'';
   $('vcal').className=view==='month'||view==='week'?'on':'';
-  $('vmonth').className=view==='month'?'on':'';
-  $('vweek').className=view==='week'?'on':'';
+  var cvs=$('calViewSel');if(cvs&&(view==='month'||view==='week'))cvs.value=view;
   if(view==='home')renderHome();else if(view==='race')renderRace();else if(view==='extras')renderExtras();else renderCalendar();
 }
 
@@ -3823,6 +3994,9 @@ function parent(fn){
   pinDone=fn;
   if(S.pin)showPin('ask','PIN de padres');else showPin('new','Crea un PIN de padres');
 }
+// PIN siempre, aunque Ajustes se acabe de desbloquear: para el extra de
+// estrellas de Inicio, que está a la vista de los niños en el menú principal.
+function parentForce(fn){lock();parent(fn);}
 function hidePin(){$('pinModal').className='overlay';$('pin').blur();}
 $('pinCancel').onclick=function(){pinDone=null;hidePin();};
 $('pinForm').onsubmit=function(ev){
@@ -3898,27 +4072,41 @@ function openTasks(mid){
 function rewardList(box,mid){
   var stars=S.stars[mid]||0;
   box.appendChild(el('h2','','Premios · tienes ★ '+stars));
-  if(!S.rewards.length)box.appendChild(el('p','sub','Un adulto puede añadir premios en Ajustes.'));
-  var goal=goalOf(mid);
-  S.rewards.filter(function(r){return rewardFor(r,mid);}).sort(function(a,b){return a.cost-b.cost;}).forEach(function(r){
-    var missing=r.cost-stars, card=el('div','reward'), head=el('div','head');
-    head.appendChild(el('span','',(r.face||'🎁')+' '+r.title));
-    if(missing>0){
-      head.appendChild(button(goal&&goal.id===r.id?'🎯 Mi meta':'Elegir meta',goal&&goal.id===r.id?'on':'',function(){
-        S.goals[mid]=r.id;save();openTasks(mid);render();
-      }));
-    }else{
-      head.appendChild(button('¡Canjear!','primary',function(){
+  var list=S.rewards.filter(function(r){return rewardFor(r,mid);}).sort(function(a,b){return a.cost-b.cost;});
+  if(!list.length)box.appendChild(el('p','sub','Un adulto puede añadir premios en Ajustes.'));
+  else{
+    var goal=goalOf(mid);
+    var row=el('div','rewardPick'), selBox=el('div'), sel=el('select');
+    sel.setAttribute('aria-label','Premio');
+    list.forEach(function(r){
+      var missing=r.cost-stars;
+      var o=el('option','',(r.face||'🎁')+' '+r.title+' · ★ '+r.cost+
+        (goal&&goal.id===r.id?' · 🎯 mi meta':missing>0?' · faltan '+missing:' · ¡conseguido!'));
+      o.value=r.id;sel.appendChild(o);
+    });
+    if(goal&&list.some(function(r){return r.id===goal.id;}))sel.value=goal.id;
+    var info=el('div','sub'), act=button('','primary',function(){});
+    function paint(){
+      var r=list.filter(function(x){return x.id===sel.value;})[0]||list[0];
+      var missing=r.cost-stars;
+      info.textContent='★ '+Math.min(stars,r.cost)+' de '+r.cost+(missing>0?' · faltan '+missing+' estrellas':' · ¡conseguido!');
+      act.textContent=missing>0?(goal&&goal.id===r.id?'🎯 Es mi meta':'Elegir meta'):'¡Canjear!';
+      act.disabled=missing>0&&goal&&goal.id===r.id;
+      act.onclick=function(){
+        if(missing>0){S.goals[mid]=r.id;save();openTasks(mid);render();return;}
         if(!confirm('¿Canjear «'+r.title+'» por '+r.cost+' estrellas?'))return;
         S.stars[mid]=stars-r.cost;
         if(S.goals[mid]===r.id)delete S.goals[mid];
         S.claims.push({id:'c'+uid(),member:mid,title:r.title,cost:r.cost,face:r.face,date:iso(new Date())});
         beep(2);party();save();openTasks(mid);render();guideSay('¡Premio canjeado: '+r.title+'! A disfrutarlo, '+member(mid).name+'.',true,'premio');
-      }));
+      };
     }
-    add(card,head,bar(stars/r.cost*100),el('div','sub','★ '+Math.min(stars,r.cost)+' de '+r.cost+(missing>0?' · faltan '+missing:' · ¡conseguido!')));
-    box.appendChild(card);
-  });
+    sel.onchange=paint;
+    add(selBox,el('label','','Elige un premio'),sel,info);
+    add(row,selBox,act);
+    box.appendChild(row);
+    paint();
+  }
   var mine=S.claims.filter(function(c){return c.member===mid;});
   if(!mine.length)return;
   box.appendChild(el('h2','','Pendiente de recibir'));
@@ -3937,18 +4125,27 @@ function rewardList(box,mid){
 }
 function openTimers(){
   var name=el('input');name.placeholder='Nombre (pasta, deberes...)';name.setAttribute('aria-label','Nombre del temporizador');
-  var box=openList('Temporizador',[]), routines=el('div','routines'), grid=el('div','btns');
+  var box=openList('Temporizador',[]);
+  var rut=el('select');rut.setAttribute('aria-label','Rutina de Chispa');
   [['🪥','Dientes',2],['🌙','Pijama',5],['🧸','Recoger',5],['📚','Leer',10]].forEach(function(r){
-    var b=button('','',function(){startTimer(name.value.trim()||r[1],r[2]);});
-    add(b,el('i','',r[0]),el('span','',r[1]+' · '+r[2]+' min'));
-    routines.appendChild(b);
+    var o=el('option','',r[0]+' '+r[1]+' · '+r[2]+' min');o.value=r[1]+'|'+r[2];rut.appendChild(o);
   });
+  var rutRow=el('div','timerSel');
+  var rutBox=el('div');add(rutBox,el('label','','Rutina de Chispa'),rut);
+  add(rutRow,rutBox,button('▶ Empezar','primary',function(){
+    var p=rut.value.split('|');startTimer(name.value.trim()||p[0],+p[1]);
+  }));
+  var mins=el('select');mins.setAttribute('aria-label','Minutos sueltos');
   [1,3,5,10,15,30].forEach(function(min){
-    grid.appendChild(button(min+' min','primary',function(){
-      startTimer(name.value.trim()||min+' min',min);
-    }));
+    var o=el('option','',min+' min');o.value=min;mins.appendChild(o);
   });
-  add(box,el('label','','Rutinas de Chispa'),routines,name,el('label','','O minutos sueltos'),grid);
+  mins.value='5';
+  var minRow=el('div','timerSel');
+  var minBox=el('div');add(minBox,el('label','','O minutos sueltos'),mins);
+  add(minRow,minBox,button('▶ Empezar','primary',function(){
+    startTimer(name.value.trim()||mins.value+' min',+mins.value);
+  }));
+  add(box,rutRow,el('label','','Nombre (opcional)'),name,minRow);
 }
 
 /* ---------- eventos ---------- */
@@ -3963,22 +4160,22 @@ function openEvent(e,ds){
   $('fTime').value=e?e.time:'';
   sel.value=e?member(e.member).id:S.members[0].id;
   $('fRepeat').value=e?e.repeat:'none';
-  $('fBirthday').checked=!!(e&&e.birthday);
-  $('fCount').checked=!!(e&&e.count);
-  $('fRepeat').disabled=$('fBirthday').checked;
+  $('fBirthday').value=e&&e.birthday?'si':'no';
+  $('fCount').value=e&&e.count?'si':'no';
+  $('fRepeat').disabled=$('fBirthday').value==='si';
   $('evDelete').style.display=e?'':'none';
   open('evModal');
 }
 $('fBirthday').onchange=function(){
-  if(this.checked)$('fRepeat').value='yearly';
-  $('fRepeat').disabled=this.checked;
+  if(this.value==='si')$('fRepeat').value='yearly';
+  $('fRepeat').disabled=this.value==='si';
 };
 $('evForm').onsubmit=function(ev){
   ev.preventDefault();
   var name=$('fTitle').value.trim(), date=$('fDate').value;
   if(!name||!date)return;
   var id=editing||'e'+uid();
-  EV[id]={id:id,title:name,date:date,time:$('fTime').value,member:$('fMember').value,repeat:$('fRepeat').value,birthday:$('fBirthday').checked,count:$('fCount').checked};
+  EV[id]={id:id,title:name,date:date,time:$('fTime').value,member:$('fMember').value,repeat:$('fRepeat').value,birthday:$('fBirthday').value==='si',count:$('fCount').value==='si'};
   save();closeAll();render();
 };
 $('evDelete').onclick=function(){
@@ -4041,13 +4238,20 @@ var noteColor='#b3364a', noteWidth=5, noteUndo=[], noteSnapshot=null, noteDirty=
 function point(ev){var r=padc.getBoundingClientRect();return [(ev.clientX-r.left)*padc.width/r.width,(ev.clientY-r.top)*padc.height/r.height];}
 function noteTools(){
   var box=$('noteTools');box.textContent='';
-  ['#b3364a','#174f4a','#d95d39','#6d3fc0','#2d2118','#1f8a5b'].forEach(function(c){
-    var b=button('','swatch'+(c===noteColor?' on':''),function(){noteColor=c;noteTools();});
-    b.style.background=c;b.setAttribute('aria-label','Color '+c);box.appendChild(b);
+  var cs=el('select');cs.setAttribute('aria-label','Color del lápiz');
+  [['#b3364a','🔴 Rojo'],['#174f4a','🟢 Verde oscuro'],['#d95d39','🟠 Naranja'],
+   ['#6d3fc0','🟣 Morado'],['#2d2118','⚫ Negro'],['#1f8a5b','🟢 Verde']].forEach(function(c){
+    var o=el('option','',c[1]);o.value=c[0];cs.appendChild(o);
   });
+  cs.value=noteColor;
+  cs.onchange=function(){noteColor=cs.value;};
+  var ws=el('select');ws.setAttribute('aria-label','Grosor del lápiz');
   [[3,'Fino'],[6,'Medio'],[12,'Grueso']].forEach(function(w){
-    box.appendChild(button(w[1],'width'+(noteWidth===w[0]?' on':''),function(){noteWidth=w[0];noteTools();}));
+    var o=el('option','','Grosor '+w[1].toLowerCase());o.value=w[0];ws.appendChild(o);
   });
+  ws.value=String(noteWidth);
+  ws.onchange=function(){noteWidth=+ws.value;};
+  add(box,cs,ws);
 }
 function restoreDraw(data){
   ctx.clearRect(0,0,padc.width,padc.height);
@@ -4168,14 +4372,23 @@ function avatarSelect(m){
 }
 function openAvatarPicker(m){
   $('avatarTitle').textContent='Avatar de '+m.name;
-  var grid=$('avatarGrid');grid.textContent='';
+  var sel=$('avatarSel');sel.textContent='';
+  sel.setAttribute('aria-label','Avatar de '+m.name);
+  var seen={};
   AVATARS.forEach(function(a){
-    var b=button(a,a===m.face?'sel':'',function(){
-      m.face=a;save();memberRows();render();openAvatarPicker(m);
-    });
-    b.setAttribute('aria-label','Avatar '+a);
-    grid.appendChild(b);
+    if(seen[a])return;seen[a]=1;
+    var o=el('option','',a+' '+(AVATAR_NAMES[a]||'Avatar'));o.value=a;sel.appendChild(o);
   });
+  if(m.face&&!seen[m.face]){
+    var o2=el('option','',m.face+' '+(AVATAR_NAMES[m.face]||'Actual'));o2.value=m.face;sel.appendChild(o2);
+  }
+  sel.value=m.face||AVATARS[0];
+  $('avatarPreview').textContent=sel.value;
+  sel.onchange=function(){
+    m.face=sel.value;save();
+    $('avatarPreview').textContent=sel.value;
+    memberRows();render();
+  };
   $('avatarDone').onclick=function(){$('avatarModal').className='overlay';};
   open('avatarModal');
 }
@@ -4191,7 +4404,14 @@ function memberRows(){
       S.members.splice(i,1);save();memberRows();render();
     });
     if(i===0)del.style.visibility='hidden';
-    rows.appendChild(add(el('div','row'),avatarSelect(m),field(m.name,'Nombre',function(v){m.name=v;}),color,del));
+    var role=el('select');role.setAttribute('aria-label','Tipo de '+m.name);
+    (i===0?[['familia','🏠 Familia']]:[['nino','🧒 Niño/a'],['adulto','🧑 Adulto']]).forEach(function(r){
+      var o=el('option','',r[1]);o.value=r[0];role.appendChild(o);
+    });
+    role.value=i===0?'familia':(m.role==='adulto'?'adulto':'nino');
+    role.disabled=i===0;
+    role.onchange=function(){m.role=role.value;save();memberRows();render();};
+    rows.appendChild(add(el('div','memberRow'),avatarSelect(m),field(m.name,'Nombre',function(v){m.name=v;}),role,color,del));
   });
   $('addMember').style.display=S.members.length<6?'':'none';
   var q=$('quickMembers');q.textContent='';
@@ -4206,127 +4426,164 @@ function memberRows(){
 $('addMember').onclick=function(){
   S.members.push({id:'m'+uid(),name:'Nuevo',color:'#6b4fa8',face:'🐸',role:'nino'});save();memberRows();render();
 };
+var rewardEditId=null;
 function rewardRows(){
   var rows=$('rewardRows');rows.textContent='';
-  S.rewards.forEach(function(r,i){
-    var cost=field(r.cost,'Estrellas',function(v){r.cost=Math.max(1,parseInt(v,10)||1);});
-    cost.type='number';cost.min=1;
-    var name=field(r.title,'Premio',function(v){r.title=v;});name.placeholder='Elegir la película';
-    rows.appendChild(add(el('div','row'),field(r.face||'','Cara (emoji)',function(v){r.face=v;}),name,cost,button('✕','danger',function(){
-      S.rewards.splice(i,1);save();rewardRows();renderRewardCatalog();renderGoalPickers();
-    })));
+  if(!S.rewards.length){rows.appendChild(el('p','sub','Todavía no hay premios de casa.'));return;}
+  if(!S.rewards.some(function(r){return r.id===rewardEditId;}))rewardEditId=S.rewards[0].id;
+  var sel=el('select');sel.setAttribute('aria-label','Premio de casa a editar');
+  S.rewards.forEach(function(r){
+    var o=el('option','',(r.face||'🎁')+' '+(r.title||'Sin nombre')+' · ★ '+r.cost);
+    o.value=r.id;sel.appendChild(o);
   });
+  sel.value=rewardEditId;
+  sel.onchange=function(){rewardEditId=sel.value;rewardRows();};
+  var pick=el('div','selRow'), pickBox=el('div');
+  add(pickBox,el('label','','Premio a editar'),sel);
+  add(pick,pickBox,button('Quitar este premio','danger',function(){
+    var r=S.rewards.filter(function(x){return x.id===rewardEditId;})[0];
+    if(!r||!confirm('¿Quitar el premio «'+r.title+'»?'))return;
+    S.rewards.splice(S.rewards.indexOf(r),1);
+    Object.keys(S.goals).forEach(function(k){if(S.goals[k]===r.id)delete S.goals[k];});
+    rewardEditId=null;save();rewardRows();renderRewardCatalog();renderGoalPickers();render();
+  }));
+  rows.appendChild(pick);
+  var r=S.rewards.filter(function(x){return x.id===rewardEditId;})[0];
+  var cost=field(r.cost,'Estrellas',function(v){r.cost=Math.max(1,parseInt(v,10)||1);});
+  cost.type='number';cost.min=1;
+  var name=field(r.title,'Premio',function(v){r.title=v;});name.placeholder='Elegir la película';
+  var faceSel=el('select');faceSel.setAttribute('aria-label','Cara del premio');
+  var faces=['🎁','🎵','📖','🎬','🍦','🧁','🌳','🎲','🧑‍🤝‍🧑','🏕️','🍿','🍕','🎳','🎡','🦁','🌊','🏆','😴','☕','🍽️','🧺','🌴','🛋️','⭐','🚀','⚽'];
+  if(r.face&&faces.indexOf(r.face)<0)faces=[r.face].concat(faces);
+  faces.forEach(function(f){
+    var o=el('option','',f+' '+(AVATAR_NAMES[f]||'Premio'));o.value=f;faceSel.appendChild(o);
+  });
+  faceSel.value=r.face||'🎁';
+  faceSel.onchange=function(){r.face=faceSel.value;save();render();};
+  var edit=el('div','behGrid');
+  var b1=el('div');add(b1,el('label','','Cara'),faceSel);
+  var b2=el('div');add(b2,el('label','','Estrellas'),cost);
+  add(edit,b1,b2);
+  rows.appendChild(el('label','','Nombre del premio'));
+  rows.appendChild(name);
+  rows.appendChild(edit);
 }
-$('addReward').onclick=function(){S.rewards.push({id:'r'+uid(),title:'',cost:10,face:'🎁'});save();rewardRows();renderGoalPickers();};
+$('addReward').onclick=function(){var r={id:'r'+uid(),title:'',cost:10,face:'🎁'};S.rewards.push(r);rewardEditId=r.id;save();rewardRows();renderGoalPickers();};
 $('changePin').onclick=function(){pinDone=null;showPin('new','PIN nuevo');};
 
 /* Poner y quitar tareas por persona (solo padres, tras PIN) */
+var taskPersonId=null;
 function renderTaskTemplates(){
   var box=$('taskTemplates');if(!box)return;
   box.textContent='';
-  var today=wd(new Date());
-  S.members.filter(function(m){return m.id!=='m0';}).forEach(function(m){
-    var adult=m.role==='adulto';
-    var mine=S.tasks.filter(function(t){return t.member===m.id;});
-    var n=tasksFor(m.id,today).length;
-    var head=el('div','tplKid',(m.face?m.face+' ':'')+m.name+': '+n+' tarea'+(n===1?'':'s')+' hoy');
-    if(!adult){
-      if(n<7)head.appendChild(el('span','tplWarn',' · le faltan '+(7-n)+' para las 7 de casa'));
-      else head.appendChild(el('span','',' · ¡ya tiene sus 7! 🎉'));
-    }
-    box.appendChild(head);
-    box.appendChild(el('div','putLabel','Puestas ahora'));
-    if(!mine.length)box.appendChild(el('p','sub','Ninguna todavía: ponle alguna del catálogo de abajo.'));
-    mine.forEach(function(t){
-      var row=el('div','putRow');
-      row.appendChild(el('span','putName',taskIcon(taskTitle(t))+' '+taskTitle(t)+(t.preset==='mesa'?' (alterna cada día)':'')));
-      var quit=button('Quitar','danger',function(){
-        var yes=button('Sí, quitar','danger',function(){
-          removeTask(t);save();renderTaskTemplates();render();
-        });
-        var no=button('No','',function(){renderTaskTemplates();});
-        row.textContent='';
-        add(row,el('span','putName','¿Quitar «'+taskTitle(t)+'»? Las estrellas ganadas se quedan.'),yes,no);
-      });
-      row.appendChild(quit);
-      box.appendChild(row);
-    });
-    box.appendChild(el('div','putLabel',adult?'Catálogo con los niños':'Catálogo de casa'));
-    if(!adult){
-      var missing=PRESET_TASKS.filter(function(pr){return !hasPreset(m.id,pr);});
-      if(missing.length)box.appendChild(button('＋ Añadir todas ('+missing.length+')','primary tplAll',function(){
-        missing.forEach(function(pr){addPreset(m.id,pr);});
-        save();renderTaskTemplates();render();
-      }));
-      var btns=el('div','tplBtns');
-      PRESET_TASKS.forEach(function(pr){
-        var has=hasPreset(m.id,pr);
-        var b=button(pr.icon+' Poner: '+(pr.key==='mesa'?'Preparar / quitar la mesa (alterna)':pr.title)+(has?' ✓ puesta':''),'',function(){
-          if(addPreset(m.id,pr)){save();renderTaskTemplates();render();}
-        });
-        if(has)b.disabled=true;
-        btns.appendChild(b);
-      });
-      box.appendChild(btns);
-    }else{
-      var kids=kidsOf(), missingP=[];
-      kids.forEach(function(k){PRESET_PARENT_TASKS.forEach(function(pr){
-        if(!hasParentPreset(m.id,pr,k.id))missingP.push([pr,k.id]);
-      });});
-      if(missingP.length)box.appendChild(button('＋ Añadir todas ('+missingP.length+')','primary tplAll',function(){
-        missingP.forEach(function(x){addParentPreset(m.id,x[0],x[1]);});
-        save();renderTaskTemplates();render();
-      }));
-      kids.forEach(function(k){
-        box.appendChild(el('div','putLabel','Con '+k.name));
-        var btns=el('div','tplBtns');
-        PRESET_PARENT_TASKS.forEach(function(pr){
-          var has=hasParentPreset(m.id,pr,k.id);
-          var b=button(pr.icon+' Poner: '+pr.tpl.replace('{nino}',k.name)+(has?' ✓ puesta':''),'',function(){
-            if(addParentPreset(m.id,pr,k.id)){save();renderTaskTemplates();render();}
-          });
-          if(has)b.disabled=true;
-          btns.appendChild(b);
-        });
-        box.appendChild(btns);
-      });
-      if(!kids.length)box.appendChild(el('p','sub','Añade primero a los niños en Miembros.'));
-    }
-    var custom=el('div','customTask'), inp=el('input');
-    inp.placeholder='Tarea personalizada para '+m.name+'…';
-    inp.setAttribute('aria-label','Tarea personalizada para '+m.name);
-    var put=button('＋ Poner','primary',function(){
-      if(addCustomTask(m.id,inp.value)){save();renderTaskTemplates();render();}
-      else inp.focus();
-    });
-    inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();put.onclick();}};
-    add(custom,inp,put);
-    box.appendChild(custom);
+  var people=S.members.filter(function(m){return m.id!=='m0';});
+  if(!people.length){box.appendChild(el('p','sub','Añade primero a la familia.'));return;}
+  if(!people.some(function(m){return m.id===taskPersonId;}))taskPersonId=people[0].id;
+  var psel=el('select');psel.setAttribute('aria-label','Persona');
+  people.forEach(function(m){
+    var o=el('option','',(m.face?m.face+' ':'')+m.name+(m.role==='adulto'?' (adulto)':''));o.value=m.id;psel.appendChild(o);
   });
+  psel.value=taskPersonId;
+  psel.onchange=function(){taskPersonId=psel.value;renderTaskTemplates();};
+  var prow=el('div','selRow'), pbox=el('div');
+  add(pbox,el('label','','Persona'),psel);
+  add(prow,pbox,el('span',''));
+  box.appendChild(prow);
+  var m=member(taskPersonId), today=wd(new Date()), adult=m.role==='adulto';
+  var mine=S.tasks.filter(function(t){return t.member===m.id;});
+  var n=tasksFor(m.id,today).length;
+  var head=el('div','tplKid',(m.face?m.face+' ':'')+m.name+': '+n+' tarea'+(n===1?'':'s')+' hoy');
+  if(!adult){
+    if(n<7)head.appendChild(el('span','tplWarn',' · le faltan '+(7-n)+' para las 7 de casa'));
+    else head.appendChild(el('span','',' · ¡ya tiene sus 7! 🎉'));
+  }
+  box.appendChild(head);
+  box.appendChild(el('div','putLabel','Puestas ahora'));
+  if(!mine.length)box.appendChild(el('p','sub','Ninguna todavía: ponle alguna del catálogo de abajo.'));
+  mine.forEach(function(t){
+    var row=el('div','putRow');
+    row.appendChild(el('span','putName',taskIcon(taskTitle(t))+' '+taskTitle(t)+(t.preset==='mesa'?' (alterna cada día)':'')));
+    var quit=button('Quitar','danger',function(){
+      var yes=button('Sí, quitar','danger',function(){
+        removeTask(t);save();renderTaskTemplates();render();
+      });
+      var no=button('No','',function(){renderTaskTemplates();});
+      row.textContent='';
+      add(row,el('span','putName','¿Quitar «'+taskTitle(t)+'»? Las estrellas ganadas se quedan.'),yes,no);
+    });
+    row.appendChild(quit);
+    box.appendChild(row);
+  });
+  box.appendChild(el('div','putLabel',adult?'Catálogo con los niños':'Catálogo de casa'));
+  var options=[]; // {label, add}
+  if(!adult){
+    PRESET_TASKS.forEach(function(pr){
+      if(hasPreset(m.id,pr))return;
+      options.push({label:pr.icon+' '+(pr.key==='mesa'?'Preparar / quitar la mesa (alterna)':pr.title),
+        add:function(){return addPreset(m.id,pr);}});
+    });
+  }else{
+    kidsOf().forEach(function(k){
+      PRESET_PARENT_TASKS.forEach(function(pr){
+        if(hasParentPreset(m.id,pr,k.id))return;
+        options.push({label:pr.icon+' '+pr.tpl.replace('{nino}',k.name),
+          add:(function(pr2,kid2){return function(){return addParentPreset(m.id,pr2,kid2);};})(pr,k.id)});
+      });
+    });
+    if(!kidsOf().length)box.appendChild(el('p','sub','Añade primero a los niños en Familia.'));
+  }
+  if(options.length){
+    var csel=el('select');csel.setAttribute('aria-label','Tarea del catálogo para '+m.name);
+    options.forEach(function(op,i){
+      var o=el('option','',op.label);o.value=i;csel.appendChild(o);
+    });
+    var crow=el('div','selRow'), cbox=el('div');
+    add(cbox,el('label','','Tarea a poner'),csel);
+    add(crow,cbox,button('＋ Poner','primary',function(){
+      if(options[+csel.value].add()){save();renderTaskTemplates();render();}
+    }));
+    box.appendChild(crow);
+    box.appendChild(button('＋ Añadir todas ('+options.length+')','tplAll',function(){
+      options.forEach(function(op){op.add();});
+      save();renderTaskTemplates();render();
+    }));
+  }else{
+    box.appendChild(el('p','sub','✓ Ya tiene puestas todas las del catálogo.'));
+  }
+  var custom=el('div','customTask'), inp=el('input');
+  inp.placeholder='Tarea personalizada para '+m.name+'…';
+  inp.setAttribute('aria-label','Tarea personalizada para '+m.name);
+  var put=button('＋ Poner','primary',function(){
+    if(addCustomTask(m.id,inp.value)){save();renderTaskTemplates();render();}
+    else inp.focus();
+  });
+  inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();put.onclick();}};
+  add(custom,inp,put);
+  box.appendChild(custom);
 }
 /* Catálogo de premios y premio objetivo por niño (solo padres) */
 function renderRewardCatalog(){
-  [['rewardCatalog',REWARD_CATALOG],['rewardCatalogParents',REWARD_CATALOG_PARENTS]].forEach(function(pair){
+  [['rewardCatalog',REWARD_CATALOG,'premio de niños'],['rewardCatalogParents',REWARD_CATALOG_PARENTS,'premio de Papá y Mamá']].forEach(function(pair){
     var box=$(pair[0]);if(!box)return;
     var catalog=pair[1];
     box.textContent='';
     var missing=catalog.filter(function(c){return !catalogReward(c);});
-    if(missing.length){
-      box.appendChild(button('＋ Añadir todo el catálogo ('+missing.length+' premios)','primary tplAll',function(){
-        missing.forEach(ensureCatalogReward);
-        save();renderRewardCatalog();renderGoalPickers();rewardRows();render();
-      }));
-    }
-    catalog.forEach(function(c){
-      var has=!!catalogReward(c), row=el('div','catRow');
-      add(row,el('span','catName',c.face+' '+c.title),el('span','catCost','★ '+c.cost));
-      var b=button(has?'En casa ✓':'Añadir','',function(){
-        ensureCatalogReward(c);save();renderRewardCatalog();renderGoalPickers();rewardRows();render();
-      });
-      if(has)b.disabled=true;
-      row.appendChild(b);
-      box.appendChild(row);
+    if(!missing.length){box.appendChild(el('p','sub','✓ Todo el catálogo ya está en casa.'));return;}
+    var sel=el('select');sel.setAttribute('aria-label','Catálogo: '+pair[2]);
+    missing.forEach(function(c){
+      var o=el('option','',c.face+' '+c.title+' · ★ '+c.cost);o.value=c.key;sel.appendChild(o);
     });
+    var row=el('div','selRow'), sbox=el('div');
+    add(sbox,el('label','','Premio del catálogo'),sel);
+    add(row,sbox,button('＋ Añadir','primary',function(){
+      var c=catalog.filter(function(x){return x.key===sel.value;})[0];
+      ensureCatalogReward(c);save();renderRewardCatalog();renderGoalPickers();rewardRows();render();
+    }));
+    box.appendChild(row);
+    box.appendChild(button('＋ Añadir todo el catálogo ('+missing.length+' premios)','tplAll',function(){
+      missing.forEach(ensureCatalogReward);
+      save();renderRewardCatalog();renderGoalPickers();rewardRows();render();
+    }));
   });
 }
 function renderGoalPickers(){
@@ -4357,10 +4614,245 @@ function renderGoalPickers(){
     box.appendChild(row);
   });
 }
+
+/* v25: quitar estrellas por comportamiento. Solo niños, solo desde
+   Ajustes (PIN), sin bajar de 0, con confirmación, deshacer, historial
+   privado, anular devolviendo y reparar de una en una. Chispa no regaña. */
+var BEHAVIORS=[
+  {key:'mentir',icon:'🤥',title:'Mentir'},
+  {key:'pegarse',icon:'✋',title:'Pegarse'},
+  {key:'no-caso',icon:'🙉',title:'No hacer caso'},
+  {key:'desobedecer',icon:'🚫',title:'Desobedecer'},
+  {key:'insultar',icon:'🗯️',title:'Insultar o gritar'},
+  {key:'molestar',icon:'😈',title:'Molestar a propósito'},
+  {key:'romper',icon:'💥',title:'Romper algo a propósito'},
+  {key:'no-recoger',icon:'🧺',title:'No recoger tras avisar'},
+  {key:'palabrotas',icon:'🤐',title:'Decir palabrotas'},
+  {key:'otro',icon:'📝',title:'Otro (escríbelo en la nota)'}
+];
+var behLastId=null, behMsgText='';
+function behTitle(key){
+  var b=BEHAVIORS.filter(function(x){return x.key===key;})[0];
+  return b?b.icon+' '+b.title:key;
+}
+function behApply(mid,key,n,note){
+  var stars=S.stars[mid]||0;
+  if(stars<n)return null; // nunca bajar de 0: no se aplica nada
+  var rec={id:'b'+uid(),member:mid,behavior:key,stars:n,note:note||'',
+    date:iso(new Date()),time:hhmm(new Date()),undone:false,repaired:0};
+  S.stars[mid]=stars-n;
+  S.behavior.push(rec);
+  behLastId=rec.id;
+  save();render();
+  return rec;
+}
+function behAnnul(rec){
+  if(rec.undone)return;
+  S.stars[rec.member]=(S.stars[rec.member]||0)+rec.stars;
+  rec.undone=true;
+  if(behLastId===rec.id)behLastId=null;
+  save();render();
+}
+function behRepair(rec){
+  if(rec.undone||rec.stars<=0)return;
+  S.stars[rec.member]=(S.stars[rec.member]||0)+1;
+  rec.stars--;rec.repaired=(rec.repaired||0)+1;
+  if(rec.stars===0)rec.undone=true;
+  save();render();
+}
+/* Formulario compartido: Ajustes (con desplegable de quién) y acceso
+   rápido «⭐ Extra…» de Inicio (niño fijo). Misma confirmación, deshacer,
+   suelo de 0 e historial en los dos sitios. */
+function buildBehaviorForm(box,fixedMid,refresh,msgId){
+  var kids=kidsOf();
+  var who=null;
+  if(!fixedMid){
+    who=el('select');who.setAttribute('aria-label','Niño o niña');
+    kids.forEach(function(m){
+      var o=el('option','',(m.face?m.face+' ':'')+m.name+' · ★ '+(S.stars[m.id]||0));
+      o.value=m.id;who.appendChild(o);
+    });
+  }else{
+    var fm=member(fixedMid), whoRow=el('div','behWho');
+    add(whoRow,face(fm),el('span','',fm.name),
+      el('span','behStars','★ '+(S.stars[fm.id]||0)+' estrellas'));
+    box.appendChild(whoRow);
+  }
+  var what=el('select');what.setAttribute('aria-label','Comportamiento');
+  BEHAVIORS.forEach(function(b){
+    var o=el('option','',b.icon+' '+b.title);o.value=b.key;what.appendChild(o);
+  });
+  var many=el('select');many.setAttribute('aria-label','Estrellas a quitar');
+  [1,2,3,5].forEach(function(n){
+    var o=el('option','',n+(n===1?' estrella':' estrellas'));o.value=n;many.appendChild(o);
+  });
+  many.value='1';
+  var note=el('input');note.placeholder='Nota (opcional, solo la ven los padres)';
+  note.setAttribute('aria-label','Nota opcional');
+  var grid=el('div','behGrid');
+  var pairs=fixedMid
+    ?[['Comportamiento',what],['Estrellas a quitar',many],['Nota',note]]
+    :[['Quién',who],['Comportamiento',what],['Estrellas a quitar',many],['Nota',note]];
+  pairs.forEach(function(pair){
+    var cell=el('div');add(cell,el('label','',pair[0]),pair[1]);
+    if(fixedMid&&pair[0]==='Nota')cell.style.gridColumn='1 / -1';
+    grid.appendChild(cell);
+  });
+  box.appendChild(grid);
+  var msg=el('div','behMsgBox');msg.id=msgId;
+  box.appendChild(msg);
+  function showMsg(text,actions){
+    msg.textContent='';msg.className='behMsgBox on';
+    msg.appendChild(el('div','',text));
+    if(actions&&actions.length){
+      var row=el('div','btns2');
+      actions.forEach(function(a){row.appendChild(a);});
+      msg.appendChild(row);
+    }
+  }
+  if(behMsgText)showMsg(behMsgText,behLastId?[button('↩ Deshacer','',function(){
+    var rec=S.behavior.filter(function(x){return x.id===behLastId;})[0];
+    if(rec)behAnnul(rec);
+    behMsgText='Deshecho: la estrella ha vuelto. 💛';
+    refresh();
+  })]:null);
+  var apply=button('Quitar estrellas…','danger behApplyBtn',function(){
+    var m=member(fixedMid||who.value), n=+many.value, stars=S.stars[m.id]||0;
+    if(stars<n){
+      behMsgText='';behLastId=null;
+      showMsg(m.name+' tiene ★ '+stars+': no se puede quitar '+n+' sin bajar de cero. No se ha quitado nada.');
+      return;
+    }
+    showMsg('¿Quitar '+n+(n===1?' estrella':' estrellas')+' a '+m.name+' por «'+behTitle(what.value).slice(3)+'»? Quedará con ★ '+(stars-n)+'.',[
+      button('Sí, quitar','danger',function(){
+        var rec=behApply(m.id,what.value,n,note.value.trim());
+        if(!rec){showMsg('No se ha quitado nada: no tiene estrellas suficientes.');return;}
+        behMsgText='Se '+(n===1?'quita 1 estrella':'quitan '+n+' estrellas')+' a '+m.name+
+          '. Mañana se puede recuperar haciendo las tareas. 💛';
+        guideSay(behMsgText,false);
+        refresh();
+      }),
+      button('Cancelar','',function(){msg.className='behMsgBox';msg.textContent='';})
+    ]);
+  });
+  apply.style.marginTop='10px';
+  box.appendChild(apply);
+}
+function renderBehavior(){
+  var box=$('behaviorBox');if(!box)return;
+  box.textContent='';
+  if(!kidsOf().length){
+    box.appendChild(el('p','sub','Añade primero a los niños en Familia y avatares.'));
+    renderBehHistory();return;
+  }
+  buildBehaviorForm(box,null,renderBehavior,'behMsg');
+  renderBehHistory();
+}
+function renderBehHistoryInto(box,filterMid,refresh){
+  box.textContent='';
+  var list=(S.behavior||[]).filter(function(r){return !filterMid||r.member===filterMid;})
+    .slice().reverse();
+  if(!list.length){
+    box.appendChild(el('p','sub','Todavía no hay registros. ¡Que siga así! 🌟'));
+    return;
+  }
+  list.forEach(function(rec){
+    var m=member(rec.member);
+    var row=el('div','behRow'+(rec.undone?' undone':''));
+    var what=el('div','behWhat',
+      (m.face?m.face+' ':'')+m.name+' · '+behTitle(rec.behavior)+' · −'+rec.stars+' ★'+
+      (rec.undone?' (anulado)':''));
+    what.appendChild(el('small','',
+      fmt(parse(rec.date),{weekday:'short',day:'numeric',month:'short'})+
+      (rec.time?' · '+rec.time:'')+
+      (rec.note?' · '+rec.note:'')+
+      (rec.repaired?' · reparadas '+rec.repaired+' ★':'')+
+      ' · ahora ★ '+(S.stars[rec.member]||0)));
+    row.appendChild(what);
+    if(!rec.undone){
+      row.appendChild(button('💛 Reparar 1 ★','',function(){
+        behRepair(rec);
+        behMsgText='¡Reparado! '+m.name+' recupera 1 estrella. 💛';
+        refresh();
+      }));
+      row.appendChild(button('Anular','danger',function(){
+        if(!confirm('¿Anular este registro y devolver '+rec.stars+' ★ a '+m.name+'?'))return;
+        behAnnul(rec);
+        behMsgText='Registro anulado: '+m.name+' recupera sus estrellas. 💛';
+        refresh();
+      }));
+    }
+    box.appendChild(row);
+  });
+}
+function renderBehHistory(){
+  var box=$('behHistory');if(!box)return;
+  renderBehHistoryInto(box,null,renderBehavior);
+}
+/* Acceso rápido desde el menú principal: desplegable «⭐ Extra…» junto al
+   contador de estrellas de cada niño. Al elegir pide PIN (siempre) y abre
+   quitar estrellas o el historial de ese niño. El desplegable se resetea. */
+function starExtraSelect(m){
+  var sel=el('select','starExtra');
+  sel.setAttribute('aria-label','Extra de estrellas de '+m.name);
+  sel.setAttribute('data-extra-for',m.id);
+  [['','⭐ Extra…'],['quitar','➖ Quitar estrellas…'],['historial','🕘 Historial']]
+  .forEach(function(pair){
+    var o=el('option','',pair[1]);o.value=pair[0];sel.appendChild(o);
+  });
+  sel.onclick=function(ev){ev.stopPropagation();};
+  sel.onchange=function(ev){
+    ev.stopPropagation();
+    var action=sel.value;sel.value='';
+    if(!action)return;
+    closeRaceTasks();
+    parentForce(function(){openBehaviorQuick(m.id,action);});
+  };
+  return sel;
+}
+function openBehaviorQuick(mid,mode){
+  closeAll();
+  behMsgText='';behLastId=null;
+  renderBehaviorQuick(mid,mode);
+  open('behModal');
+}
+function renderBehaviorQuick(mid,mode){
+  var m=member(mid), box=$('behQuickBox');if(!box)return;
+  $('behQuickTitle').textContent=mode==='historial'
+    ?'🕘 Historial de estrellas de '+m.name
+    :'⭐ Quitar estrellas a '+m.name;
+  box.textContent='';
+  if(mode==='historial'){
+    var whoRow=el('div','behWho');
+    add(whoRow,face(m),el('span','',m.name),
+      el('span','behStars','★ '+(S.stars[m.id]||0)+' estrellas'));
+    box.appendChild(whoRow);
+    box.appendChild(el('p','sub','Historial privado: solo lo ven los padres, con PIN.'));
+    var hist=el('div');hist.id='behQuickHistory';
+    box.appendChild(hist);
+    renderBehHistoryInto(hist,mid,function(){renderBehaviorQuick(mid,'historial');});
+  }else{
+    box.appendChild(el('p','sub','Sin regaños en público: se quita la estrella y mañana se puede recuperar haciendo las tareas. Nunca se baja de cero.'));
+    buildBehaviorForm(box,mid,function(){renderBehaviorQuick(mid,'quitar');},'behQuickMsg');
+  }
+}
+window.__behavior={apply:behApply,annul:behAnnul,repair:behRepair,openQuick:openBehaviorQuick,list:function(){return S.behavior;}};
+
+var setSection='familia';
+function showSetSection(name){
+  setSection=name;
+  var sel=$('setSectionSel');if(sel)sel.value=name;
+  Array.prototype.forEach.call(document.querySelectorAll('.setSection'),function(sec){
+    sec.className='setSection'+(sec.getAttribute('data-set')===name?' on':'');
+  });
+  var body=$('setBody');if(body)body.scrollTop=0;
+}
+window.__setSection=showSetSection;
 function openSettings(){
   closeAll();
   $('sFamily').value=S.family;
-  memberRows();rewardRows();renderTaskTemplates();renderRewardCatalog();renderGoalPickers();
+  memberRows();rewardRows();renderTaskTemplates();renderRewardCatalog();renderGoalPickers();renderBehavior();
+  showSetSection(setSection);
   var menu=$('menuRows');menu.textContent='';
   WEEK.forEach(function(d,i){
     var a=field(S.lunch[i]||'','Comida del '+d,function(v){S.lunch[i]=v;});
@@ -4368,13 +4860,14 @@ function openSettings(){
     a.placeholder=d+': comida';f.placeholder=d+': cena';
     var row=add(el('div','two'),a,f);row.style.marginBottom='6px';menu.appendChild(row);
   });
-$('sPaper').checked=S.paper;$('sAwake').checked=S.awake!==false;renderThumbs();keepAwake();updateInstallMsg();
+$('sPaper').value=S.paper?'si':'no';$('sAwake').value=S.awake!==false?'si':'no';renderThumbs();keepAwake();updateInstallMsg();
   $('io').value='';$('msg').textContent='';
   open('setModal');
 }
 $('sFamily').oninput=function(){S.family=this.value;save();render();};
-$('sPaper').onchange=function(){S.paper=this.checked;save();};
-$('sAwake').onchange=function(){S.awake=this.checked;save();if(!this.checked&&wake){wake.release();wake=null;}keepAwake();};
+$('sPaper').onchange=function(){S.paper=this.value==='si';save();};
+$('setSectionSel').onchange=function(){showSetSection(this.value);};
+$('sAwake').onchange=function(){S.awake=this.value==='si';save();if(!S.awake&&wake){wake.release();wake=null;}keepAwake();};
 
 // Las fotos se reducen y se guardan en IndexedDB, que admite más que localStorage
 var MAXPHOTOS=200;
@@ -4506,6 +4999,10 @@ $('bImport').onclick=function(){
     });
     if(Array.isArray(s.rewards))S.rewards=s.rewards.filter(function(r){return r&&r.id&&typeof r.title==='string'&&r.cost>0;});
     if(Array.isArray(s.claims))S.claims=s.claims.filter(function(c){return c&&c.id&&typeof c.title==='string'&&c.cost>0;});
+    if(Array.isArray(s.behavior))s.behavior.forEach(function(b){
+      if(b&&b.id&&b.member&&!S.behavior.some(function(x){return x.id===b.id;}))S.behavior.push(b);
+    });
+    if(s.voice==='nueva'||s.voice==='clasica'){S.voice=s.voice;pickClips();renderVoiceBtns();}
     if(typeof s.family==='string')S.family=s.family;
     if(typeof s.notes==='string'&&s.notes)S.notes=s.notes;
     if(typeof s.draw==='string'&&s.draw.indexOf('data:image/png')===0)S.draw=s.draw;
@@ -4596,18 +5093,16 @@ function guideSay(text,withVoice,ctx){
 var clips=null, clipsClasica=null, clipsNueva=null, playing=null, sayId=0, sayTimer=null;
 function pickClips(){clips=(S.voice==='clasica'?clipsClasica:clipsNueva)||null;}
 var voiceReady=Promise.all([
-  fetch('voz-nueva.json?v=24',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){clipsNueva=d;}).catch(function(){}),
-  fetch('voz.json?v=24',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){clipsClasica=d;}).catch(function(){})
+  fetch('voz-nueva.json?v=25',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){clipsNueva=d;}).catch(function(){}),
+  fetch('voz.json?v=25',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){clipsClasica=d;}).catch(function(){})
 ]).then(function(){pickClips();});
 function renderVoiceBtns(){
-  var n=$('voiceNueva'),c=$('voiceClasica');if(!n||!c)return;
-  n.className=S.voice==='clasica'?'':'sel';c.className=S.voice==='clasica'?'sel':'';
+  var sel=$('voiceSel');if(sel)sel.value=S.voice==='clasica'?'clasica':'nueva';
 }
 function setVoice(v){S.voice=v;save();pickClips();renderVoiceBtns();}
 document.addEventListener('DOMContentLoaded',function(){
-  var n=$('voiceNueva'),c=$('voiceClasica'),t=$('voiceTest');
-  if(n)n.onclick=function(){setVoice('nueva');speak(draw1('saludoTxt',FRASES.saludo),'saludo');};
-  if(c)c.onclick=function(){setVoice('clasica');speak(draw1('saludoTxt',FRASES.saludo),'saludo');};
+  var sel=$('voiceSel'),t=$('voiceTest');
+  if(sel)sel.onchange=function(){setVoice(sel.value);speak(draw1('saludoTxt',FRASES.saludo),'saludo');};
   if(t)t.onclick=function(){speak(draw1('saludoTxt',FRASES.saludo),'saludo');};
   renderVoiceBtns();
 });
@@ -4742,26 +5237,27 @@ var MENU=[['😂','Un chiste',function(){tell(draw1('c',CHISTES)+' ¡Ja, ja, ja!
     },1000);
   }],
   ['🏁','¿Qué me toca?',function(){
-    tell('¿Quién eres? Toca tu carita y te lo cuento.','magic');
-    var grid=el('div','whoGrid');
+    tell('¿Quién eres? Elige tu nombre en el desplegable y te lo cuento.','magic');
+    var wrap=el('div','whoSel'), selBox=el('div'), sel=el('select');
+    sel.setAttribute('aria-label','Quién eres');
     S.members.filter(function(m){return m.id!=='m0'&&m.role!=='adulto';}).forEach(function(m){
-      var b=button('','',function(){
-        $('chispaMore').textContent='';
-        var today=wd(new Date()), done=doneToday();
-        var left=tasksFor(m.id,today).filter(function(t){return !done[t.id];});
-        var goal=goalOf(m.id), stars=S.stars[m.id]||0, parts=[];
-        if(left.length)parts.push(m.name+', te '+(left.length===1?'queda 1 salto':'quedan '+left.length+' saltos')+': '+left.map(function(t){return taskIcon(taskTitle(t))+' '+taskTitle(t).toLowerCase();}).join(', ')+'.');
-        else if(tasksFor(m.id,today).length)parts.push('¡'+m.name+', ya has llegado a la meta de hoy! 🏆');
-        else parts.push('Hoy no tienes tareas, '+m.name+'. ¡A vivir como un gato!');
-        extrasOn(today).forEach(function(x){if(member(x.member).id===m.id)parts.push('Hoy tienes '+x.title+(x.from?' a las '+x.from:'')+'.');});
-        if(goal)parts.push(stars>=goal.cost?'¡Y ya puedes pedir tu premio: '+goal.title+'!':'Te faltan '+(goal.cost-stars)+' estrellas para '+goal.title+'.');
-        tell(parts.join(' '),'tada',left.length?'queToca':(tasksFor(m.id,today).length?'todo':'sinTareas'));
-      });
-      b.style.borderColor=m.color;
-      add(b,face(m),el('span','',m.name));
-      grid.appendChild(b);
+      var o=el('option','',(m.face?m.face+' ':'')+m.name);o.value=m.id;sel.appendChild(o);
     });
-    $('chispaMore').appendChild(grid);
+    add(selBox,el('label','','Soy…'),sel);
+    add(wrap,selBox,button('Cuéntamelo','primary',function(){
+      var m=member(sel.value);
+      $('chispaMore').textContent='';
+      var today=wd(new Date()), done=doneToday();
+      var left=tasksFor(m.id,today).filter(function(t){return !done[t.id];});
+      var goal=goalOf(m.id), stars=S.stars[m.id]||0, parts=[];
+      if(left.length)parts.push(m.name+', te '+(left.length===1?'queda 1 salto':'quedan '+left.length+' saltos')+': '+left.map(function(t){return taskIcon(taskTitle(t))+' '+taskTitle(t).toLowerCase();}).join(', ')+'.');
+      else if(tasksFor(m.id,today).length)parts.push('¡'+m.name+', ya has llegado a la meta de hoy! 🏆');
+      else parts.push('Hoy no tienes tareas, '+m.name+'. ¡A vivir como un gato!');
+      extrasOn(today).forEach(function(x){if(member(x.member).id===m.id)parts.push('Hoy tienes '+x.title+(x.from?' a las '+x.from:'')+'.');});
+      if(goal)parts.push(stars>=goal.cost?'¡Y ya puedes pedir tu premio: '+goal.title+'!':'Te faltan '+(goal.cost-stars)+' estrellas para '+goal.title+'.');
+      tell(parts.join(' '),'tada',left.length?'queToca':(tasksFor(m.id,today).length?'todo':'sinTareas'));
+    }));
+    $('chispaMore').appendChild(wrap);
   }],
   ['🎁','Mi premio',function(){
     var out=S.members.filter(function(m){return goalOf(m.id);}).map(function(m){
@@ -4818,8 +5314,7 @@ $('vextras').onclick=function(){kid=null;show('extras');};
 $('vrace').onclick=function(){show('race');};
 $('vcal').onclick=function(){show('month');};
 $('addExtra').onclick=function(){parent(function(){extraForm();});};
-$('vmonth').onclick=function(){show('month');};
-$('vweek').onclick=function(){show('week');};
+$('calViewSel').onchange=function(){show(this.value);};
 $('add').onclick=function(){openEvent(null,iso(new Date()));};
 $('gear').onclick=function(){parent(openSettings);};
 $('saver').onclick=function(){wakeUp();show('home');};
@@ -4897,6 +5392,8 @@ function seedDemo(){
       audience:c.key.indexOf('p-')===0?'adulto':'nino'};
   });
   S.goals={m1:'rd-helado',m2:'rd-cuento',m3:'rd-p-siesta',m4:'rd-p-picnic'};
+  S.behavior=[{id:'bd1',member:'m2',behavior:'no-caso',stars:1,note:'Ejemplo de la demo',
+    date:iso(addDays(today,-1)),time:'19:40',undone:false,repaired:0}];
   S.extras=[{id:'xd1',member:'m1',title:'Fútbol',face:'⚽',days:[dow],from:'17:00',to:'18:00'},
     {id:'xd2',member:'m2',title:'Piano',face:'🎹',days:[dow],from:'18:30',to:'19:15'}];
   EV={ed1:{id:'ed1',title:'Dentista (ejemplo)',date:iso(addDays(today,1)),time:'10:30',member:'m1',repeat:'none',birthday:false,count:false},
